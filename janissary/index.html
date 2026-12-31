@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sejarah Janissary: Dari Pasukan yang Ditakuti Hingga Dihancurkan oleh Dirinya Sendiri | KBDI</title>
+  <meta name="description" content="Kisah Korps Yeniçeri — pasukan elite Ottoman yang lahir dari devşirme, menaklukkan Konstantinopel, lalu hancur oleh racun kekuasaan." />
+  <link rel="icon" href="https://edukbdi.github.io/logo_KBDI/kbdi_trans.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0a06;
+      --bg2:       #1a1208;
+      --bg3:       #221a0a;
+      --surface:   #2a1f0e;
+      --surface2:  #332611;
+      --border:    rgba(201,168,76,0.13);
+      --text:      #e8e0d0;
+      --text-muted:#b8a898;
+      --text-faint:#7a6a58;
+      --accent:    #c9a84c;
+      --red:       #8b2020;
+      --red2:      #c04040;
+      --max-w:     780px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-serif:   'DM Sans', sans-serif;
+    }
+
+    html.light {
+      --bg:        #f5ede0;
+      --bg2:       #ede0cc;
+      --bg3:       #e4d4bc;
+      --surface:   #f9f2e8;
+      --surface2:  #f0e4d0;
+      --border:    rgba(139,32,32,0.12);
+      --text:      #1a1008;
+      --text-muted:#5a4030;
+      --text-faint:#8a7060;
+      --accent:    #9a7820;
+      --red:       #7a1818;
+      --red2:      #a02020;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SCROLL PROGRESS ── */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0a0703;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #120c02 0%, #0a0703 55%, #180a08 100%);
+    }
+
+    /* bendera Turki sebagai background hero */
+    .hero-photo {
+      position: absolute; inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/1280px-Flag_of_Turkey.svg.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+      filter: saturate(0.7);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg,
+        rgba(10,7,3,0.6) 0%,
+        rgba(10,7,3,0.3) 45%,
+        rgba(10,7,3,0.8) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* partikel debu */
+    .hero-dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .dust-p {
+      position: absolute;
+      border-radius: 50%;
+      background: #c9a84c;
+      animation: floatDust var(--d,6s) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes floatDust {
+      0%   { opacity: 0; transform: translateY(0); }
+      50%  { opacity: var(--mx,.15); }
+      100% { opacity: 0; transform: translateY(-28px); }
+    }
+
+    /* konten hero */
+    .hero-content {
+      position: relative; z-index: 3;
+      padding: clamp(80px,12vw,120px) clamp(20px,6vw,80px) clamp(48px,7vw,72px);
+      max-width: 680px;
+      animation: fadeUp 0.9s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .hero-category {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 18px;
+      font-family: var(--font-body);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero-category-line { width: 36px; height: 2px; background: var(--accent); flex-shrink: 0; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      line-height: .92;
+      margin-bottom: 20px;
+    }
+    .hero-title .line1 { display:block; font-size:clamp(52px,9vw,110px); color:#e8e0d0; letter-spacing:.01em; }
+    .hero-title .line2 { display:block; font-size:clamp(58px,10vw,124px); color:var(--accent); letter-spacing:.01em; }
+    .hero-title .line3 { display:block; font-size:clamp(34px,6vw,72px);  color:#a09080; letter-spacing:.01em; }
+    .hero-title .line4 { display:block; font-size:clamp(44px,8vw,96px);  color:var(--red2); letter-spacing:.01em; }
+    .hero-title .line5 { display:block; font-size:clamp(34px,6vw,72px);  color:#a09080; letter-spacing:.01em; }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(15px,2vw,18px);
+      color: rgba(184,168,152,.8);
+      line-height: 1.65;
+      max-width: 480px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-family: var(--font-body); font-size: 12px;
+      color: rgba(122,106,88,.85);
+    }
+    .hero-pill {
+      padding: 5px 14px;
+      border: 1px solid rgba(201,168,76,.35);
+      border-radius: 20px;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: .05em;
+      color: var(--accent);
+    }
+
+    /* ══ STAT BAND ══ */
+    .stat-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 20px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+      gap: 1.5rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem,4.5vw,2.8rem);
+      color: var(--accent); line-height:1; display:block;
+    }
+    .stat-label {
+      font-size: .7rem; color: var(--text-faint);
+      letter-spacing: .06em; text-transform: uppercase; margin-top: 4px;
+    }
+
+    /* ══ ARTIKEL WRAP ══ */
+    .article-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3rem 20px 4rem;
+    }
+
+    /* ══ SECTION HEADING ══ */
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem,3.8vw,2.3rem);
+      letter-spacing: .04em;
+      color: var(--text);
+      margin: 3rem 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--red);
+      position: relative;
+    }
+    .section-heading::after {
+      content:''; position:absolute;
+      bottom:-2px; left:0;
+      width:40px; height:2px;
+      background: var(--accent);
+    }
+
+    /* ══ BODY TEXT ══ */
+    .prose p {
+      font-family: var(--font-serif);
+      font-size: clamp(.95rem,2vw,1.05rem);
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 1.3rem;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight:700; color:var(--text); }
+
+    /* ══ PULL QUOTE ══ */
+    .pull-quote {
+      margin: 2rem 0;
+      padding: 1.2rem 1.6rem 1.2rem 1.8rem;
+      border-top: 2px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1rem,2.2vw,1.08rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+    }
+    .pull-quote::before {
+      content:'\201C';
+      position:absolute; top:-16px; left:14px;
+      font-size:56px; color:var(--accent);
+      line-height:1; opacity:.25;
+    }
+
+    /* ══ NOTE BOX ══ */
+    .note-box {
+      margin: 1.8rem 0;
+      padding: 1.2rem 1.4rem;
+      background: rgba(139,32,32,.08);
+      border: 1px solid rgba(139,32,32,.3);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    html.light .note-box { background: rgba(122,24,24,.06); border-color: rgba(122,24,24,.25); }
+    .note-label {
+      display:flex; align-items:center; gap:8px;
+      font-size:.72rem; font-weight:700;
+      letter-spacing:.14em; text-transform:uppercase;
+      color:var(--red2); margin-bottom:.7rem;
+    }
+    .note-label::after { content:''; flex:1; height:1px; background:rgba(139,32,32,.25); }
+    .note-box ul { padding-left: 1.2rem; }
+    .note-box li { margin-bottom: .4rem; }
+
+    /* ══ TIMELINE CARDS ══ */
+    .timeline-list {
+      display:flex; flex-direction:column; gap:.9rem;
+      margin: 1.8rem 0;
+    }
+    .tl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+      align-items: start;
+      opacity:0; transform:translateX(-10px);
+      transition: border-color .2s, transform .2s;
+    }
+    .tl-card.visible {
+      opacity:1; transform:translateX(0);
+      transition: opacity .5s, transform .5s, border-color .2s;
+    }
+    .tl-card:hover { border-color:var(--accent); transform:translateX(4px); }
+    .tl-badge {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .4rem;
+      text-align: center;
+    }
+    .tl-year {
+      font-family: var(--font-display);
+      font-size: 1.25rem; color:var(--accent);
+      display:block; line-height:1;
+    }
+    .tl-sublabel {
+      font-size:.6rem; color:var(--text-faint);
+      letter-spacing:.05em; text-transform:uppercase; margin-top:2px;
+    }
+    .tl-title {
+      font-family: var(--font-display);
+      font-size:1rem; letter-spacing:.04em;
+      color:var(--text); margin-bottom:.3rem;
+    }
+    .tl-desc {
+      font-size:.85rem; color:var(--text-muted);
+      line-height:1.55; font-family:var(--font-body);
+    }
+    .tl-tag {
+      display:inline-block; margin-top:.4rem;
+      font-size:.6rem; font-weight:600;
+      letter-spacing:.1em; text-transform:uppercase;
+      padding:2px 8px; border-radius:20px;
+    }
+    .tag-rise   { background:rgba(201,168,76,.12); color:#c9a84c; border:1px solid rgba(201,168,76,.25); }
+    .tag-fall   { background:rgba(139,32,32,.14);  color:#c04040; border:1px solid rgba(139,32,32,.3); }
+    .tag-revolt { background:rgba(180,80,0,.12);   color:#d07030; border:1px solid rgba(180,80,0,.25); }
+    html.light .tag-rise   { background:rgba(154,120,32,.1);  color:#7a5010; border-color:rgba(154,120,32,.25); }
+    html.light .tag-fall   { background:rgba(122,24,24,.08);  color:#7a1818; border-color:rgba(122,24,24,.2); }
+    html.light .tag-revolt { background:rgba(160,60,0,.08);   color:#a03000; border-color:rgba(160,60,0,.2); }
+
+    /* ══ SVG SENJATA ══ */
+    .weapon-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1rem;
+      margin:1.8rem 0;
+    }
+    .weapon-item {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:1.4rem .8rem;
+      text-align:center;
+      opacity:0; transform:translateY(16px);
+      transition:opacity .5s,transform .5s;
+    }
+    .weapon-item.visible { opacity:1; transform:translateY(0); }
+    .weapon-item svg { display:block; margin:0 auto .8rem; }
+    .weapon-era { font-family:var(--font-display); font-size:clamp(.7rem,1.2vw,.95rem); letter-spacing:.1em; color:var(--accent); text-transform:uppercase; }
+    .weapon-name { font-size:clamp(.75rem,1.1vw,.9rem); color:var(--text-muted); line-height:1.4; margin-top:.3rem; }
+
+    /* ══ HIERARKI ══ */
+    .hierarchy-wrap { margin:2rem 0; }
+    .hier-tree { display:flex; flex-direction:column; align-items:center; gap:0; width:100%; }
+    .hier-row { display:flex; justify-content:center; gap:10px; width:100%; }
+    .hier-connector-v { width:2px; height:24px; background:rgba(201,168,76,.35); margin:0 auto; }
+    .hier-connector-h { display:flex; align-items:flex-start; justify-content:center; width:100%; position:relative; height:24px; }
+    .hier-connector-h::before {
+      content:''; position:absolute;
+      top:0; left:20%; right:20%;
+      height:2px; background:rgba(201,168,76,.3);
+    }
+    .hier-connector-h .branch { flex:1; display:flex; flex-direction:column; align-items:center; }
+    .hier-connector-h .branch::before { content:''; width:2px; height:24px; background:rgba(201,168,76,.3); }
+    .hier-node {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:.7rem 1rem;
+      text-align:center;
+      width:100%;
+    }
+    .hier-node.top { background:#8b2020; border-color:var(--accent); border-width:1.5px; max-width:280px; }
+    .hier-node.l2  { background:var(--bg2); border-color:rgba(201,168,76,.4); max-width:240px; }
+    .hier-node.l3  { background:#221a0a; border-color:rgba(139,32,32,.5); }
+    .hier-node.l4  { background:var(--bg); border-color:rgba(201,168,76,.15); }
+    html.light .hier-node.l2 { background:var(--bg2); border-color:rgba(139,32,32,.3); }
+    html.light .hier-node.l3 { background:var(--bg3); border-color:rgba(139,32,32,.4); }
+    html.light .hier-node.l4 { background:var(--bg2); border-color:rgba(139,32,32,.15); }
+    .hier-title {
+      font-family:var(--font-display);
+      font-size:clamp(1rem,2.5vw,1.4rem);
+      letter-spacing:.06em; color:var(--text);
+      display:block; line-height:1.1;
+    }
+    .hier-node.top .hier-title { color:#e8e0d0; }
+    .hier-sub {
+      font-size:clamp(.75rem,1.8vw,.95rem);
+      color:var(--text-faint);
+      display:block; margin-top:.2rem;
+    }
+    .hier-node.top .hier-sub { color:var(--accent); }
+    /* fix warna teks l4 di mode terang */
+    .hier-node.l4 .hier-title { color:var(--text-muted); }
+    .hier-node.l4 .hier-sub   { color:var(--text-faint); }
+    html.light .hier-node.l4 .hier-title { color:var(--text-muted); }
+    html.light .hier-node.l4 .hier-sub   { color:var(--text-faint); }
+    html.light .hier-node.l3 .hier-title { color:var(--text); }
+    html.light .hier-node.l3 .hier-sub   { color:var(--text-faint); }
+
+    /* ══ COMPARE ══ */
+    .compare-wrap {
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .compare-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid var(--border);
+    }
+    .compare-col-head {
+      padding: 1rem 1.2rem;
+      text-align: center;
+    }
+    .compare-col-head.early { background: rgba(201,168,76,.08); border-right: 1px solid var(--border); }
+    .compare-col-head.late  { background: rgba(139,32,32,.08); }
+    .compare-era {
+      display: block;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: .3rem;
+    }
+    .compare-col-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1rem,2.5vw,1.3rem);
+      letter-spacing: .05em;
+    }
+    .compare-col-head.early .compare-col-title { color: var(--accent); }
+    .compare-col-head.late  .compare-col-title { color: var(--red2); }
+    .compare-col-sub {
+      display: block;
+      font-size: .75rem;
+      color: var(--text-faint);
+      margin-top: .2rem;
+      font-style: italic;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-cell {
+      padding: .9rem 1.1rem;
+      font-family: var(--font-body);
+    }
+    .compare-cell.early {
+      background: rgba(201,168,76,.03);
+      border-right: 1px solid var(--border);
+    }
+    .compare-cell.late  { background: rgba(139,32,32,.03); }
+    .compare-item-title {
+      font-size: clamp(.72rem,1.8vw,.82rem);
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .compare-cell.early .compare-item-title { color: var(--accent); }
+    .compare-cell.late  .compare-item-title { color: var(--red2); }
+    .compare-item-desc {
+      font-size: clamp(.78rem,1.8vw,.88rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    }
+    .reveal {
+      opacity:0; transform:translateY(20px);
+      transition:opacity .5s ease,transform .5s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ══ RELATED CARD ══ */
+    .related-card {
+      margin: 2.5rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .related-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+    }
+    .related-card-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(201,168,76,.1);
+      border: 1px solid rgba(201,168,76,.25);
+      padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .related-card-badge::before { content: '●'; font-size: .5rem; }
+    .related-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem,2.5vw,1.4rem);
+      letter-spacing: .03em;
+      color: var(--text);
+      margin-bottom: .7rem;
+      line-height: 1.2;
+    }
+    .related-card-desc {
+      font-size: clamp(.85rem,1.8vw,.95rem);
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+    .related-card-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .88rem; font-weight: 700;
+      padding: .7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .related-card-btn:hover { background: var(--red2); transform: translateX(3px); }
+    .related-card-btn svg { transition: transform .2s; }
+    .related-card-btn:hover svg { transform: translateX(3px); }
+    .sources-wrap {
+      background:var(--surface);
+      border-top:1px solid var(--border);
+      padding:2rem 20px 3rem;
+      margin-top:2.5rem;
+    }
+    .sources-inner { max-width:var(--max-w); margin:0 auto; }
+    .sources-title {
+      font-family:var(--font-display);
+      font-size:1rem; letter-spacing:.1em;
+      color:var(--text-faint); text-transform:uppercase;
+      margin-bottom:.8rem;
+    }
+    .sources-list { list-style:decimal; padding-left:1.3rem; }
+    .sources-list li {
+      font-size:.8rem; color:var(--text-faint);
+      line-height:1.6; margin-bottom:.4rem;
+    }
+    .sources-list a { color:var(--accent); text-decoration:none; }
+    .sources-list a:hover { text-decoration:underline; }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width:600px) {
+      .hero-soldier { width:clamp(150px,46vw,220px); opacity:.55; }
+      .stat-grid { grid-template-columns:repeat(2,1fr); gap:1rem; }
+      .tl-card { grid-template-columns:64px 1fr; gap:.7rem; padding:1rem; }
+      .tl-year { font-size:1rem; }
+      .weapon-grid { grid-template-columns:repeat(2,1fr); }
+      .article-wrap { padding:2rem 20px 3rem; }
+    }
+    @media (max-width:360px) {
+      .hero-soldier { display:none; }
+    }
+  </style>
+</head>
+
+<body>
+<div id="scroll-progress"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Background bendera Turki -->
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- partikel debu -->
+  <div class="hero-dust" id="dustContainer"></div>
+
+  <div class="hero-content">
+    <div class="hero-category">
+      <div class="hero-category-line"></div>
+      Sejarah Militer · Kesultanan Ottoman
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">SEJARAH</span>
+      <span class="line2">JANISSARY</span>
+      <span class="line3">DARI PASUKAN YANG DITAKUTI</span>
+      <span class="line4">HINGGA DIHANCURKAN</span>
+      <span class="line5">OLEH DIRINYA SENDIRI</span>
+    </h1>
+    <p class="hero-sub">
+      Kisah Korps Yeniçeri — pasukan elite yang lahir dari kekerasan, menaklukkan separuh dunia, lalu musnah oleh sultan yang seharusnya mereka lindungi.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-pill">Sejarah</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM7.25 4.5v4l3 1.8-.75 1.2-3.5-2.1V4.5z"/></svg>
+        ~11 menit membaca
+      </span>
+      <span>Abad XIV – 1826 M</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STAT BAND ══ -->
+<div class="stat-band">
+  <div class="stat-grid">
+    <div>
+      <span class="stat-number">~1363</span>
+      <span class="stat-label">Tahun Dibentuk</span>
+    </div>
+    <div>
+      <span class="stat-number">463</span>
+      <span class="stat-label">Tahun Eksistensi</span>
+    </div>
+    <div>
+      <span class="stat-number">6+</span>
+      <span class="stat-label">Sultan Digulingkan</span>
+    </div>
+    <div>
+      <span class="stat-number">1826</span>
+      <span class="stat-label">Vaka-i Hayriye</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARTIKEL ══ -->
+<main>
+<div class="article-wrap">
+<div class="prose">
+
+  <p class="reveal">Ada pepatah Turki yang berbunyi: <em>saat penebang kayu datang ke hutan membawa kapaknya, pohon-pohon berbisik — gagang kapak itu dulunya adalah bagian dari kami.</em> Mungkin tidak ada ungkapan yang lebih tepat untuk menggambarkan ironi Korps Janissary.</p>
+
+  <p class="reveal">Pasukan yang dibentuk dari anak-anak Eropa, digunakan untuk menaklukkan tanah Eropa itu sendiri. Genderang perang yang menghantui penguasa-penguasa dari Wina hingga Kairo. Namun pada akhirnya, institusi terkuat ini tidak hancur oleh musuh dari luar — melainkan oleh racun kekuasaan dari dalam.</p>
+
+  <!-- Ilustrasi Janissary -->
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;margin:2rem 0;">
+    <svg viewBox="0 0 260 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:min(160px,40vw);filter:drop-shadow(0 0 24px rgba(201,168,76,0.2));">
+      <ellipse cx="130" cy="36" rx="11" ry="30" fill="#ede8e0" opacity=".9"/>
+      <ellipse cx="130" cy="34" rx="7" ry="20" fill="white" opacity=".7"/>
+      <ellipse cx="127" cy="32" rx="4.5" ry="15" fill="white" opacity=".45"/>
+      <path d="M102 70Q102 46 130 46Q158 46 158 70L156 85Q143 90 130 90Q117 90 104 85Z" fill="#8b2020"/>
+      <path d="M100 82Q100 88 130 90Q160 88 160 82L158 86Q143 90 130 90Q117 90 102 86Z" fill="#6a1818"/>
+      <rect x="100" y="82" width="60" height="7" rx="2" fill="#c9a84c"/>
+      <ellipse cx="130" cy="108" rx="20" ry="22" fill="#c49060"/>
+      <path d="M114 122Q122 133 130 131Q138 133 146 122" fill="#7a5020" opacity=".55"/>
+      <rect x="122" y="128" width="16" height="11" rx="2" fill="#b48050"/>
+      <path d="M74 140Q94 134 130 134Q166 134 186 140L196 236Q166 244 130 246Q94 244 64 236Z" fill="#2a1f0e"/>
+      <line x1="130" y1="134" x2="130" y2="246" stroke="#c9a84c" stroke-width="1.5"/>
+      <path d="M130 142L152 151M130 157L150 164M130 172L148 178" stroke="#c9a84c" stroke-width=".7" opacity=".5"/>
+      <path d="M112 134Q130 146 148 134" fill="#c9a84c" opacity=".7"/>
+      <rect x="74" y="222" width="122" height="11" rx="3" fill="#c9a84c"/>
+      <rect x="124" y="219" width="12" height="17" rx="2" fill="#e0c060"/>
+      <path d="M74 145Q50 157 44 214L54 218Q62 168 82 158Z" fill="#2a1f0e"/>
+      <path d="M186 145Q210 157 216 214L206 218Q198 168 178 158Z" fill="#2a1f0e"/>
+      <ellipse cx="48" cy="220" rx="7" ry="6" fill="#c49060"/>
+      <ellipse cx="212" cy="220" rx="7" ry="6" fill="#c49060"/>
+      <rect x="38" y="96" width="5" height="230" rx="2.5" fill="#5a4020"/>
+      <rect x="36" y="91" width="9" height="8" rx="2" fill="#7a6030"/>
+      <rect x="37" y="136" width="7" height="5" rx="1" fill="#c9a84c"/>
+      <rect x="37" y="172" width="7" height="4" rx="1" fill="#c9a84c"/>
+      <ellipse cx="40.5" cy="94" rx="2.5" ry="2.5" fill="#7a5828"/>
+      <path d="M82 244L94 358L112 356L130 256L148 356L166 358L178 244Z" fill="#1e1608"/>
+      <path d="M94 356Q86 378 82 410Q94 418 112 414L112 356Z" fill="#1a1008"/>
+      <path d="M166 356Q174 378 178 410Q166 418 148 414L148 356Z" fill="#1a1008"/>
+    </svg>
+    <p style="font-family:var(--font-body);font-size:.75rem;color:var(--text-faint);margin-top:.7rem;text-align:center;font-style:italic;">Ilustrasi prajurit Yeniçeri dengan helm börk berbulu putih dan musket</p>
+  </div>
+
+  <!-- LAHIR DARI KEKERASAN -->
+  <h2 class="section-heading reveal">Lahir dari Kekerasan: Devşirme</h2>
+
+  <p class="reveal">Korps Janissary — dalam bahasa Turki <em>Yeniçeri</em>, artinya "prajurit baru" — dibentuk sekitar tahun 1363 oleh Sultan Murad I, sultan ketiga Kesultanan Ottoman. Awalnya personelnya berasal dari tawanan perang. Namun sejak sekitar 1380-an, Ottoman menerapkan sistem yang jauh lebih sistematis: <strong>devşirme</strong>, atau <em>pajak darah</em>.</p>
+
+  <p class="reveal">Melalui devşirme, pemerintah Ottoman mengambil paksa anak laki-laki usia 7–20 tahun dari keluarga Kristen di wilayah taklukan, terutama di Balkan. Setiap keluarga wajib menyerahkan satu anak — kecuali keluarga yang hanya punya satu anak tunggal.</p>
+
+  <div class="pull-quote reveal">
+    Dalam kacamata modern ini adalah praktik yang sangat kejam. Sebagian ulama pada masa itu pun menilainya menyalahi hukum Islam — namun kepentingan militer negara mengalahkan segalanya.
+  </div>
+
+  <p class="reveal">Paradoksnya, sebagian keluarga miskin justru <em>berharap</em> anaknya diambil. Sebab anak-anak itu akan mendapat pendidikan, makan, tempat tinggal, dan masa depan yang jauh lebih cerah dari kehidupan petani desa.</p>
+
+  <p class="reveal">Proses tempaan berlangsung bertahap: dikhitan dan diislamkan, dititipkan ke keluarga Turki untuk belajar bahasa dan budaya, lalu masuk sekolah kadet <strong>Acemi Oğlan</strong>. Di sana mereka diseleksi ketat berdasarkan bakat — ada yang jadi infanteri, pemanah, penembak musket, artileri, atau zeni. Mereka diisolasi dari masyarakat umum, dilarang berdagang, dan dilarang menikah sebelum usia 40 tahun. Hasilnya: pasukan dengan disiplin, skill, dan jiwa korsa yang luar biasa.</p>
+
+  <!-- HIERARKI -->
+  <div class="hierarchy-wrap reveal">
+    <div class="hier-tree">
+      <!-- L1 -->
+      <div class="hier-row">
+        <div class="hier-node top">
+          <span class="hier-title">YENIÇERI AĞASI</span>
+          <span class="hier-sub">Panglima Tertinggi Korps</span>
+        </div>
+      </div>
+      <div class="hier-connector-v"></div>
+      <!-- L2 -->
+      <div class="hier-row">
+        <div class="hier-node l2">
+          <span class="hier-title">KUL KETHÜDASI</span>
+          <span class="hier-sub">Wakil Panglima</span>
+        </div>
+      </div>
+      <!-- konektor ke 3 cabang -->
+      <div class="hier-connector-h">
+        <div class="branch"></div>
+        <div class="branch"></div>
+        <div class="branch"></div>
+      </div>
+      <!-- L3 -->
+      <div class="hier-row" style="gap:10px;">
+        <div class="hier-node l3">
+          <span class="hier-title">CEMAAT</span>
+          <span class="hier-sub">Infanteri Inti</span>
+        </div>
+        <div class="hier-node l3">
+          <span class="hier-title">BÖLÜK</span>
+          <span class="hier-sub">Pengawal Sultan</span>
+        </div>
+        <div class="hier-node l3">
+          <span class="hier-title">SEKBAN</span>
+          <span class="hier-sub">Unit Senapan</span>
+        </div>
+      </div>
+      <div class="hier-connector-v"></div>
+      <!-- L4 -->
+      <div class="hier-row" style="gap:10px;">
+        <div class="hier-node l4">
+          <span class="hier-title">ÇORBACI</span>
+          <span class="hier-sub">Komandan Orta (regu)</span>
+        </div>
+        <div class="hier-node l4">
+          <span class="hier-title">ODABAŞI</span>
+          <span class="hier-sub">Kepala Barak</span>
+        </div>
+      </div>
+      <div class="hier-connector-v"></div>
+      <!-- L5 -->
+      <div class="hier-row" style="gap:10px;">
+        <div class="hier-node l4">
+          <span class="hier-title">NEFER</span>
+          <span class="hier-sub">Prajurit Biasa</span>
+        </div>
+        <div class="hier-node l4">
+          <span class="hier-title">ACEMI OĞLAN</span>
+          <span class="hier-sub">Kadet / Siswa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESIN PERANG -->
+  <h2 class="section-heading reveal">Mesin Perang Terbaik Eropa</h2>
+
+  <p class="reveal">Selama abad ke-14 hingga ke-16, Janissary adalah infanteri paling ditakuti di dunia. Mereka adalah salah satu pasukan pertama yang secara institusional mengadopsi senjata api dan mengintegrasikannya ke dalam doktrin tempur.</p>
+
+  <!-- evolusi senjata -->
+  <div class="weapon-grid">
+    <div class="weapon-item">
+      <svg width="54" height="72" viewBox="0 0 54 72">
+        <path d="M9 64Q27 8 45 64" stroke="#c9a84c" stroke-width="2.5" fill="none"/>
+        <line x1="9" y1="64" x2="45" y2="64" stroke="#8b6030" stroke-width="1.5"/>
+        <line x1="27" y1="12" x2="27" y2="66" stroke="#c9a84c" stroke-width="1.5"/>
+        <polygon points="27,5 23,16 31,16" fill="#c9a84c"/>
+        <line x1="23" y1="62" x2="27" y2="66" stroke="#8b2020" stroke-width="2"/>
+        <line x1="31" y1="62" x2="27" y2="66" stroke="#8b2020" stroke-width="2"/>
+      </svg>
+      <div class="weapon-era">Abad XIV</div>
+      <div class="weapon-name">Busur Panah<br><em>Yay</em></div>
+    </div>
+    <div class="weapon-item">
+      <svg width="54" height="72" viewBox="0 0 54 72">
+        <rect x="25" y="16" width="4" height="52" rx="2" fill="#8b6030"/>
+        <polygon points="27,4 22,18 32,18" fill="#a0a0a0"/>
+        <rect x="23" y="17" width="8" height="4" rx="1" fill="#c9a84c"/>
+        <rect x="13" y="28" width="3" height="36" rx="1" fill="#a0a0a0" transform="rotate(-8,14,28)"/>
+        <rect x="9" y="32" width="10" height="3" rx="1" fill="#c9a84c" transform="rotate(-8,14,28)"/>
+      </svg>
+      <div class="weapon-era">Abad XIV–XV</div>
+      <div class="weapon-name">Tombak &amp; Pedang<br><em>Mızrak &amp; Kılıç</em></div>
+    </div>
+    <div class="weapon-item">
+      <svg width="54" height="72" viewBox="0 0 54 72">
+        <rect x="6" y="34" width="42" height="8" rx="3" fill="#7a7060"/>
+        <rect x="6" y="34" width="30" height="8" rx="3" fill="#8a8070"/>
+        <ellipse cx="48" cy="38" rx="5" ry="4" fill="#6a6050"/>
+        <rect x="20" y="26" width="6" height="16" rx="2" fill="#5a4020"/>
+        <path d="M46 32Q50 26 48 22Q52 26 54 24Q52 32 48 34" fill="#e87722" opacity=".8"/>
+      </svg>
+      <div class="weapon-era">Abad XV</div>
+      <div class="weapon-name">Hand Cannon<br><em>El Topu</em></div>
+    </div>
+    <div class="weapon-item">
+      <svg width="54" height="72" viewBox="0 0 54 72">
+        <rect x="2" y="34" width="50" height="6" rx="2" fill="#6a5020"/>
+        <rect x="2" y="34" width="38" height="6" rx="2" fill="#7a6030"/>
+        <rect x="40" y="30" width="8" height="14" rx="2" fill="#5a4018"/>
+        <ellipse cx="51" cy="37" rx="3.5" ry="3" fill="#4a3810"/>
+        <polygon points="2,32 0,26 4,32" fill="#a0a090"/>
+        <rect x="32" y="29" width="10" height="7" rx="1" fill="#8a7030"/>
+        <path d="M34 29Q38 24 40 29" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="weapon-era">Abad XVI–XVII</div>
+      <div class="weapon-name">Musket<br><em>Tüfek</em></div>
+    </div>
+  </div>
+
+  <p class="reveal">Puncak kejayaan Janissary adalah <strong>jatuhnya Konstantinopel pada 29 Mei 1453</strong> di bawah Sultan Mehmed II (Muhammad Al-Fatih). Setelah pengepungan 53 hari, Janissary menjadi gelombang serangan terakhir yang menembus Tembok Theodosius — pertahanan yang telah berdiri seribu tahun. Wilayah Ottoman pada puncaknya membentang dari Aljazair hingga Irak, dari Hungaria hingga Yaman.</p>
+
+  <!-- BENIH KEHANCURAN -->
+  <h2 class="section-heading reveal">Benih Kehancuran</h2>
+
+  <p class="reveal">Paradoks besar Janissary dimulai dari kesuksesannya sendiri. Semakin besar kemenangan yang mereka raih, semakin besar pula kesadaran mereka akan nilai tawar yang dimiliki terhadap negara.</p>
+
+  <!-- PERBANDINGAN DUA KOLOM -->
+  <div class="compare-wrap reveal">
+    <div class="compare-header">
+      <div class="compare-col-head early">
+        <span class="compare-era">Abad XIV – XV</span>
+        <span class="compare-col-title">Janissary Awal</span>
+        <span class="compare-col-sub">Pasukan yang Ditakuti</span>
+      </div>
+      <div class="compare-col-head late">
+        <span class="compare-era">Abad XVII – XIX</span>
+        <span class="compare-col-title">Janissary Akhir</span>
+        <span class="compare-col-sub">Beban yang Ditakuti</span>
+      </div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell early"><div class="compare-item-title">Rekrutmen</div><div class="compare-item-desc">Seleksi ketat ribuan anak via devşirme — hanya yang terbaik lolos</div></div>
+      <div class="compare-cell late"><div class="compare-item-title">Rekrutmen</div><div class="compare-item-desc">Warisan jabatan — anak kandung anggota didaftarkan tanpa seleksi</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell early"><div class="compare-item-title">Kehidupan Pribadi</div><div class="compare-item-desc">Dilarang menikah dan berdagang — loyalitas total hanya kepada korps</div></div>
+      <div class="compare-cell late"><div class="compare-item-title">Kehidupan Pribadi</div><div class="compare-item-desc">Menikah, punya keluarga, membuka toko, masuk jaringan guild pedagang</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell early"><div class="compare-item-title">Kemampuan Tempur</div><div class="compare-item-desc">Latihan intensif, disiplin tinggi — infanteri terbaik di dunia</div></div>
+      <div class="compare-cell late"><div class="compare-item-title">Kemampuan Tempur</div><div class="compare-item-desc">"Prajurit hantu" — terdaftar dan gajian tapi tidak pernah bertugas aktif</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell early"><div class="compare-item-title">Peran terhadap Sultan</div><div class="compare-item-desc">Pelindung sultan — bersumpah setia, tidak punya agenda politik</div></div>
+      <div class="compare-cell late"><div class="compare-item-title">Peran terhadap Sultan</div><div class="compare-item-desc">Kingmaker — menentukan siapa yang naik dan siapa yang digulingkan</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell early"><div class="compare-item-title">Teknologi</div><div class="compare-item-desc">Pertama di dunia mengadopsi senjata api secara institusional</div></div>
+      <div class="compare-cell late"><div class="compare-item-title">Teknologi</div><div class="compare-item-desc">Menolak keras setiap modernisasi — ancaman bagi kepentingan mereka</div></div>
+    </div>
+  </div>
+  </div>
+
+  <p class="reveal" style="margin-bottom:2rem;"><strong>Izin Menikah (1566)</strong> — Sultan Selim II mengizinkan Janissary menikah tanpa menunggu usia 40 tahun. Selama dua abad, larangan menikah adalah fondasi korps — tanpa keluarga, tidak ada kepentingan pribadi yang mengalihkan loyalitas. Begitu larangan dicabut, untuk pertama kalinya Janissary memiliki sesuatu yang lebih mereka cintai dari korps itu sendiri.</p>
+
+  <p class="reveal" style="margin-bottom:2rem;"><strong>Anak Janissary Masuk Korps</strong> — Para anggota mulai mendaftarkan anak kandung mereka, praktik yang sebelumnya dilarang keras. Alasannya sederhana: status Janissary sangat menggiurkan — gaji tetap dari negara, pembebasan pajak tertentu, dan perlindungan hukum istimewa. Sistem <em>devşirme</em> yang menyaring ribuan anak berdasarkan kemampuan perlahan digantikan warisan jabatan. Yang bergabung bukan lagi yang terbaik, melainkan yang punya ayah di dalam korps.</p>
+
+  <p class="reveal" style="margin-bottom:2rem;"><strong>Masuk ke Sektor Ekonomi</strong> — Janissary mulai membuka toko dan masuk jaringan guild pedagang. Status militer mereka menjadi tameng yang efektif — tidak ada aparat sipil yang berani menindak pelanggaran seorang Janissary. Mereka memonopoli jalur dagang tertentu dan menggunakan pengaruh militer untuk kepentingan bisnis pribadi. Janissary kini bukan lagi tentara yang kebetulan berdagang — melainkan pedagang yang kebetulan masih memakai seragam.</p>
+
+  <p class="reveal" style="margin-bottom:2rem;"><strong>Degradasi dan Prajurit Hantu</strong> — Generasi baru yang masuk tanpa seleksi ketat tumbuh tanpa tempaan keras <em>Acemi Oğlan</em>. Jumlah "prajurit hantu" — nama yang terdaftar di daftar gaji tapi tidak pernah bertugas — membengkak. Komandan membiarkannya karena ikut menikmati anggaran yang dikorupsi.</p>
+
+  <p class="reveal" style="margin-bottom:2rem;"><strong>Penolakan Modernisasi</strong> — Militer Eropa terus berkembang, tapi Janissary menolak setiap upaya pembaruan. Bagi mereka, modernisasi bukan sekadar ancaman terhadap cara bertempur — melainkan ancaman terhadap seluruh sistem kepentingan yang telah mereka bangun. Pasukan baru yang lebih terlatih berarti pasukan lama tidak lagi dibutuhkan. Dan pasukan yang tidak dibutuhkan tidak mendapat gaji. Maka setiap sultan yang mencoba mereformasi militer menghadapi pilihan yang sama: mundur atau digulingkan.</p>
+
+  <!-- RAJA DIRAJA -->
+  <h2 class="section-heading reveal">Raja Diraja: Penggulingan Sultan</h2>
+
+  <p class="reveal">Pengaruh politik yang tak terkendali mengubah Janissary menjadi <em>kingmaker</em> — penentu siapa yang boleh duduk di takhta dan siapa yang harus turun.</p>
+
+  <div class="timeline-list">
+    <div class="tl-card">
+      <div class="tl-badge">
+        <span class="tl-year">1622</span>
+        <span class="tl-sublabel">Kudeta</span>
+      </div>
+      <div>
+        <div class="tl-title">Sultan Osman II Dibunuh</div>
+        <div class="tl-desc">Osman II berencana membubarkan Janissary setelah kekalahan perang melawan Polandia. Janissary memberontak dan membunuhnya di penjara — pembunuhan sultan pertama oleh Janissary.</div>
+        <span class="tl-tag tag-fall">Sultan Dibunuh</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge">
+        <span class="tl-year">1648</span>
+        <span class="tl-sublabel">Kudeta</span>
+      </div>
+      <div>
+        <div class="tl-title">Sultan Ibrahim I Digulingkan</div>
+        <div class="tl-desc">Sultan Ibrahim I digulingkan koalisi Janissary dan ulama, lalu dieksekusi. Janissary kembali membuktikan diri sebagai penentu suksesi.</div>
+        <span class="tl-tag tag-fall">Sultan Digulingkan</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge">
+        <span class="tl-year">1703</span>
+        <span class="tl-sublabel">Pemberontakan</span>
+      </div>
+      <div>
+        <div class="tl-title">Sultan Mustafa II Dipaksa Turun</div>
+        <div class="tl-desc">Janissary memberontak karena tidak puas kebijakan fiskal. Sultan Mustafa II dipaksa turun takhta. Ancaman Janissary sudah meluas ke kebijakan pemerintahan harian.</div>
+        <span class="tl-tag tag-revolt">Pemberontakan</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge">
+        <span class="tl-year">1807</span>
+        <span class="tl-sublabel">Kudeta</span>
+      </div>
+      <div>
+        <div class="tl-title">Sultan Selim III Digulingkan &amp; Dibunuh</div>
+        <div class="tl-desc">Selim III membentuk pasukan modern Nizam-ı Cedid. Janissary melihat ini sebagai ancaman eksistensial — memberontak, membubarkan pasukan baru itu, dan menggulingkan sultan. Selim III kemudian dibunuh setahun kemudian.</div>
+        <span class="tl-tag tag-fall">Sultan Digulingkan &amp; Dibunuh</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VAKA-I HAYRIYE -->
+  <h2 class="section-heading reveal">Vaka-i Hayriye, 1826</h2>
+
+  <p class="reveal">Sultan Mahmud II naik takhta pada 1808 setelah menyaksikan pamannya, Selim III, dibunuh oleh Janissary. Ia memahami: reformasi terbuka berarti kematian. Maka ia bermain dengan sangat sabar selama hampir dua dekade.</p>
+
+  <p class="reveal">Ia membangun dukungan ulama, merekrut perwira artileri terlatih secara diam-diam, dan memastikan rakyat — yang sudah muak dengan pemerasan dan kekerasan Janissary di kota-kota — berada di pihaknya.</p>
+
+  <p class="reveal">Momen tiba di <strong>Juni 1826</strong>. Mahmud II mengumumkan pembentukan unit infanteri baru. Janissary yang sudah terbiasa menang dengan intimidasi langsung bereaksi: mereka menelungkupkan kuali memasak (<em>kazan</em>) — simbol tradisional pemberontakan — dan bergerak ke istana. Namun kali ini mereka berjalan ke dalam perangkap.</p>
+
+  <div class="pull-quote reveal">
+    Artileri Mahmud II sudah siap. Ulama mengeluarkan fatwa. Dan rakyat — yang selama puluhan tahun hidup di bawah tekanan Janissary — tidak menolong mereka.
+  </div>
+
+  <p class="reveal">Barak-barak Janissary dibakar dan dihujani artileri. Sekitar 4.000 tewas. Ribuan lainnya ditangkap, dieksekusi, dipenjara, atau diasingkan. Harta disita negara. Korps Janissary secara resmi dibubarkan.</p>
+
+  <p class="reveal">Peristiwa ini dinamai <strong>Vaka-i Hayriye</strong> — <em>Kejadian yang Menguntungkan</em>. Nama yang dipilih dengan hati-hati: berakhirnya Janissary bukan tragedi, melainkan pembebasan.</p>
+
+  <!-- PENUTUP -->
+  <h2 class="section-heading reveal">Racun Kekuasaan</h2>
+
+  <p class="reveal">Kisah Janissary adalah kisah tentang bagaimana institusi yang paling sempurna sekalipun bisa hancur dari dalam bila dibiarkan tumbuh tanpa batas dan tanpa akuntabilitas.</p>
+
+  <p class="reveal">Mereka dimulai sebagai inovasi brilian: pasukan tanpa loyalitas klan, tanpa warisan jabatan, tanpa kepentingan pribadi. Dalam dua abad, setiap elemen itu dibalik satu per satu. Dan ketika institusi itu menolak perubahan — karena perubahan mengancam kepentingan mereka — ia tidak lagi melayani negara. Ia <em>menjadi</em> negara itu sendiri, sambil menggerogotinya dari dalam.</p>
+
+  <p class="reveal">Vaka-i Hayriye 1826 adalah jawaban sejarah untuk pertanyaan yang selalu berulang: apa yang terjadi ketika tidak ada lagi yang berani berkata tidak kepada institusi yang paling berkuasa?</p>
+
+  <!-- RELATED CARD: Artikel lanjutan -->
+  <div class="related-card reveal">
+    <span class="related-card-badge">Baca Lebih Lanjut</span>
+    <div class="related-card-title">Berkaca dari Sejarah Janissary: Bila Militer Masuk Terlalu Jauh ke Ranah Sipil</div>
+    <p class="related-card-desc">Pelajari bagaimana pola kejatuhan Janissary berulang dalam sejarah modern — dari Dwifungsi ABRI, impunitas peradilan militer, hingga pertanyaan tentang demokrasi dan bela negara di Indonesia.</p>
+    <a class="related-card-btn" href="https://edukbdi.github.io/militersipil/">
+      Baca Artikel Lengkap
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+
+</div>
+</div>
+
+<!-- SUMBER -->
+<div class="sources-wrap">
+  <div class="sources-inner">
+    <p class="sources-title">Sumber &amp; Referensi</p>
+    <ol class="sources-list">
+      <li>Goodwin, Godfrey. <em>The Janissaries.</em> Saqi Books, 1994.</li>
+      <li>Finkel, Caroline. <em>Osman's Dream: The Story of the Ottoman Empire.</em> Basic Books, 2005.</li>
+      <li>Ágoston, Gábor &amp; Masters, Bruce (eds.). <em>Encyclopedia of the Ottoman Empire.</em> Facts on File, 2009.</li>
+      <li>Shaw, Stanford J. <em>History of the Ottoman Empire and Modern Turkey, Vol. 1.</em> Cambridge University Press, 1976.</li>
+      <li>Nicolle, David. <em>The Janissaries.</em> Osprey Publishing, 1995.</li>
+      <li>Imber, Colin. <em>The Ottoman Empire, 1300–1650.</em> Palgrave Macmillan, 2002.</li>
+    </ol>
+  </div>
+</div>
+</main>
+
+<!-- ══ SCRIPT ══ -->
+<script>
+  /* Partikel debu */
+  const dc = document.getElementById('dustContainer');
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'dust-p';
+    const sz = Math.random() * 2.2 + 0.4;
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*5+4).toFixed(1)}s;--mx:${(Math.random()*0.18+0.04).toFixed(2)};animation-delay:${(Math.random()*6).toFixed(1)}s;`;
+    dc.appendChild(p);
+  }
+
+  /* Scroll progress */
+  const bar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    bar.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+  }, { passive: true });
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal, .tl-card, .weapon-item').forEach(el => io.observe(el));
+
+  /* Stagger senjata */
+  document.querySelectorAll('.weapon-item').forEach((el, i) => { el.style.transitionDelay = (i * 0.1) + 's'; });
+</script>
+
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>

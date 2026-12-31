@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peacekeeper: Helm Biru di Zona Abu-Abu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══ DESIGN TOKENS — default DARK ═══ */
+    :root {
+      --black: #0d0d0d;
+      --white: #fafaf8;
+      --un-blue: #009edb;
+      --un-blue-dark: #0077b6;
+      --red: #c0392b;
+      --mid-gray: #9a9690;
+      --gold: #c9a84c;
+
+      /* Token yang berubah saat light/dark */
+      --bg-body: #0d0d0d;
+      --bg-paper: #111318;
+      --bg-article: #111318;
+      --bg-white-card: #1a1d24;
+      --bg-stat-band: #050505;
+      --bg-section-num: #050505;
+      --bg-pull-quote: #050505;
+      --bg-sidebar-card: #050505;
+      --bg-trinity: #1a1d24;
+      --bg-mission-panel: #1a1d24;
+      --bg-table: #1a1d24;
+      --bg-table-hover: #22262e;
+      --bg-table-head: #111318;
+      --bg-table-note: #111318;
+      --bg-endnotes-line: #fafaf8;
+      --bg-footer-article: #050505;
+      --bg-indonesia-row: #0d2233;
+
+      --text-body: #d0cfc8;
+      --text-heading: #fafaf8;
+      --text-card: rgba(212,210,205,0.85);
+      --text-muted: #7a7775;
+      --text-country: #e8e4dc;
+      --text-bar-num: #c0cfd8;
+
+      --border-card: rgba(255,255,255,0.08);
+      --border-table: rgba(255,255,255,0.07);
+      --border-endnote: rgba(255,255,255,0.15);
+
+      --bar-track-bg: rgba(255,255,255,0.1);
+      --table-note-color: #7a7775;
+      --ornament-line: rgba(255,255,255,0.15);
+
+      --case-box-bg: #1a1d24;
+      --case-box-border: rgba(255,255,255,0.1);
+      --fn-item-bg: #1a1d24;
+      --mc-card-bg: #1a1d24;
+      --mc-card-border: rgba(255,255,255,0.08);
+      --mission-row-hover: #22262e;
+      --mission-row-border: rgba(255,255,255,0.06);
+      --section-line-color: rgba(255,255,255,0.12);
+    }
+
+    /* ═══ LIGHT MODE TOKENS ═══ */
+    html.light {
+      --bg-body: #f4f1ea;
+      --bg-paper: #f4f1ea;
+      --bg-article: #f4f1ea;
+      --bg-white-card: #ffffff;
+      --bg-stat-band: #1a1a2e;
+      --bg-section-num: #1a1a2e;
+      --bg-pull-quote: #1a1a2e;
+      --bg-sidebar-card: #1a1a2e;
+      --bg-trinity: #ffffff;
+      --bg-mission-panel: #ffffff;
+      --bg-table: #ffffff;
+      --bg-table-hover: #f0ede6;
+      --bg-table-head: #f0ede6;
+      --bg-table-note: #f7f5f0;
+      --bg-endnotes-line: #0d0d0d;
+      --bg-footer-article: #1a1a2e;
+      --bg-indonesia-row: #eef7fd;
+
+      --text-body: #2a2a2a;
+      --text-heading: #0d0d0d;
+      --text-card: rgba(245,242,236,0.85);
+      --text-muted: #888;
+      --text-country: #0d0d0d;
+      --text-bar-num: #0077b6;
+
+      --border-card: rgba(0,0,0,0.08);
+      --border-table: #e8e4dc;
+      --border-endnote: #0d0d0d;
+
+      --bar-track-bg: #e8e4dc;
+      --table-note-color: #888;
+      --ornament-line: #ccc;
+
+      --case-box-bg: #ffffff;
+      --case-box-border: #ddd;
+      --fn-item-bg: #ffffff;
+      --mc-card-bg: #ffffff;
+      --mc-card-border: #ddd;
+      --mission-row-hover: #f7f5f0;
+      --mission-row-border: #f0ede6;
+      --section-line-color: #ccc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-body);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ─── HERO — selalu gelap ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: #0d0d0d;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 70%, rgba(0,119,182,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(201,168,76,0.12) 0%, transparent 45%),
+        linear-gradient(150deg, #0d0d0d 0%, #0f1f2e 60%, #0d0d0d 100%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,158,219,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,158,219,0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 80px 60px 70px;
+      max-width: 1100px;
+    }
+
+    .hero-rubrik {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--un-blue);
+      color: white;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-rubrik::before {
+      content: '●';
+      font-size: 6px;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 130px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      color: #fafaf8;
+      margin-bottom: 8px;
+    }
+
+    .hero-title .line-blue { color: var(--un-blue); display: block; }
+    .hero-title .line-outline {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.6);
+      color: transparent;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(15px, 1.8vw, 19px);
+      font-style: italic;
+      color: rgba(250,250,248,0.6);
+      max-width: 580px;
+      margin: 28px 0 48px;
+      line-height: 1.65;
+      border-left: 3px solid var(--un-blue);
+      padding-left: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250,250,248,0.35);
+    }
+
+    .hero-meta-item strong {
+      color: rgba(250,250,248,0.8);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      margin-bottom: 2px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(250,250,248,0.25);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(250,250,248,0.3), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── STAT BAND — selalu gelap ─── */
+    .stat-band {
+      background: var(--bg-stat-band);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-band-item {
+      padding: 32px 28px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .stat-band-item:last-child { border-right: none; }
+    .stat-band-item:hover { background: rgba(0,158,219,0.08); }
+
+    .stat-band-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      color: #fafaf8;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-band-num span { color: var(--un-blue); font-size: 24px; }
+
+    .stat-band-label {
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #9a9690;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ─── LAYOUT ─── */
+    .article-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 72px;
+      align-items: start;
+      background: var(--bg-article);
+      transition: background 0.3s;
+    }
+
+    .article-main { min-width: 0; }
+
+    /* ─── TYPOGRAPHY ─── */
+    .dropcap::first-letter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.8em;
+      float: left;
+      line-height: 0.75;
+      margin-right: 10px;
+      margin-top: 10px;
+      color: var(--un-blue);
+    }
+
+    p {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-body);
+      margin-bottom: 1.5em;
+      line-height: 1.88;
+      transition: color 0.3s;
+    }
+
+    p + p { text-indent: 1.5em; }
+    p.no-indent { text-indent: 0 !important; }
+
+    /* ─── SECTION HEAD ─── */
+    .section-head {
+      margin: 64px 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .section-num-block {
+      background: var(--bg-section-num);
+      color: var(--un-blue);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      padding: 6px 14px;
+      margin-right: 16px;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--section-line-color);
+      transition: background 0.3s;
+    }
+
+    h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-heading);
+      margin-bottom: 24px;
+      transition: color 0.3s;
+    }
+
+    /* ─── MISCONCEPTION CARDS ─── */
+    .misconception-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .mc-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--mc-card-border);
+      background: var(--mc-card-bg);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .mc-tag {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      padding: 20px 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+    }
+
+    .mc-tag.myth { background: #c0392b; color: white; }
+    .mc-tag.fact { background: var(--un-blue); color: white; }
+
+    .mc-body { padding: 20px 24px; }
+
+    .mc-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .mc-label.myth { color: #e05a4a; }
+    .mc-label.fact { color: var(--un-blue-dark); }
+
+    .mc-body p {
+      font-size: 14.5px;
+      margin: 0;
+      text-indent: 0 !important;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    /* ─── FUNCTION LIST ─── */
+    .function-list {
+      margin: 36px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .fn-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      background: var(--fn-item-bg);
+      border-left: 3px solid var(--un-blue);
+      transition: background 0.3s;
+    }
+
+    .fn-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--un-blue);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .fn-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .fn-text span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ─── PULL QUOTE ─── */
+    .pull-quote {
+      margin: 48px -20px;
+      padding: 40px 48px;
+      background: var(--bg-pull-quote);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .pull-quote::before {
+      content: '"';
+      position: absolute;
+      top: -30px; left: 28px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 200px;
+      color: var(--un-blue);
+      opacity: 0.09;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote p {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-style: italic;
+      color: #fafaf8 !important;
+      line-height: 1.55;
+      margin: 0;
+      text-indent: 0 !important;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pull-quote cite {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-style: normal;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--un-blue);
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── CONTRIBUTOR TABLE ─── */
+    .table-section { margin: 48px 0; }
+
+    .table-header {
+      background: #0d0d0d;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .table-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      color: #fafaf8;
+    }
+
+    .table-subtitle {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--un-blue);
+    }
+
+    .contrib-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-table);
+      font-size: 13.5px;
+      transition: background 0.3s;
+    }
+
+    .contrib-table thead tr {
+      background: var(--bg-table-head);
+      transition: background 0.3s;
+    }
+
+    .contrib-table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+      border-bottom: 2px solid var(--border-table);
+    }
+
+    .contrib-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-table);
+      color: var(--text-body);
+      vertical-align: middle;
+      transition: color 0.3s;
+    }
+
+    .contrib-table tr:hover td { background: var(--bg-table-hover); }
+
+    .rank-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .rank-top { color: var(--un-blue) !important; }
+
+    .country-name {
+      font-weight: 500;
+      color: var(--text-country);
+      transition: color 0.3s;
+    }
+
+    .country-region {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      letter-spacing: 0.05em;
+    }
+
+    .bar-cell { min-width: 120px; }
+
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .bar-track {
+      width: 70px;
+      height: 6px;
+      background: var(--bar-track-bg);
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--un-blue);
+      border-radius: 3px;
+    }
+
+    .bar-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      color: var(--text-bar-num);
+      white-space: nowrap;
+      min-width: 52px;
+      text-align: right;
+    }
+
+    .flag-emoji { font-size: 18px; margin-right: 8px; }
+
+    .row-indonesia td { background: var(--bg-indonesia-row) !important; }
+    .row-indonesia td:first-child { border-left: 3px solid var(--un-blue); }
+
+    .indonesia-badge {
+      display: inline-block;
+      background: var(--un-blue);
+      color: white;
+      font-size: 8px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .table-note {
+      font-size: 11px;
+      color: var(--table-note-color);
+      padding: 12px 16px;
+      background: var(--bg-table-note);
+      border-top: 1px solid var(--border-table);
+      font-style: italic;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ─── CASE STUDY CARDS ─── */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 36px 0;
+    }
+
+    .case-card {
+      background: var(--case-box-bg);
+      border: 1px solid var(--case-box-border);
+      overflow: hidden;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .case-card-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .case-card-header.success { background: #0077b6; }
+    .case-card-header.failure { background: #8b2e2e; }
+
+    .case-card-country {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      color: white;
+    }
+
+    .case-card-year { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+    .case-card-verdict {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      font-weight: 500;
+    }
+
+    .case-card-verdict.success { background: rgba(255,255,255,0.2); color: white; }
+    .case-card-verdict.failure { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+
+    .case-card-body { padding: 18px 20px; }
+
+    .case-card-mission {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--un-blue);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .case-card-body p {
+      font-size: 13.5px;
+      color: var(--text-body);
+      margin: 0;
+      text-indent: 0 !important;
+      line-height: 1.7;
+    }
+
+    /* ─── MISSION LIST ─── */
+    .mission-section { margin: 40px 0; }
+
+    .mission-tabs {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .mission-tab {
+      padding: 10px 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: 1px solid var(--border-table);
+      border-bottom: none;
+      background: var(--bg-table-head);
+      color: var(--text-muted);
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .mission-tab.active {
+      background: #0d0d0d;
+      color: var(--un-blue);
+      border-color: #0d0d0d;
+    }
+
+    .mission-panel {
+      border: 1px solid var(--border-table);
+      background: var(--bg-mission-panel);
+      display: none;
+      transition: background 0.3s;
+    }
+
+    .mission-panel.active { display: block; }
+
+    .mission-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--mission-row-border);
+      transition: background 0.15s;
+    }
+
+    .mission-row:last-child { border-bottom: none; }
+    .mission-row:hover { background: var(--mission-row-hover); }
+
+    .mission-acronym {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      color: var(--un-blue-dark);
+    }
+
+    .mission-info-name { font-size: 13px; font-weight: 500; color: var(--text-heading); margin-bottom: 2px; }
+    .mission-info-country { font-size: 11px; color: var(--text-muted); }
+
+    .mission-period {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .mission-status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .dot-active { background: #27ae60; }
+    .dot-closed { background: var(--mid-gray); }
+
+    /* ─── ORNAMENT ─── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0;
+    }
+
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--ornament-line);
+    }
+
+    .ornament span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar { position: sticky; top: 88px; }
+
+    .sidebar-card {
+      background: var(--bg-sidebar-card);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+
+    .sidebar-card-label {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--un-blue);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar-card p {
+      font-size: 13px;
+      color: var(--text-card);
+      margin-bottom: 0;
+      text-indent: 0 !important;
+      line-height: 1.7;
+    }
+
+    .sidebar-stat {
+      background: var(--un-blue);
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .sidebar-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: white; line-height: 1; }
+    .sidebar-stat-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 6px; line-height: 1.5; }
+
+    .sidebar-trinity {
+      background: var(--bg-trinity);
+      border: 1px solid var(--border-card);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      transition: background 0.3s;
+    }
+
+    .sidebar-trinity-label { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+
+    .trinity-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+    .trinity-item:last-child { margin-bottom: 0; }
+
+    .trinity-icon {
+      width: 28px; height: 28px;
+      background: #0d0d0d;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0;
+    }
+
+    .trinity-text strong { display: block; font-size: 11px; font-weight: 500; color: var(--text-heading); margin-bottom: 2px; }
+    .trinity-text span { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── ENDNOTES ─── */
+    .endnotes {
+      border-top: 3px solid var(--border-endnote);
+      padding-top: 32px;
+      margin-top: 80px;
+      transition: border-color 0.3s;
+    }
+
+    .endnotes-header {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.15em;
+      color: var(--text-heading);
+      margin-bottom: 18px;
+    }
+
+    .endnotes ol { list-style: decimal; padding-left: 20px; }
+
+    .endnotes li {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .endnotes li a { color: var(--un-blue-dark); text-decoration: none; }
+
+    /* ─── ARTICLE FOOTER (un-badge) — dihapus karena pakai KBDI footer ─── */
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 900px) {
+      .article-wrap { grid-template-columns: 1fr; padding: 48px 24px; gap: 0; }
+      .sidebar { position: static; margin-top: 56px; top: unset; }
+      .hero-content { padding: 56px 24px 52px; }
+      .hero-scroll { display: none; }
+      .stat-band { grid-template-columns: repeat(2, 1fr); }
+      .function-list { grid-template-columns: 1fr; }
+      .pull-quote { margin: 48px 0; padding: 32px 28px; }
+      .case-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: 52px; }
+      .stat-band { grid-template-columns: 1fr 1fr; }
+      .mission-tab { padding: 8px 12px; font-size: 11px; }
+
+      /* ── TABEL KONTRIBUTOR — mode HP ── */
+      .contrib-table { font-size: 12px; }
+      .contrib-table th,
+      .contrib-table td { padding: 8px 8px; }
+
+      /* Sembunyikan kolom Kawasan */
+      .col-kawasan { display: none !important; }
+
+      /* Sembunyikan bar grafis, tampilkan HANYA angka */
+      .bar-track { display: none !important; }
+      .bar-wrap { justify-content: flex-end; gap: 0; }
+      .bar-num {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 14px !important;
+        color: var(--un-blue) !important;
+        font-weight: 900;
+        min-width: unset;
+        white-space: nowrap;
+      }
+      /* Pastikan kolom bar-cell tidak terlalu kecil */
+      .bar-cell { min-width: 60px; }
+
+      .flag-emoji { font-size: 14px; margin-right: 3px; }
+      .indonesia-badge { display: none; }
+      .table-note { font-size: 10px; }
+    }
+
+
+  </style>
+</head>
+<body>
+
+<!-- KBDI Global Header -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+  #kbdi-header {
+    position: sticky; top: 0; z-index: 9999;
+    padding: 0 clamp(1.5rem, 5vw, 5rem);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+    box-sizing: border-box;
+  }
+  #kbdi-header.kbdi-scrolled { box-shadow: 0 4px 28px rgba(0,0,0,0.35); }
+  #kbdi-header.kbdi-light {
+    background: rgba(245,242,236,0.97);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  #kbdi-header.kbdi-light.kbdi-scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  #kbdi-header .kbdi-logo { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+  #kbdi-header .kbdi-logo-img { height:38px; width:auto; }
+  #kbdi-header .kbdi-logo-text { display:flex; flex-direction:column; gap:.05rem; }
+  #kbdi-header .kbdi-logo-name { font-family:'Bebas Neue','Impact',sans-serif; font-size:1.6rem; letter-spacing:.08em; color:#e87722; line-height:1; }
+  #kbdi-header .kbdi-logo-tagline { font-size:.62rem; color:#7a7f8e; letter-spacing:.12em; text-transform:uppercase; line-height:1; }
+  #kbdi-header.kbdi-light .kbdi-logo-tagline { color:#888; }
+  #kbdi-header .kbdi-header-right { display:flex; align-items:center; gap:1.2rem; }
+  #kbdi-header .kbdi-home-link { font-size:.72rem; text-transform:uppercase; letter-spacing:.15em; color:#7a7f8e; text-decoration:none; transition:color .2s; display:flex; align-items:center; gap:.4rem; }
+  #kbdi-header .kbdi-home-link:hover { color:#e87722; }
+  #kbdi-header.kbdi-light .kbdi-home-link { color:#888; }
+  #kbdi-header.kbdi-light .kbdi-home-link:hover { color:#d06010; }
+  #kbdi-header .kbdi-toggle { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:2rem; width:52px; height:28px; cursor:pointer; position:relative; transition:background .3s,border .3s; flex-shrink:0; padding:0; }
+  #kbdi-header.kbdi-light .kbdi-toggle { background:rgba(0,0,0,0.07); border:1px solid rgba(0,0,0,0.15); }
+  #kbdi-header .kbdi-toggle::before { content:''; position:absolute; top:4px; left:4px; width:20px; height:20px; border-radius:50%; background:#e87722; transition:transform .3s ease; }
+  #kbdi-header.kbdi-light .kbdi-toggle::before { transform:translateX(24px); }
+  #kbdi-header .kbdi-toggle-icon { position:absolute; top:50%; transform:translateY(-50%); font-size:.65rem; pointer-events:none; line-height:1; }
+  #kbdi-header .kbdi-icon-moon { left:6px; }
+  #kbdi-header .kbdi-icon-sun  { right:5px; }
+</style>
+<header id="kbdi-header">
+  <a href="https://edukbdi.github.io/" class="kbdi-logo">
+    <img src="https://edukbdi.github.io/logo_KBDI/kbdi_trans.png" alt="Logo KBDI" class="kbdi-logo-img">
+    <div class="kbdi-logo-text">
+      <span class="kbdi-logo-name">KBDI</span>
+      <span class="kbdi-logo-tagline">Komunitas Belajar Daring Indonesia</span>
+    </div>
+  </a>
+  <div class="kbdi-header-right">
+    <a href="https://edukbdi.github.io/" class="kbdi-home-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Beranda
+    </a>
+    <button class="kbdi-toggle" id="kbdiThemeToggle" title="Ganti tema">
+      <span class="kbdi-toggle-icon kbdi-icon-moon">🌙</span>
+      <span class="kbdi-toggle-icon kbdi-icon-sun">☀️</span>
+    </button>
+  </div>
+</header>
+<script>
+(function(){
+  var header = document.getElementById('kbdi-header');
+  var saved = localStorage.getItem('kbdi-theme');
+  if (saved === 'light') {
+    header.classList.add('kbdi-light');
+    document.documentElement.classList.add('light');
+  }
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('kbdi-scrolled', window.scrollY > 10);
+  });
+  document.getElementById('kbdiThemeToggle').addEventListener('click', function(){
+    header.classList.toggle('kbdi-light');
+    var isLight = header.classList.contains('kbdi-light');
+    localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+    document.documentElement.classList.toggle('light', isLight);
+    // sinkronisasi footer
+    var footer = document.getElementById('kbdi-footer');
+    if (footer) footer.classList.toggle('kbdi-light', isLight);
+  });
+})();
+</script>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-rubrik">Esai Analitik · Keamanan Internasional</div>
+    <div class="hero-eyebrow">Meluruskan yang Sering Disalahpahami</div>
+    <h1 class="hero-title">
+      <span>Peacekeeper:</span>
+      <span class="line-blue">Helm Biru di</span>
+      <span class="line-outline">Zona Abu-Abu</span>
+    </h1>
+    <p class="hero-subtitle">
+      Untuk Apa Peacekeeper Dikirim Jika PBB Tidak Bisa Melindungi Mereka?
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Topik</strong>Peacekeeping / Fungsi PBB</div>
+      <div class="hero-meta-item"><strong>Terbit</strong>April 2026</div>
+      <div class="hero-meta-item"><strong>Sumber</strong>UN · World Bank · Georgetown Univ. · CFR</div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══ STAT BAND ═══ -->
+<div class="stat-band">
+  <div class="stat-band-item">
+    <div class="stat-band-num">53.856<span> personel</span></div>
+    <div class="stat-band-label">Aktif di seluruh misi · Jan 2026</div>
+  </div>
+  <div class="stat-band-item">
+    <div class="stat-band-num">121<span> negara</span></div>
+    <div class="stat-band-label">Penyumbang pasukan perdamaian</div>
+  </div>
+  <div class="stat-band-item">
+    <div class="stat-band-num">71<span> misi</span></div>
+    <div class="stat-band-label">Operasi PBB sejak 1948 hingga kini</div>
+  </div>
+  <div class="stat-band-item">
+    <div class="stat-band-num">4.488<span>+</span></div>
+    <div class="stat-band-label">Peacekeepers gugur sejak 1948</div>
+  </div>
+</div>
+
+<!-- ═══ ARTICLE + SIDEBAR ═══ -->
+<div class="article-wrap">
+
+  <article class="article-main">
+
+    <p class="dropcap">
+      Setiap kali konflik bersenjata meledak di suatu sudut dunia dan kamera-kamera menangkap
+      gambar truk-truk putih dengan logo PBB dan prajurit berhelm biru, pertanyaan yang sama
+      selalu muncul dari publik: <em>mengapa mereka tidak berbuat apa-apa?</em>
+      Pertanyaan itu terdengar wajar. Namun di baliknya tersimpan sebuah kesalahpahaman fundamental
+      tentang apa yang sebenarnya dimaksud dengan "pasukan penjaga perdamaian" —
+      dan mengapa mereka bukan, dan memang tidak dirancang untuk menjadi, tentara penakluk.
+    </p>
+
+    <p>
+      Pasukan perdamaian PBB atau <em>peacekeepers</em> adalah salah satu inovasi terbesar
+      dalam sejarah hubungan internasional. Namun juga salah satu yang paling sering disalahmengerti,
+      disalahpahami, dan dijadikan kambing hitam atas kegagalan yang sesungguhnya merupakan
+      kegagalan politik — bukan kegagalan para prajurit yang berdiri di lapangan.
+    </p>
+
+    <!-- I -->
+    <div class="section-head">
+      <div class="section-num-block">I</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Apa Sebenarnya Fungsi Peacekeeper?</h2>
+
+    <p>
+      Berdasarkan prinsip resmi PBB, pasukan perdamaian bertugas untuk membantu negara-negara
+      yang baru keluar dari konflik untuk menciptakan kondisi bagi perdamaian yang berkelanjutan.
+      Ini bukan definisi yang sederhana — ia mencakup spektrum tugas yang sangat luas dan
+      sering kali lebih menyerupai kerja pembangunan sipil daripada operasi militer.
+    </p>
+
+    <div class="function-list">
+      <div class="fn-item">
+        <div class="fn-num">01</div>
+        <div class="fn-text">
+          <strong>Memantau Gencatan Senjata</strong>
+          <span>Mengawasi kepatuhan semua pihak pada perjanjian penghentian permusuhan dan melaporkan pelanggaran.</span>
+        </div>
+      </div>
+      <div class="fn-item">
+        <div class="fn-num">02</div>
+        <div class="fn-text">
+          <strong>Melindungi Warga Sipil</strong>
+          <span>Membentuk zona perlindungan dan menghalangi serangan langsung terhadap penduduk yang rentan.</span>
+        </div>
+      </div>
+      <div class="fn-item">
+        <div class="fn-num">03</div>
+        <div class="fn-text">
+          <strong>Demobilisasi Kombatan</strong>
+          <span>Membantu proses perlucutan senjata dan reintegrasi mantan tentara ke kehidupan sipil.</span>
+        </div>
+      </div>
+      <div class="fn-item">
+        <div class="fn-num">04</div>
+        <div class="fn-text">
+          <strong>Mendukung Pemilu</strong>
+          <span>Menjamin keamanan dan kenetralan proses pemilihan umum pasca-konflik.</span>
+        </div>
+      </div>
+      <div class="fn-item">
+        <div class="fn-num">05</div>
+        <div class="fn-text">
+          <strong>Reformasi Institusi</strong>
+          <span>Membantu membangun kembali sistem hukum, kepolisian, dan pemerintahan yang rusak akibat perang.</span>
+        </div>
+      </div>
+      <div class="fn-item">
+        <div class="fn-num">06</div>
+        <div class="fn-text">
+          <strong>Bantuan Kemanusiaan</strong>
+          <span>Memberikan layanan kesehatan, membangun infrastruktur, dan memastikan distribusi bantuan aman.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="no-indent">
+      Yang tidak ada dalam daftar di atas: berperang untuk mengalahkan salah satu pihak.
+      Inilah yang paling sering disalahpahami.
+    </p>
+
+    <!-- II -->
+    <div class="section-head">
+      <div class="section-num-block">II</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Lima Miskonsepsi yang Paling Umum</h2>
+
+    <p>
+      Kesalahpahaman tentang peacekeeping bukan hanya soal ketidaktahuan publik umum —
+      ia juga dipelihara oleh liputan media yang cenderung menonjolkan kegagalan
+      dan mengabaikan keberhasilan, serta oleh kepentingan politik yang ingin menggunakan
+      PBB sebagai bulan-bulanan. Berikut adalah miskonsepsi yang paling sering beredar:
+    </p>
+
+    <div class="misconception-grid">
+
+      <div class="mc-card">
+        <div class="mc-tag myth">Mitos</div>
+        <div class="mc-body">
+          <div class="mc-label myth">Miskonsepsi #1</div>
+          <p><strong>"Peacekeeper bisa masuk kapan saja ke negara yang berkonflik."</strong><br>
+          Salah. PBB hanya bisa mengirim pasukan dengan persetujuan eksplisit dari semua pihak utama yang berkonflik, termasuk pemerintah negara tuan rumah. Tanpa consent, pengiriman pasukan dianggap melanggar kedaulatan dan bisa memperburuk konflik. Ini sebabnya PBB tidak bisa langsung masuk ke Gaza atau Suriah tanpa izin.</p>
+        </div>
+      </div>
+
+      <div class="mc-card">
+        <div class="mc-tag myth">Mitos</div>
+        <div class="mc-body">
+          <div class="mc-label myth">Miskonsepsi #2</div>
+          <p><strong>"Peacekeeper harus berdiam diri dan tidak boleh menembak."</strong><br>
+          Tidak sepenuhnya benar. Peacekeeper diizinkan menggunakan kekuatan untuk membela diri dan untuk mempertahankan mandatnya — termasuk melindungi warga sipil yang terancam secara langsung. Yang dilarang adalah menggunakan kekuatan secara ofensif untuk mengalahkan salah satu pihak. Perbedaan antara "defensif" dan "ofensif" inilah yang sering diperdebatkan di lapangan.</p>
+        </div>
+      </div>
+
+      <div class="mc-card">
+        <div class="mc-tag myth">Mitos</div>
+        <div class="mc-body">
+          <div class="mc-label myth">Miskonsepsi #3</div>
+          <p><strong>"PBB punya tentara sendiri yang selalu siap dikirim."</strong><br>
+          PBB tidak memiliki angkatan bersenjata tetap. Setiap misi dibangun dari nol — PBB harus meminta pasukan dari negara anggota, menunggu persetujuan parlemen masing-masing negara, mengatur logistik, lalu baru memberangkatkan pasukan. Proses ini bisa memakan waktu berbulan-bulan. Keterlambatan inilah yang menyebabkan tragedi Rwanda — pasukan tidak tiba tepat waktu.</p>
+        </div>
+      </div>
+
+      <div class="mc-card">
+        <div class="mc-tag myth">Mitos</div>
+        <div class="mc-body">
+          <div class="mc-label myth">Miskonsepsi #4</div>
+          <p><strong>"Peacekeeping tidak pernah berhasil."</strong><br>
+          Data empiris mengatakan sebaliknya. Enam belas studi peer-reviewed yang dikompilasi oleh Profesor Lise Howard dari Georgetown University semuanya menyimpulkan bahwa peacekeeping secara signifikan mengurangi korban sipil, mempersingkat konflik, dan memperkuat perjanjian perdamaian. Kasus Namibia (1989), El Salvador (1991), dan Mozambik (1992) adalah contoh sukses yang jarang disebut media.</p>
+        </div>
+      </div>
+
+      <div class="mc-card">
+        <div class="mc-tag myth">Mitos</div>
+        <div class="mc-body">
+          <div class="mc-label myth">Miskonsepsi #5</div>
+          <p><strong>"Peacekeeper = tentara dari negara kaya yang menjajah."</strong><br>
+          Justru sebaliknya. Negara-negara penyumbang terbesar pasukan PBB adalah Bangladesh, Pakistan, India, Nepal, Rwanda, dan Ethiopia — semuanya negara berkembang. Negara-negara kaya seperti AS, Inggris, Prancis, dan Jerman hanya mengirim sedikit personel atau tidak sama sekali, meski mereka membayar porsi terbesar anggaran peacekeeping.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pull-quote">
+      <p>"Jika kita melihat secara sistematis seluruh rekam jejak — sebagian besar waktu, peacekeeping berhasil."</p>
+      <cite>— Prof. Lise Howard, Georgetown University · <em>Power in Peacekeeping</em> (2019)</cite>
+    </div>
+
+    <!-- III -->
+    <div class="section-head">
+      <div class="section-num-block">III</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Mengapa Peacekeeper Bukan Solusi untuk Segala Konflik</h2>
+
+    <p>
+      Peacekeeping dirancang untuk bekerja dalam kondisi spesifik: ketika semua pihak yang
+      bertikai sudah setuju untuk berdamai dan membutuhkan pihak ketiga yang netral untuk
+      mengawasi implementasinya. Ia adalah alat untuk <em>menjaga</em> perdamaian yang sudah ada,
+      bukan untuk <em>menciptakan</em> perdamaian di tengah perang yang masih berlangsung.
+    </p>
+
+    <p>
+      Masalahnya, konflik abad ke-21 semakin jarang berakhir dengan perdamaian formal.
+      Perang saudara, konflik proksi, pemberontakan bersenjata oleh kelompok non-negara —
+      semuanya memiliki karakteristik yang tidak cocok dengan desain asli peacekeeping.
+      Tidak ada "pihak utama" yang bisa memberi persetujuan. Tidak ada garis demarkasi yang jelas.
+      Tidak ada "pasca-konflik" — karena konfliknya belum selesai.
+    </p>
+
+    <p>
+      Seorang analis dari American Foreign Service Association merangkumnya dengan tepat:
+      peacekeeping paling sering gagal ketika anggota tetap Dewan Keamanan PBB mencoba
+      melakukannya setengah hati — ketika pasukan dikirim terlambat, terlalu sedikit,
+      atau tanpa mandat yang cukup kuat untuk bertindak. Kegagalan itu bukan kegagalan konsep,
+      melainkan kegagalan kemauan politik.
+    </p>
+
+    <div class="ornament"><span>✦ ✦ ✦</span></div>
+
+    <!-- IV — TABLE -->
+    <div class="section-head">
+      <div class="section-num-block">IV</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Siapa yang Mengirim Pasukan? Daftar Kontributor PBB</h2>
+
+    <p>
+      Salah satu fakta yang paling mengejutkan tentang peacekeeping adalah siapa yang
+      sesungguhnya menanggung bebannya. Dari 121 negara penyumbang, mayoritas besar
+      berasal dari kawasan Global South — sementara negara-negara yang paling banyak
+      berbicara soal perdamaian dunia di podium PBB justru mengirim paling sedikit pasukan.
+    </p>
+
+    <div class="table-section">
+      <div class="table-header">
+        <div>
+          <div class="table-title">Negara Kontributor Pasukan Perdamaian PBB</div>
+          <div class="table-subtitle">Berdasarkan data UN Peacekeeping · Januari 2026</div>
+        </div>
+      </div>
+      <table class="contrib-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Negara</th>
+            <th class="col-kawasan">Kawasan</th>
+            <th class="bar-cell">Personel Aktif</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank-num rank-top">1</span></td>
+            <td><span class="flag-emoji">🇧🇩</span><span class="country-name">Bangladesh</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Selatan</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">~7.400</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num rank-top">2</span></td>
+            <td><span class="flag-emoji">🇳🇵</span><span class="country-name">Nepal</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Selatan</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span class="bar-num">~6.900</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num rank-top">3</span></td>
+            <td><span class="flag-emoji">🇮🇳</span><span class="country-name">India</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Selatan</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="bar-num">~6.500</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num rank-top">4</span></td>
+            <td><span class="flag-emoji">🇵🇰</span><span class="country-name">Pakistan</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Selatan</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-num">~6.300</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num rank-top">5</span></td>
+            <td><span class="flag-emoji">🇷🇼</span><span class="country-name">Rwanda</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Timur</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-num">~5.300</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">6</span></td>
+            <td><span class="flag-emoji">🇪🇹</span><span class="country-name">Ethiopia</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Timur</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div><span class="bar-num">~4.800</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">7</span></td>
+            <td><span class="flag-emoji">🇬🇭</span><span class="country-name">Ghana</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Barat</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:53%"></div></div><span class="bar-num">~3.900</span></div></td>
+          </tr>
+          <tr class="row-indonesia">
+            <td><span class="rank-num">8</span></td>
+            <td>
+              <span class="flag-emoji">🇮🇩</span>
+              <span class="country-name">Indonesia</span>
+              <span class="indonesia-badge">Indonesia</span>
+            </td>
+            <td class="col-kawasan"><span class="country-region">Asia Tenggara</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:49%"></div></div><span class="bar-num">~2.736</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">9</span></td>
+            <td><span class="flag-emoji">🇲🇦</span><span class="country-name">Maroko</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Utara</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div><span class="bar-num">~2.500</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">10</span></td>
+            <td><span class="flag-emoji">🇸🇳</span><span class="country-name">Senegal</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Barat</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-num">~2.300</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">11</span></td>
+            <td><span class="flag-emoji">🇨🇳</span><span class="country-name">China</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Timur</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span class="bar-num">~2.200</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">12</span></td>
+            <td><span class="flag-emoji">🇹🇿</span><span class="country-name">Tanzania</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Timur</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="bar-num">~2.050</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">13</span></td>
+            <td><span class="flag-emoji">🇿🇦</span><span class="country-name">Afrika Selatan</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Selatan</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="bar-num">~1.750</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">14</span></td>
+            <td><span class="flag-emoji">🇳🇬</span><span class="country-name">Nigeria</span></td>
+            <td class="col-kawasan"><span class="country-region">Afrika Barat</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="bar-num">~1.580</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">15</span></td>
+            <td><span class="flag-emoji">🇮🇹</span><span class="country-name">Italia</span></td>
+            <td class="col-kawasan"><span class="country-region">Eropa</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div><span class="bar-num">~1.350</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">16</span></td>
+            <td><span class="flag-emoji">🇯🇴</span><span class="country-name">Yordania</span></td>
+            <td class="col-kawasan"><span class="country-region">Timur Tengah</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:21%"></div></div><span class="bar-num">~1.200</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">17</span></td>
+            <td><span class="flag-emoji">🇲🇾</span><span class="country-name">Malaysia</span></td>
+            <td class="col-kawasan"><span class="country-region">Asia Tenggara</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:17%"></div></div><span class="bar-num">~980</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">18</span></td>
+            <td><span class="flag-emoji">🇫🇷</span><span class="country-name">Prancis</span></td>
+            <td class="col-kawasan"><span class="country-region">Eropa</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-num">~830</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">19</span></td>
+            <td><span class="flag-emoji">🇬🇧</span><span class="country-name">Inggris</span></td>
+            <td class="col-kawasan"><span class="country-region">Eropa</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="bar-num">~360</span></div></td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">20</span></td>
+            <td><span class="flag-emoji">🇺🇸</span><span class="country-name">Amerika Serikat</span></td>
+            <td class="col-kawasan"><span class="country-region">Amerika Utara</span></td>
+            <td class="bar-cell"><div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-num">~27</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-note">
+        Catatan: Angka bersifat estimasi berdasarkan data UN Peacekeeping per Januari 2026 dan sumber terbuka. Dari 121 negara kontributor, 103 negara mengirim kurang dari 1.000 personel. Amerika Serikat — negara penyumbang anggaran terbesar — hanya mengirim 27 personel, semuanya staf non-tempur. Kanada, Australia, dan Jepang tidak mengirim pasukan tempur sama sekali.
+      </div>
+    </div>
+
+    <!-- IV — CASE STUDIES -->
+    <div class="section-head">
+      <div class="section-num-block">IV</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Belajar dari Lapangan: Misi yang Berhasil dan yang Gagal</h2>
+
+    <p>
+      Cara paling jujur untuk menilai peacekeeping adalah dengan melihat seluruh rekam jejaknya —
+      bukan hanya kegagalan yang paling sering dikutip media. Sejak akhir Perang Dingin,
+      PBB telah menyelesaikan misi kompleks di 16 konflik. Sebelas di antaranya berhasil
+      menjalankan mandat dan meninggalkan negara tuan rumah — dan tidak satu pun dari negara itu
+      kembali ke perang saudara. Dua pertiga tingkat keberhasilan itu jarang terdengar,
+      karena tragedi selalu lebih mudah dijual daripada rekonsiliasi yang sunyi.
+    </p>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-card-header success">
+          <div>
+            <div class="case-card-country">🇳🇦 Namibia</div>
+            <div class="case-card-year">UNTAG · 1989–1990</div>
+          </div>
+          <span class="case-card-verdict success">✓ Berhasil</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Transition Assistance Group</div>
+          <p>Misi paling sering disebut sebagai model peacekeeping ideal. Namibia — yang baru merdeka dari Afrika Selatan — berhasil menyelenggarakan pemilu bebas dan adil pertama dalam sejarahnya. 40% personel misi adalah perempuan. Hari ini Namibia adalah negara demokrasi stabil berpendapatan menengah atas.</p>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header success">
+          <div>
+            <div class="case-card-country">🇲🇿 Mozambik</div>
+            <div class="case-card-year">ONUMOZ · 1992–1994</div>
+          </div>
+          <span class="case-card-verdict success">✓ Berhasil</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Operation in Mozambique</div>
+          <p>Setelah 16 tahun perang saudara, ONUMOZ mengawasi gencatan senjata, demobilisasi pasukan, dan pemilu demokratis pertama pada 1994. Mozambik tidak kembali ke perang dan menjadi salah satu kisah sukses pembangunan pasca-konflik di Afrika.</p>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header success">
+          <div>
+            <div class="case-card-country">🇸🇻 El Salvador</div>
+            <div class="case-card-year">ONUSAL · 1991–1995</div>
+          </div>
+          <span class="case-card-verdict success">✓ Berhasil</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Observer Mission in El Salvador</div>
+          <p>Setelah 12 tahun perang saudara yang menewaskan 75.000 orang, ONUSAL memantau implementasi perjanjian damai antara pemerintah dan kelompok FMLN. PBB kemudian memuji transformasi El Salvador menjadi "negara demokratis dan damai."</p>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header success">
+          <div>
+            <div class="case-card-country">🇰🇭 Kamboja</div>
+            <div class="case-card-year">UNTAC · 1992–1993</div>
+          </div>
+          <span class="case-card-verdict success">✓ Berhasil</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Transitional Authority in Cambodia</div>
+          <p>Salah satu misi terbesar dan paling kompleks di era Perang Dingin. UNTAC mengawasi transisi pemerintahan pasca-Khmer Merah, menyelenggarakan pemilu, dan mereformasi sistem administrasi negara. Indonesia berkontribusi sekitar 2.000 personel dalam misi ini.</p>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header failure">
+          <div>
+            <div class="case-card-country">🇷🇼 Rwanda</div>
+            <div class="case-card-year">UNAMIR · 1993–1996</div>
+          </div>
+          <span class="case-card-verdict failure">✗ Gagal</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Assistance Mission for Rwanda</div>
+          <p>Kegagalan terbesar dalam sejarah PBB. Jenderal Roméo Dallaire memperingatkan New York jauh sebelum genosida dimulai — namun permintaannya untuk bertindak ditolak. 800.000 orang terbunuh dalam 100 hari. Dewan Keamanan justru memotong jumlah pasukan di tengah pembantaian.</p>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header failure">
+          <div>
+            <div class="case-card-country">🇧🇦 Bosnia</div>
+            <div class="case-card-year">UNPROFOR · 1992–1995</div>
+          </div>
+          <span class="case-card-verdict failure">✗ Gagal</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Protection Force</div>
+          <p>Pasukan Belanda (Dutchbat) tidak mampu mencegah pembantaian 8.000 Muslim Bosnia di Srebrenica — zona yang telah dideklarasikan PBB sebagai "safe area." Nama Srebrenica kini menjadi simbol permanen dari batas kemampuan mandat peacekeeping yang lemah.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="no-indent">
+      Pola yang konsisten dalam semua kasus di atas: misi yang berhasil adalah misi yang
+      memiliki mandat kuat, sumber daya memadai, dan dukungan politik berkelanjutan dari
+      Dewan Keamanan. Misi yang gagal hampir selalu ditandai oleh salah satu — atau ketiga-tiganya
+      — dari elemen itu yang absen.
+    </p>
+
+    <p>
+      Dua krisis terbaru mempertegas pola ini dengan cara yang paling menyakitkan:
+    </p>
+
+    <div class="case-grid">
+      <div class="case-card" style="border: 2px solid #8b2e2e;">
+        <div class="case-card-header failure">
+          <div>
+            <div class="case-card-country">🇱🇧 Lebanon</div>
+            <div class="case-card-year">UNIFIL · Maret 2026</div>
+          </div>
+          <span class="case-card-verdict failure">⚠ Kasus Terbaru</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Interim Force in Lebanon · Misi Aktif sejak 1978</div>
+          <p>
+            Pada 29 Maret 2026, proyektil menghantam pos UNIFIL di Adchit al-Qusayr.
+            <strong>Prajurit Kepala Fahrizal Rhomadhon</strong> (27 tahun) gugur.
+            Keesokan harinya, ledakan menghancurkan konvoi logistik di Bani Hayyan —
+            menewaskan <strong>Kapten Infanteri Zulmi Aditya Iskandar</strong> (33 tahun)
+            dan <strong>Sersan Satu Muhammad Nur Ichwan</strong> (25 tahun).
+            Ketiganya anggota Kontingen Garuda Indonesia.
+            Total korban tewas akibat kekerasan dalam sejarah UNIFIL kini menjadi 97 orang —
+            menjadikannya misi PBB dengan korban jiwa tertinggi sepanjang sejarah.
+            PBB membuka investigasi, namun akses ke lokasi kejadian terhambat oleh eskalasi
+            konflik Israel–Hizbullah yang masih berlangsung.
+          </p>
+        </div>
+      </div>
+
+      <div class="case-card" style="border: 2px solid #8b2e2e;">
+        <div class="case-card-header failure">
+          <div>
+            <div class="case-card-country">🇨🇩 Kongo (DRC)</div>
+            <div class="case-card-year">MONUSCO · Januari 2025</div>
+          </div>
+          <span class="case-card-verdict failure">⚠ Kasus Terbaru</span>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-mission">UN Organization Stabilization Mission in DRC · Aktif sejak 2010</div>
+          <p>
+            Pada 24 Januari 2025, dua peacekeeper Afrika Selatan —
+            <strong>Mokote Joseph Mobe</strong> dan <strong>Andries Tshidiso Mabele</strong> —
+            tewas dalam bentrokan langsung dengan pemberontak M23 di kota Sake, Kongo timur.
+            Total enam personel PBB gugur dalam serangkaian serangan periode ini.
+            MONUSCO menghadapi dilema klasik: pasukan terlalu kecil untuk membuat
+            perbedaan nyata di wilayah seluas Eropa Barat, namun cukup besar untuk
+            menjadi sasaran empuk bagi puluhan kelompok bersenjata yang beroperasi di sana.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- V — DAFTAR MISI -->
+    <div class="section-head">
+      <div class="section-num-block">V</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Daftar Misi Perdamaian PBB: Aktif dan Selesai</h2>
+
+    <p>
+      Sejak 1948, PBB telah menjalankan lebih dari 71 operasi perdamaian di seluruh dunia.
+      Saat ini terdapat 11 misi aktif. Berikut daftar selengkapnya, dibagi berdasarkan status:
+    </p>
+
+    <div class="mission-section">
+      <div class="mission-tabs">
+        <div class="mission-tab active" onclick="showTab('aktif', this)">Misi Aktif (11)</div>
+        <div class="mission-tab" onclick="showTab('selesai-afrika', this)">Selesai · Afrika</div>
+        <div class="mission-tab" onclick="showTab('selesai-asia', this)">Selesai · Asia &amp; Pasifik</div>
+        <div class="mission-tab" onclick="showTab('selesai-lain', this)">Selesai · Amerika &amp; Eropa</div>
+      </div>
+
+      <!-- AKTIF -->
+      <div class="mission-panel active" id="tab-aktif">
+        <div class="mission-row">
+          <div class="mission-acronym">MINURSO</div>
+          <div><div class="mission-info-name">UN Mission for the Referendum in Western Sahara</div><div class="mission-info-country">🇲🇦 Sahara Barat</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1991–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">MINUSCA</div>
+          <div><div class="mission-info-name">UN Multidimensional Integrated Stabilization Mission in CAR</div><div class="mission-info-country">🇨🇫 Republik Afrika Tengah</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>2014–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">MONUSCO</div>
+          <div><div class="mission-info-name">UN Organization Stabilization Mission in DRC</div><div class="mission-info-country">🇨🇩 Kongo (DRC)</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>2010–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNDOF</div>
+          <div><div class="mission-info-name">UN Disengagement Observer Force</div><div class="mission-info-country">🇸🇾 Dataran Tinggi Golan</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1974–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNFICYP</div>
+          <div><div class="mission-info-name">UN Peacekeeping Force in Cyprus</div><div class="mission-info-country">🇨🇾 Siprus</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1964–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNIFIL</div>
+          <div><div class="mission-info-name">UN Interim Force in Lebanon</div><div class="mission-info-country">🇱🇧 Lebanon</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1978–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNISFA</div>
+          <div><div class="mission-info-name">UN Interim Security Force for Abyei</div><div class="mission-info-country">🇸🇩 Abyei (Sudan/Sudan Selatan)</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>2011–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMIK</div>
+          <div><div class="mission-info-name">UN Interim Administration Mission in Kosovo</div><div class="mission-info-country">🇽🇰 Kosovo</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1999–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMISS</div>
+          <div><div class="mission-info-name">UN Mission in South Sudan</div><div class="mission-info-country">🇸🇸 Sudan Selatan</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>2011–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMOGIP</div>
+          <div><div class="mission-info-name">UN Military Observer Group in India and Pakistan</div><div class="mission-info-country">🇮🇳🇵🇰 Kashmir</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1949–kini</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNTSO</div>
+          <div><div class="mission-info-name">UN Truce Supervision Organization</div><div class="mission-info-country">🇮🇱 Timur Tengah</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-active"></span>1948–kini</div>
+        </div>
+      </div>
+
+      <!-- SELESAI AFRIKA -->
+      <div class="mission-panel" id="tab-selesai-afrika">
+        <div class="mission-row">
+          <div class="mission-acronym">UNAVEM I–III</div>
+          <div><div class="mission-info-name">UN Angola Verification Mission (I, II, III)</div><div class="mission-info-country">🇦🇴 Angola</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1989–1997</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNAMIR</div>
+          <div><div class="mission-info-name">UN Assistance Mission for Rwanda</div><div class="mission-info-country">🇷🇼 Rwanda</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1993–1996</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">ONUMOZ</div>
+          <div><div class="mission-info-name">UN Operation in Mozambique</div><div class="mission-info-country">🇲🇿 Mozambik</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1992–1994</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNTAG</div>
+          <div><div class="mission-info-name">UN Transition Assistance Group</div><div class="mission-info-country">🇳🇦 Namibia</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1989–1990</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNAMSIL</div>
+          <div><div class="mission-info-name">UN Mission in Sierra Leone</div><div class="mission-info-country">🇸🇱 Sierra Leone</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1999–2005</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMIL</div>
+          <div><div class="mission-info-name">UN Mission in Liberia</div><div class="mission-info-country">🇱🇷 Liberia</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2003–2018</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNOCI</div>
+          <div><div class="mission-info-name">UN Operation in Côte d'Ivoire</div><div class="mission-info-country">🇨🇮 Pantai Gading</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2004–2017</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">MINUSMA</div>
+          <div><div class="mission-info-name">UN Multidimensional Integrated Stabilization Mission in Mali</div><div class="mission-info-country">🇲🇱 Mali</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2013–2023</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNOSOM I–II</div>
+          <div><div class="mission-info-name">UN Operation in Somalia (I & II)</div><div class="mission-info-country">🇸🇴 Somalia</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1992–1995</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">ONUB</div>
+          <div><div class="mission-info-name">UN Operation in Burundi</div><div class="mission-info-country">🇧🇮 Burundi</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2004–2006</div>
+        </div>
+      </div>
+
+      <!-- SELESAI ASIA -->
+      <div class="mission-panel" id="tab-selesai-asia">
+        <div class="mission-row">
+          <div class="mission-acronym">UNTAC</div>
+          <div><div class="mission-info-name">UN Transitional Authority in Cambodia</div><div class="mission-info-country">🇰🇭 Kamboja</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1992–1993</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNTAET</div>
+          <div><div class="mission-info-name">UN Transitional Administration in East Timor</div><div class="mission-info-country">🇹🇱 Timor-Leste</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1999–2002</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMISET</div>
+          <div><div class="mission-info-name">UN Mission of Support in East Timor</div><div class="mission-info-country">🇹🇱 Timor-Leste</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2002–2005</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNMIT</div>
+          <div><div class="mission-info-name">UN Integrated Mission in Timor-Leste</div><div class="mission-info-country">🇹🇱 Timor-Leste</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2006–2012</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNGOMAP</div>
+          <div><div class="mission-info-name">UN Good Offices Mission in Afghanistan & Pakistan</div><div class="mission-info-country">🇦🇫🇵🇰 Afghanistan / Pakistan</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1988–1990</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNIIMOG</div>
+          <div><div class="mission-info-name">UN Iran-Iraq Military Observer Group</div><div class="mission-info-country">🇮🇷🇮🇶 Iran / Irak</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1988–1991</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNAMIC</div>
+          <div><div class="mission-info-name">UN Advance Mission in Cambodia</div><div class="mission-info-country">🇰🇭 Kamboja</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1991–1992</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNAVEM I</div>
+          <div><div class="mission-info-name">UN Iraq-Kuwait Observation Mission</div><div class="mission-info-country">🇮🇶🇰🇼 Irak / Kuwait</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1991–2003</div>
+        </div>
+      </div>
+
+      <!-- SELESAI LAIN -->
+      <div class="mission-panel" id="tab-selesai-lain">
+        <div class="mission-row">
+          <div class="mission-acronym">ONUSAL</div>
+          <div><div class="mission-info-name">UN Observer Mission in El Salvador</div><div class="mission-info-country">🇸🇻 El Salvador</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1991–1995</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">MINUGUA</div>
+          <div><div class="mission-info-name">UN Verification Mission in Guatemala</div><div class="mission-info-country">🇬🇹 Guatemala</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1997</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">ONUCA</div>
+          <div><div class="mission-info-name">UN Observer Group in Central America</div><div class="mission-info-country">🌎 Amerika Tengah (5 negara)</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1989–1992</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">MINUSTAH</div>
+          <div><div class="mission-info-name">UN Stabilization Mission in Haiti</div><div class="mission-info-country">🇭🇹 Haiti</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>2004–2017</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNPROFOR</div>
+          <div><div class="mission-info-name">UN Protection Force</div><div class="mission-info-country">🇧🇦 Bosnia-Herzegovina / Kroasia</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1992–1995</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNTAES</div>
+          <div><div class="mission-info-name">UN Transitional Administration in Eastern Slavonia</div><div class="mission-info-country">🇭🇷 Kroasia</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1996–1998</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">DOMREP</div>
+          <div><div class="mission-info-name">Mission of the Representative of the SG in Dominican Republic</div><div class="mission-info-country">🇩🇴 Republik Dominika</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1965–1966</div>
+        </div>
+        <div class="mission-row">
+          <div class="mission-acronym">UNEF I & II</div>
+          <div><div class="mission-info-name">UN Emergency Force (I & II)</div><div class="mission-info-country">🇪🇬 Mesir / Semenanjung Sinai</div></div>
+          <div class="mission-period"><span class="mission-status-dot dot-closed"></span>1956–1979</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(id, el) {
+        document.querySelectorAll('.mission-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.mission-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + id).classList.add('active');
+        el.classList.add('active');
+      }
+    </script>
+
+    <!-- VI — KETIDAKSEIMBANGAN -->
+    <div class="section-head">
+      <div class="section-num-block">VI</div>
+      <div class="section-line"></div>
+    </div>
+    <h2>Ketidakseimbangan yang Perlu Dibicarakan</h2>
+
+    <p>
+      Tabel di atas menyimpan sebuah paradoks yang jarang dibahas secara terbuka.
+      Negara-negara yang paling vokal dalam mendukung perdamaian dunia di Dewan Keamanan —
+      Amerika Serikat, Inggris, Prancis — adalah mereka yang paling sedikit menempatkan
+      nyawa prajuritnya di zona berbahaya. Sementara Bangladesh, Nepal, Indonesia, dan Rwanda
+      mengirim ribuan orang setiap tahun ke medan konflik yang bukan konflik mereka.
+    </p>
+
+    <p>
+      Insentif finansial memang ada: PBB membayar reimbursement sekitar $1.428 dolar AS per
+      prajurit per bulan kepada negara penyumbang, yang menjadikan peacekeeping semacam
+      program ekonomi bagi angkatan bersenjata negara berkembang. Namun ini tidak serta-merta
+      mengurangi nilai pengorbanan mereka — atau mengalihkan tanggung jawab moral dari
+      negara-negara kaya yang memilih untuk membayar daripada berpartisipasi secara langsung.
+    </p>
+
+    <div class="pull-quote">
+      <p>Peacekeeping bukan proyek negara kaya untuk negara miskin. Ia adalah proyek negara berkembang yang dikerjakan untuk kepentingan stabilitas global yang manfaatnya justru paling banyak dinikmati oleh negara-negara yang tidak mengirim satu pun prajurit ke lapangan.</p>
+    </div>
+
+    <p>
+      Pada akhirnya, memahami apa itu peacekeeper — dan apa yang bukan menjadi tugasnya —
+      adalah prasyarat untuk bisa mengevaluasinya secara adil. Mengkritik peacekeeper
+      karena tidak menghentikan genosida adalah seperti mengkritik penjaga pantai
+      karena tidak memadamkan kebakaran hutan: mereka dilatih dan dilengkapi
+      untuk tugas yang berbeda, dengan aturan main yang sudah ditetapkan sejak awal.
+    </p>
+
+    <p>
+      Reformasi yang dibutuhkan bukan pada prajurit-prajurit yang berdiri di lapangan
+      dengan helm biru dan risiko nyata di atas kepala mereka.
+      Reformasi yang dibutuhkan ada di lantai Dewan Keamanan —
+      di mana keputusan tentang mandat, anggaran, dan kemauan politik
+      dibuat oleh mereka yang paling jauh dari bahaya.
+    </p>
+
+    <!-- ENDNOTES -->
+    <div class="endnotes">
+      <div class="endnotes-header">Sumber & Referensi</div>
+      <ol>
+        <li>United Nations Peacekeeping. <em>Principles of Peacekeeping.</em> <a href="https://peacekeeping.un.org/en/principles-of-peacekeeping">peacekeeping.un.org</a></li>
+        <li>United Nations Peacekeeping. <em>Troop and Police Contributors, January 2026.</em> <a href="https://peacekeeping.un.org/en/troop-and-police-contributors">peacekeeping.un.org</a></li>
+        <li>World Bank Blog. <em>"Most People Think Peacekeeping Doesn't Work. They're Wrong."</em> Maret 2024. <a href="https://blogs.worldbank.org">blogs.worldbank.org</a></li>
+        <li>Lise Howard. <em>Power in Peacekeeping.</em> Cambridge University Press, 2019.</li>
+        <li>Council on Foreign Relations Education. <em>"What Is Peacekeeping?"</em> <a href="https://education.cfr.org">education.cfr.org</a></li>
+        <li>American Foreign Service Association. <em>"Why Peacekeeping Fails."</em> <a href="https://afsa.org/why-peacekeeping-fails">afsa.org</a></li>
+        <li>UN News. <em>"Does UN Peacekeeping Work? Here's What the Data Says."</em> Desember 2022.</li>
+        <li>The New Humanitarian. <em>"The Changing Face of Peacekeeping."</em> Juli 2024.</li>
+        <li>World Population Review. <em>"UN Peacekeepers by Country 2026."</em></li>
+      </ol>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-stat">
+      <div class="sidebar-stat-num">90%</div>
+      <div class="sidebar-stat-label">Misi PBB dinilai berhasil mencapai tujuan utamanya berdasarkan 16 studi peer-reviewed</div>
+    </div>
+
+    <div class="sidebar-trinity">
+      <div class="sidebar-trinity-label">Tiga Prinsip Dasar · "Holy Trinity"</div>
+      <div class="trinity-item">
+        <div class="trinity-icon">🤝</div>
+        <div class="trinity-text">
+          <strong>Consent</strong>
+          <span>Persetujuan semua pihak utama yang berkonflik wajib ada sebelum pasukan dikirim.</span>
+        </div>
+      </div>
+      <div class="trinity-item">
+        <div class="trinity-icon">⚖️</div>
+        <div class="trinity-text">
+          <strong>Impartiality</strong>
+          <span>Tidak memihak — namun bukan berarti pasif. Peacekeeper bisa menegur pelanggaran siapapun.</span>
+        </div>
+      </div>
+      <div class="trinity-item">
+        <div class="trinity-icon">🛡️</div>
+        <div class="trinity-text">
+          <strong>Minimum Force</strong>
+          <span>Kekuatan hanya digunakan untuk membela diri dan mempertahankan mandat, tidak untuk menyerang.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-label">Fakta Menarik</div>
+      <p>Tahun 1988, Nobel Perdamaian diberikan kepada seluruh pasukan perdamaian PBB sebagai institusi — pengakuan terhadap kontribusi kolektif ribuan prajurit dari puluhan negara yang bertugas di zona konflik sejak 1948.</p>
+    </div>
+
+    <div class="sidebar-card" style="background:#0077b6;">
+      <div class="sidebar-card-label" style="color:rgba(255,255,255,0.6);">Indonesia & PBB</div>
+      <p style="color:rgba(255,255,255,0.85);">Indonesia adalah negara ke-8 terbesar penyumbang pasukan PBB dengan ~2.736 personel aktif di 8 misi. Kontingen Garuda telah beroperasi sejak 1956 — menjadikan Indonesia salah satu kontributor paling konsisten dalam sejarah peacekeeping.</p>
+    </div>
+
+    <div class="sidebar-card" style="background:#1a1a1a;">
+      <div class="sidebar-card-label">Paradoks Anggaran</div>
+      <p>AS membayar 27% anggaran peacekeeping PBB (~$2 miliar/tahun) namun hanya mengirim 27 personel. Bangladesh membayar lebih kecil namun mengirim 7.400 prajurit. Siapa yang sebenarnya menanggung beban perdamaian dunia?</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- KBDI Global Footer -->
+<style>
+  #kbdi-footer {
+    position:relative; z-index:5;
+    padding: 2.5rem clamp(1.5rem,5vw,5rem);
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:1rem;
+    font-family:'DM Sans','Segoe UI',sans-serif;
+    border-top:1px solid rgba(255,255,255,0.08);
+    background: #0d0d0d;
+    transition:border-color .3s;
+    box-sizing:border-box;
+  }
+  #kbdi-footer.kbdi-light { border-top:1px solid rgba(0,0,0,0.1); background:#f5f2ec; }
+  #kbdi-footer .kbdi-footer-brand { font-family:'Bebas Neue','Impact',sans-serif; font-size:1.4rem; color:#e87722; letter-spacing:.1em; text-decoration:none; }
+  #kbdi-footer .kbdi-footer-discord { display:flex; align-items:center; gap:.6rem; text-decoration:none; transition:opacity .2s,transform .2s; }
+  #kbdi-footer .kbdi-footer-discord:hover { opacity:.8; transform:translateY(-1px); }
+  #kbdi-footer .kbdi-footer-discord img { height:28px; width:auto; }
+  #kbdi-footer .kbdi-footer-discord-text { display:flex; flex-direction:column; gap:.1rem; }
+  #kbdi-footer .kbdi-footer-discord-label { font-size:.68rem; text-transform:uppercase; letter-spacing:.12em; color:#7289da; font-weight:500; }
+  #kbdi-footer .kbdi-footer-discord-sub { font-size:.62rem; color:#7a7f8e; letter-spacing:.08em; }
+  #kbdi-footer .kbdi-footer-copy { font-size:.72rem; color:#7a7f8e; letter-spacing:.05em; }
+  #kbdi-footer.kbdi-light .kbdi-footer-copy { color:#888; }
+  #kbdi-footer.kbdi-light .kbdi-footer-discord-sub { color:#888; }
+</style>
+<footer id="kbdi-footer">
+  <a href="https://edukbdi.github.io/" class="kbdi-footer-brand">KBDI</a>
+  <a href="https://discord.gg/63S9tMaa" target="_blank" rel="noopener" class="kbdi-footer-discord">
+    <img src="https://edukbdi.github.io/foto/logodiscord.png" alt="Discord KBDI">
+    <div class="kbdi-footer-discord-text">
+      <span class="kbdi-footer-discord-label">Gabung Discord</span>
+      <span class="kbdi-footer-discord-sub">Komunitas KBDI</span>
+    </div>
+  </a>
+  <span class="kbdi-footer-copy">© 2026 Komunitas Belajar Daring Indonesia — edukbdi.github.io</span>
+</footer>
+<script>
+(function(){
+  var footer = document.getElementById('kbdi-footer');
+  function syncTheme(){
+    var isLight = localStorage.getItem('kbdi-theme') === 'light';
+    footer.classList.toggle('kbdi-light', isLight);
+  }
+  syncTheme();
+  window.addEventListener('storage', syncTheme);
+})();
+</script>
+
+</body>
+</html>

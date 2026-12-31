@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekspedisi Ferdinand Magellan: Kisah Pelayaran Mengelilingi Bumi Pertama</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1209;
+    --parchment: #f5edd8;
+    --parchment-dark: #e8dcc0;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --rust: #c0522a;
+    --ocean: #1a3a4a;
+    --ocean-mid: #2d5f72;
+    --ocean-light: #4a8fa6;
+    --sea-foam: #c8e6f0;
+
+    /* ══ DEFAULT = DARK MODE ══
+       Background gelap, teks terang
+    ══════════════════════════════ */
+    --bg-body:           #0d1820;
+    --bg-article:        #111e28;
+    --bg-section:        #0f1e2a;
+    --bg-sources:        #0d1820;
+    --text-body:         #d4c9b0;
+    --text-heading:      #e8dcc0;
+    --text-muted:        #8a9aa8;
+    --border-rule:       rgba(184,134,11,0.25);
+    --pullquote-border:  #b8860b;
+    --pullquote-bg-grad: rgba(184,134,11,0.08);
+    --pullquote-text:    #e8dcc0;
+    --tl-section-bg:     linear-gradient(to bottom, #0f1e2a 0%, #0d1820 100%);
+    --tl-dot-ring:       #0f1e2a;
+    --tl-date-color:     #4a8fa6;
+    --tl-text-color:     #b8a990;
+    --tl-title-color:    #d4c9b0;
+    --sources-text:      #8a9aa8;
+    --tag-depart-bg:     rgba(74,143,166,0.15);
+    --tag-depart-color:  #4a8fa6;
+    --tag-crisis-bg:     rgba(192,82,42,0.15);
+    --tag-crisis-color:  #c0522a;
+    --tag-discover-bg:   rgba(184,134,11,0.18);
+    --tag-discover-color:#d4a017;
+    --tag-death-bg:      rgba(180,30,30,0.15);
+    --tag-death-color:   #e05050;
+    --tag-return-bg:     rgba(74,143,166,0.18);
+    --tag-return-color:  #4a8fa6;
+    --dropcap-color:     #d4a017;
+    --h2-color:          #d4c9b0;
+    --stats-bg:          #0a1520;
+    --legacy-text:       rgba(245,237,216,0.82);
+  }
+
+  /* ══ LIGHT MODE = parchment terang ══ */
+  html.light {
+    --bg-body:           #f5edd8;
+    --bg-article:        #f5edd8;
+    --bg-section:        #e8dcc0;
+    --bg-sources:        #f5edd8;
+    --text-body:         #1a1209;
+    --text-heading:      #1a3a4a;
+    --text-muted:        #5a4a2a;
+    --border-rule:       rgba(184,134,11,0.3);
+    --pullquote-border:  #b8860b;
+    --pullquote-bg-grad: rgba(184,134,11,0.06);
+    --pullquote-text:    #1a3a4a;
+    --tl-section-bg:     linear-gradient(to bottom, #e8dcc0 0%, #f5edd8 100%);
+    --tl-dot-ring:       #e8dcc0;
+    --tl-date-color:     #2d5f72;
+    --tl-text-color:     #3a2e1a;
+    --tl-title-color:    #1a3a4a;
+    --sources-text:      #5a4a2a;
+    --tag-depart-bg:     rgba(26,58,74,0.12);
+    --tag-depart-color:  #1a3a4a;
+    --tag-crisis-bg:     rgba(139,37,0,0.12);
+    --tag-crisis-color:  #8b2500;
+    --tag-discover-bg:   rgba(184,134,11,0.15);
+    --tag-discover-color:#b8860b;
+    --tag-death-bg:      rgba(60,0,0,0.15);
+    --tag-death-color:   #6b0000;
+    --tag-return-bg:     rgba(26,58,74,0.2);
+    --tag-return-color:  #1a3a4a;
+    --dropcap-color:     #1a3a4a;
+    --h2-color:          #1a3a4a;
+    --stats-bg:          #1a3a4a;
+    --legacy-text:       rgba(245,237,216,0.8);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* ── READING PROGRESS ── */
+  #mg-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    z-index: 300;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  body {
+    font-family: 'Crimson Text', Georgia, serif;
+    background-color: var(--bg-body);
+    color: var(--text-body);
+    font-size: 19px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ── HERO ────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 68px);
+    background: var(--ocean);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    margin-top: 0;
+  }
+
+  /* animated "waves" SVG background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(74,143,166,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(26,58,74,0.6) 0%, transparent 50%),
+      linear-gradient(180deg, #0d2233 0%, #1a3a4a 40%, #2d5f72 100%);
+  }
+
+  .hero-waves {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 180px;
+    opacity: 0.35;
+  }
+
+  /* star field */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,240,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 28%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 8%, rgba(255,255,200,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 38%, rgba(255,255,220,0.7) 0%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+  }
+
+  .hero-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--parchment);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: rgba(245,237,216,0.75);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-meta {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: rgba(245,237,216,0.5);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  .hero-compass {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s forwards, spin 20s 1.2s linear infinite;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(212,160,23,0.5));
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(245,237,216,0.4);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(245,237,216,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── STATS BAR ────────────────────────────── */
+  .stats-bar {
+    background: var(--stats-bg);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transition: background 0.3s ease;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(184,134,11,0.3);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,0.55);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ── ARTICLE BODY ─────────────────────────── */
+  .article-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    background: var(--bg-article);
+    transition: background 0.3s ease;
+  }
+
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--h2-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+  }
+
+  .dropcap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.2em;
+    font-weight: 900;
+    float: left;
+    line-height: 0.75;
+    margin: 0.08em 0.08em 0 0;
+    color: var(--dropcap-color);
+    padding-right: 0.05em;
+  }
+
+  p { margin-bottom: 1.3em; }
+
+  .pull-quote {
+    border-left: 4px solid var(--pullquote-border);
+    margin: 2.5rem 0;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(to right, var(--pullquote-bg-grad), transparent);
+    transition: background 0.3s ease;
+  }
+
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--pullquote-text);
+    line-height: 1.5;
+    transition: color 0.3s ease;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.8rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0;
+    color: var(--gold);
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .divider span {
+    font-size: 1.2rem;
+  }
+
+  /* ── TIMELINE ─────────────────────────────── */
+  .timeline-section {
+    background: var(--tl-section-bg);
+    padding: 5rem 2rem;
+    transition: background 0.3s ease;
+  }
+
+  .timeline-header {
+    max-width: 780px;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* vertical spine */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--ocean-mid), var(--gold));
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 3.5rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* alternate: odd items: content left, empty right */
+  .timeline-item:nth-child(odd) .tl-content {
+    grid-column: 1;
+    text-align: right;
+    padding-right: 2.5rem;
+  }
+  .timeline-item:nth-child(odd) .tl-empty {
+    grid-column: 3;
+  }
+
+  /* even items: empty left, content right */
+  .timeline-item:nth-child(even) .tl-content {
+    grid-column: 3;
+    text-align: left;
+    padding-left: 2.5rem;
+    order: 3;
+  }
+  .timeline-item:nth-child(even) .tl-empty {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .tl-node {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 0.5rem;
+    z-index: 2;
+  }
+
+  .tl-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ocean);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 5px var(--tl-dot-ring), 0 0 0 7px rgba(184,134,11,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .timeline-item:hover .tl-dot {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 5px var(--tl-dot-ring), 0 0 0 10px rgba(184,134,11,0.4);
+  }
+
+  .tl-date {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tl-date-color);
+    margin-top: 0.5rem;
+    white-space: nowrap;
+    text-align: center;
+    transition: color 0.3s ease;
+  }
+
+  .tl-content {
+    padding-top: 0.25rem;
+  }
+
+  .tl-tag {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+  }
+
+  .tag-depart   { background: var(--tag-depart-bg);   color: var(--tag-depart-color); }
+  .tag-crisis   { background: var(--tag-crisis-bg);   color: var(--tag-crisis-color); }
+  .tag-discover { background: var(--tag-discover-bg); color: var(--tag-discover-color); }
+  .tag-death    { background: var(--tag-death-bg);    color: var(--tag-death-color); }
+  .tag-return   { background: var(--tag-return-bg);   color: var(--tag-return-color); }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--tl-title-color);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+  }
+
+  .tl-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--tl-text-color);
+    transition: color 0.3s ease;
+  }
+
+  .tl-empty { /* spacer */ }
+
+  /* ── LEGACY SECTION ───────────────────────── */
+  .legacy-section {
+    background: var(--ocean);
+    padding: 5rem 2rem;
+    color: var(--parchment);
+  }
+
+  .legacy-section .section-label { color: var(--gold-light); }
+
+  .legacy-section h2.section-title {
+    color: var(--parchment);
+  }
+
+  .legacy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .legacy-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(184,134,11,0.3);
+    padding: 2rem 1.5rem;
+    border-radius: 2px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .legacy-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: var(--gold);
+  }
+
+  .legacy-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .legacy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .legacy-card p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(245,237,216,0.8);
+    margin-bottom: 0;
+  }
+
+  /* ── SOURCES ──────────────────────────────── */
+  .sources-section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+    background: var(--bg-sources);
+    transition: background 0.3s ease;
+  }
+
+  .sources-section h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border-rule);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .sources-list {
+    list-style: none;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--sources-text);
+    transition: color 0.3s ease;
+  }
+
+  .sources-list li::before {
+    content: '→ ';
+    color: var(--gold);
+  }
+
+  /* footer diganti KBDI via fetch */
+
+  /* ── ANIMATIONS ───────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1; transform: scaleY(1.3); }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────── */
+  @media (max-width: 700px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; border-bottom: 1px solid rgba(184,134,11,0.2); }
+
+    .timeline::before { left: 28px; }
+
+    .timeline-item {
+      grid-template-columns: 56px 1fr;
+      grid-template-rows: auto;
+    }
+
+    .timeline-item:nth-child(odd) .tl-content,
+    .timeline-item:nth-child(even) .tl-content {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: left;
+      padding-left: 1.5rem;
+      padding-right: 0;
+    }
+
+    .tl-node {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .tl-empty { display: none; }
+
+    .legacy-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  /* pembuka hanya sekali per kunjungan */
+  (function(){var skip=location.hash==='#artikel';
+   document.documentElement.classList.add(skip?'mg-skip':'mg-lock');})();
+</script>
+<style>
+  /* ══ PEMBUKA PILIHAN (selalu gelap) ══ */
+  html.mg-lock, html.mg-lock body { overflow: hidden; }
+  html.mg-skip #mg-open { display: none; }
+
+  #mg-open {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    top: var(--mg-top, 0px);
+    z-index: 900;
+    background: #0d2233;
+    color: #f5edd8;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem 3rem;
+    transition: opacity .55s ease;
+  }
+  #mg-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,240,.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 28%, rgba(255,255,255,.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 8%, rgba(255,255,200,.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 45%, rgba(255,255,255,.6) 0%, transparent 100%),
+      radial-gradient(ellipse at 20% 85%, rgba(74,143,166,.25) 0%, transparent 60%),
+      linear-gradient(180deg, #0d2233 0%, #1a3a4a 55%, #2d5f72 100%);
+    pointer-events: none;
+  }
+  .mg-open-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 860px;
+    margin: auto;
+    text-align: center;
+  }
+  .mg-fade { transition: opacity .4s ease, transform .4s ease; }
+
+  .mg-compass {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 1.4rem;
+    filter: drop-shadow(0 0 18px rgba(212,160,23,.45));
+    animation: mgSpin 24s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .mg-c-ring  { fill: none; stroke: #d4a017; stroke-width: 1.4; opacity: .75; }
+  .mg-c-main  { fill: #d4a017; }
+  .mg-c-main2 { fill: #8b5e08; }
+  .mg-c-minor { fill: #e8dcc0; opacity: .85; }
+  .mg-c-hub   { fill: #0d2233; stroke: #d4a017; stroke-width: 1.5; }
+  .mg-c-n     { fill: #e8dcc0; font: italic 700 13px 'Playfair Display', Georgia, serif; }
+
+  .mg-eyebrow {
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: #d4a017;
+    margin-bottom: .9rem;
+  }
+  .mg-open-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 7vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #f5edd8;
+    margin-bottom: .8rem;
+  }
+  .mg-open-title em { font-style: italic; color: #d4a017; }
+  /* baris kedua judul, sama dengan judul kartu di homepage KBDI */
+  .mg-title-sub {
+    display: block;
+    margin-top: .45em;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .42em;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.25;
+    color: #f5edd8;
+    opacity: .9;
+  }
+  .mg-open-sub {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: rgba(245,237,216,.75);
+    max-width: 560px;
+    margin: 0 auto 2.2rem;
+  }
+
+  .mg-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    text-align: left;
+  }
+  .mg-card {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(184,134,11,.35);
+    border-top: 3px solid #b8860b;
+    padding: 1.6rem 1.5rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    transition: background .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .mg-card:hover, .mg-card:focus-visible {
+    background: rgba(255,255,255,.1);
+    border-color: #d4a017;
+    transform: translateY(-3px);
+    outline: none;
+  }
+  .mg-card-icon { font-size: 1.7rem; line-height: 1; }
+  .mg-card-tag {
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #d4a017;
+  }
+  .mg-card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #f5edd8;
+    line-height: 1.2;
+  }
+  .mg-card-text {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(245,237,216,.8);
+  }
+  .mg-card-meta {
+    margin-top: auto;
+    padding-top: .5rem;
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    font-size: .66rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,.5);
+  }
+  .mg-card-go {
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #d4a017;
+  }
+
+  /* ── gerakan kompas saat memilih ── */
+  #mg-open.mg-go .mg-fade { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  #mg-open.mg-go .mg-compass {
+    animation: mgZoom 1.25s cubic-bezier(.55,.05,.35,1) forwards;
+  }
+  #mg-open.mg-out { opacity: 0; pointer-events: none; }
+
+  @keyframes mgSpin { to { transform: rotate(360deg); } }
+  @keyframes mgZoom {
+    0%   { transform: rotate(0deg) scale(1);   opacity: 1; }
+    70%  { transform: rotate(420deg) scale(9); opacity: .9; }
+    100% { transform: rotate(540deg) scale(16); opacity: 0; }
+  }
+
+  @media (max-width: 700px) {
+    #mg-open { align-items: flex-start; padding-top: 2rem; }
+    .mg-cards { grid-template-columns: 1fr; gap: 1rem; }
+    .mg-compass { width: 88px; height: 88px; margin-bottom: 1rem; }
+    .mg-open-sub { font-size: 1.02rem; margin-bottom: 1.6rem; }
+    .mg-card { padding: 1.25rem 1.2rem 1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mg-compass, #mg-open.mg-go .mg-compass { animation: none; }
+  }
+
+  /* ══ TAUTAN VERSI INTERAKTIF DI ARTIKEL ══ */
+  .mg-watch {
+    background: var(--bg-section);
+    border-bottom: 1px solid var(--border-rule);
+    padding: 1.4rem 1.25rem;
+    transition: background .3s ease;
+  }
+  .mg-watch-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+  }
+  .mg-watch-text {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--text-body);
+  }
+  .mg-watch-text strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--h2-color);
+  }
+  .mg-watch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .75rem 1.3rem;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: 'Josefin Sans', Arial, sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background .25s ease, color .25s ease;
+  }
+  html.light .mg-watch-btn { color: var(--gold); }
+  .mg-watch-btn:hover { background: var(--gold); color: #0d1820; }
+</style>
+</head>
+<body>
+
+<div id="mg-progress"></div>
+
+<!-- ── PEMBUKA PILIHAN ── -->
+<div id="mg-open" role="dialog" aria-modal="true" aria-labelledby="mg-open-title">
+  <div class="mg-open-inner">
+    <svg class="mg-compass" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="mg-c-ring" cx="60" cy="60" r="56"/>
+      <circle class="mg-c-ring" cx="60" cy="60" r="50"/>
+      <g class="mg-c-minor">
+        <polygon points="60,60 64,56 88,32"/><polygon points="60,60 64,64 88,88"/>
+        <polygon points="60,60 56,64 32,88"/><polygon points="60,60 56,56 32,32"/>
+      </g>
+      <g>
+        <polygon class="mg-c-main"  points="60,8 66,54 60,60"/><polygon class="mg-c-main2" points="60,8 54,54 60,60"/>
+        <polygon class="mg-c-main"  points="112,60 66,66 60,60"/><polygon class="mg-c-main2" points="112,60 66,54 60,60"/>
+        <polygon class="mg-c-main"  points="60,112 54,66 60,60"/><polygon class="mg-c-main2" points="60,112 66,66 60,60"/>
+        <polygon class="mg-c-main"  points="8,60 54,54 60,60"/><polygon class="mg-c-main2" points="8,60 54,66 60,60"/>
+      </g>
+      <circle class="mg-c-hub" cx="60" cy="60" r="5"/>
+    </svg>
+
+    <div class="mg-fade">
+      <div class="mg-eyebrow">Kisah Penjelajahan Dunia · 1519 sampai 1522</div>
+      <h2 class="mg-open-title" id="mg-open-title">Ekspedisi Ferdinand <em>Magellan</em><span class="mg-title-sub">Kisah Pelayaran Mengelilingi Bumi Pertama</span></h2>
+      <p class="mg-open-sub">Lima kapal, 270 awak, dan tiga tahun mencari jalan barat ke Kepulauan Rempah. Pilih cara kamu ingin mengikuti kisahnya.</p>
+
+      <div class="mg-cards">
+        <button class="mg-card" type="button" data-go="artikel">
+          <span class="mg-card-icon" aria-hidden="true">📜</span>
+          <span class="mg-card-tag">Versi Artikel</span>
+          <span class="mg-card-title">Baca Kisahnya</span>
+          <span class="mg-card-text">Kisah lengkap pelayaran Magellan dan Elcano, dengan timeline, warisan sejarah, dan daftar sumber.</span>
+          <span class="mg-card-meta">Ringan di semua perangkat</span>
+          <span class="mg-card-go">Mulai membaca ›</span>
+        </button>
+        <button class="mg-card" type="button" data-go="interaktif">
+          <span class="mg-card-icon" aria-hidden="true">⛵</span>
+          <span class="mg-card-tag">Versi Interaktif</span>
+          <span class="mg-card-title">Ikut Berlayar</span>
+          <span class="mg-card-text">Film 3D singkat yang membawamu menyusuri samudra bersama armada, dari Spanyol sampai kembali lagi.</span>
+          <span class="mg-card-meta">Nyalakan suara · paling nyaman di PC</span>
+          <span class="mg-card-go">Mulai berlayar ›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="stars"></div>
+  <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none">
+    <path d="M0,80 C240,140 480,20 720,80 C960,140 1200,20 1440,80 L1440,180 L0,180 Z" fill="rgba(74,143,166,0.2)"/>
+    <path d="M0,110 C200,60 400,155 600,100 C800,45 1000,155 1200,100 C1300,73 1380,90 1440,100 L1440,180 L0,180 Z" fill="rgba(26,58,74,0.5)"/>
+  </svg>
+
+  <div class="hero-content">
+    <span class="hero-compass">🧭</span>
+    <div class="hero-label">Kisah Agung Penjelajahan Dunia · 1519–1522</div>
+    <h1>Ekspedisi Ferdinand <em>Magellan</em><span class="mg-title-sub">Kisah Pelayaran Mengelilingi Bumi Pertama</span></h1>
+    <p class="hero-sub">Perjalanan tiga tahun Ferdinand Magellan yang mengubah pemahaman manusia tentang dunia selamanya</p>
+    <div class="hero-meta">Ferdinand Magellan · Juan Sebastián Elcano · 270 Awak Kapal · 60.440 km</div>
+  </div>
+
+  <div class="scroll-hint">Gulir</div>
+</header>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-number">60.440</span>
+    <span class="stat-label">km jarak tempuh</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">1.082</span>
+    <span class="stat-label">hari berlayar</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">5</span>
+    <span class="stat-label">kapal berangkat</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">18</span>
+    <span class="stat-label">awak yang pulang</span>
+  </div>
+</div>
+
+<!-- ── VERSI INTERAKTIF ── -->
+<div class="mg-watch">
+  <div class="mg-watch-inner">
+    <p class="mg-watch-text"><strong>Ingin ikut berlayar?</strong> Saksikan pelayaran ini dalam film 3D interaktif, lebih seru dengan suara.</p>
+    <a class="mg-watch-btn" href="interaktif.html">Tonton versi interaktif ›</a>
+  </div>
+</div>
+
+<!-- ── ARTICLE BODY ── -->
+<article class="article-body">
+  <div class="section-label">Latar Belakang</div>
+  <h2 class="section-title">Pelaut Portugal yang Mengabdi pada Spanyol</h2>
+
+  <p class="dropcap">Ferdinand Magellan lahir sekitar tahun 1480 di Sabrosa, Portugal, dari keluarga bangsawan kecil. Sejak muda ia sudah mengabdi di istana sebagai pelayan Ratu Leonor, sebelum kemudian memilih karier sebagai pelaut dan prajurit di armada portugis yang menjelajahi samudra Hindia, pantai Afrika Timur, serta menguasai Malaka pada 1511.</p>
+
+  <p>Setelah bertahun-tahun bertempur dan berlayar di Asia, Magellan kembali ke Portugal dengan harapan mendapat pengakuan layak dari Mahkota. Namun Raja Manuel I justru menolak seluruh petisinya. Kecewa dan kehilangan kepercayaan terhadap negaranya sendiri, Magellan mengambil keputusan berani: pada 1517, ia melepas kewarganegaraan Portugisnya dan pindah ke Seville, Spanyol, membawa serta pengetahuannya tentang jalur maritim Asia dan kepulauan rempah-rempah.</p>
+
+  <p>Di Spanyol, ia memenangkan kepercayaan Raja Carlos I dengan menawarkan sesuatu yang sangat menggiurkan: jalur barat menuju Kepulauan Maluku (Spice Islands, kini bagian dari Indonesia), tanpa harus melewati perairan yang dikuasai Portugal. Spanyol membiayai ekspedisi tersebut, dan Magellan pun memulai persiapan salah satu pelayaran paling ambisius dalam sejarah manusia.</p>
+
+  <div class="pull-quote">
+    <blockquote>
+      "Kapal Victoria, kapal terkecil dalam armada, kembali ke pelabuhan keberangkatan setelah menyelesaikan keliling bumi pertama dalam sejarah, dengan hanya 18 orang dari 270 awak asal."
+    </blockquote>
+    <cite>Wikipedia, Magellan Expedition</cite>
+  </div>
+
+  <p>Ekspedisi ini bukan sekadar pencarian rempah-rempah. Ia menjadi pembuktian empiris bahwa bumi berbentuk bulat, sekaligus membuka era globalisasi pertama dalam sejarah umat manusia, ketika jalur-jalur perdagangan mulai menghubungkan semua benua dalam satu jaringan dunia.</p>
+
+  <div class="divider"><span>⚓</span></div>
+
+  <div class="section-label">Armada &amp; Awak</div>
+  <h2 class="section-title">Lima Kapal, Satu Misi</h2>
+
+  <p>Pada 20 September 1519, armada terdiri dari lima kapal, yaitu <em>Trinidad</em> (kapal bendera), <em>San Antonio</em>, <em>Concepción</em>, <em>Victoria</em>, dan <em>Santiago</em>, meninggalkan pelabuhan Sanlúcar de Barrameda di selatan Spanyol. Sekitar 270 orang dari berbagai bangsa, Spanyol, Portugal, Jerman, Yunani, Prancis, bahkan awak keturunan Afrika, turut serta dalam pelayaran ini.</p>
+
+  <p>Pencatat resmi ekspedisi adalah Antonio Pigafetta, seorang Venesia muda yang kemudian menulis jurnal perjalanan rinci, sumber primer terpenting tentang ekspedisi ini. Dialah yang memastikan kisah ini tidak hilang ditelan waktu.</p>
+</article>
+
+<!-- ── TIMELINE ── -->
+<section class="timeline-section">
+  <div class="timeline-header">
+    <div class="section-label">Kronologi Perjalanan</div>
+    <h2 class="section-title" style="color:var(--h2-color)">Timeline Ekspedisi 1519–1522</h2>
+    <p style="color:var(--tl-text-color); font-style:italic; font-size:1rem;">Dari Sanlúcar de Barrameda hingga kembali ke titik yang sama, tiga tahun penuh badai, kelaparan, pemberontakan, dan kematian.</p>
+  </div>
+
+  <div class="timeline">
+
+    <!-- 1 -->
+    <div class="timeline-item">
+      <div class="tl-content">
+        <span class="tl-tag tag-depart">Keberangkatan</span>
+        <div class="tl-title">Armada Bertolak dari Spanyol</div>
+        <div class="tl-text">Lima kapal meninggalkan Sanlúcar de Barrameda pada 20 September 1519 membawa ~270 awak. Setelah singgah singkat di Kepulauan Canary, armada menyeberangi Atlantik dan tiba di Teluk Santa Lucia (kini Rio de Janeiro) pada 13 November 1519.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot">⛵</div>
+        <div class="tl-date">Sep–Des 1519</div>
+      </div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-node">
+        <div class="tl-dot">❄️</div>
+        <div class="tl-date">Mar–Agt 1520</div>
+      </div>
+      <div class="tl-content">
+        <span class="tl-tag tag-crisis">Pemberontakan</span>
+        <div class="tl-title">Musim Dingin &amp; Mutiny di San Julián</div>
+        <div class="tl-text">Armada berlabuh di Teluk San Julián, Patagonia (Argentina selatan), untuk melewati musim dingin. Tiga kapten Spanyol, yaitu Cartagena, Mendoza, dan Quesada, memimpin pemberontakan menentang Magellan. Dengan cepat dan tegas, Magellan menumpas pemberontakan: Mendoza terbunuh, Quesada dieksekusi, Cartagena ditinggalkan. Santiago juga karam dalam badai selama ekspedisi pengintaian.</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="timeline-item">
+      <div class="tl-content">
+        <span class="tl-tag tag-discover">Penemuan</span>
+        <div class="tl-title">Selat Magellan Ditemukan</div>
+        <div class="tl-text">Armada mencapai tanjung besar pada 21 Oktober 1520 yang kini dikenal sebagai Selat Magellan. Butuh sebulan penuh untuk mengarungi labirin kanal ini. Di tengah perjalanan, kapal San Antonio berbalik pulang ke Spanyol secara diam-diam. Tiga kapal yang tersisa akhirnya keluar ke "Laut Selatan" pada 28 November 1520, samudra yang begitu tenang sehingga Magellan menamakannya Mar Pacifico (Samudra Pasifik).</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot">🗺️</div>
+        <div class="tl-date">Okt–Nov 1520</div>
+      </div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-node">
+        <div class="tl-dot">🌊</div>
+        <div class="tl-date">Des 1520–Mar 1521</div>
+      </div>
+      <div class="tl-content">
+        <span class="tl-tag tag-crisis">Ujian Terberat</span>
+        <div class="tl-title">Menyeberangi Pasifik: 98 Hari Tersiksa</div>
+        <div class="tl-text">Armada menyeberangi Samudra Pasifik selama 98 hari tanpa menemukan daratan berarti. Perbekalan habis; awak memakan kulit kapal, tikus, dan serbuk kayu. Skorbut merenggut banyak nyawa. Pada 6 Maret 1521 mereka akhirnya mencapai Guam dan bertemu penduduk Chamorro, sebelum melanjutkan perjalanan ke kepulauan Filipina pada 16 Maret 1521.</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="timeline-item">
+      <div class="tl-content">
+        <span class="tl-tag tag-discover">Filipina</span>
+        <div class="tl-title">Tiba di Filipina &amp; Misa Paskah Pertama</div>
+        <div class="tl-text">Armada mendarat di Limasawa, Filipina. Pada Minggu Paskah, 31 Maret 1521, dilangsungkan Misa pertama di Filipina. Magellan berhasil menjalin persekutuan dengan Rajah Humabon dari Cebu, dan banyak penduduk setempat yang dibaptis menjadi Kristen. Ekspedisi ini juga membuktikan bahwa kapal-kapal Eropa bisa berlayar ke arah barat sejauh kepulauan Asia Tenggara.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot">🏝️</div>
+        <div class="tl-date">Mar–Apr 1521</div>
+      </div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-node">
+        <div class="tl-dot">⚔️</div>
+        <div class="tl-date">27 April 1521</div>
+      </div>
+      <div class="tl-content">
+        <span class="tl-tag tag-death">Kematian</span>
+        <div class="tl-title">Magellan Gugur di Mactan</div>
+        <div class="tl-text">Magellan memimpin serangan ke pulau Mactan untuk membantu sekutu barunya melawan kepala suku Lapu-Lapu. Pasukan Eropa yang kecil terjebak di perairan dangkal dan dikelilingi ratusan pejuang Mactan. Ferdinand Magellan tewas dalam pertempuran itu pada 27 April 1521. Ia tidak pernah menyaksikan kapalnya kembali ke Spanyol.</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="timeline-item">
+      <div class="tl-content">
+        <span class="tl-tag tag-discover">Maluku</span>
+        <div class="tl-title">Mencapai Kepulauan Rempah</div>
+        <div class="tl-text">Setelah kematian Magellan dan beberapa kapten penggantinya, komando akhirnya jatuh ke tangan Juan Sebastián Elcano. Kapal Concepción dibakar karena kekurangan awak. Hanya Trinidad dan Victoria yang melanjutkan perjalanan ke selatan dan mencapai Tidore, kepulauan Maluku (kini bagian Indonesia), pada 8 November 1521, tujuan awal ekspedisi. Kapal-kapal pun diisi dengan cengkeh dan rempah-rempah berharga.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot">🌿</div>
+        <div class="tl-date">Nov 1521</div>
+      </div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="timeline-item">
+      <div class="tl-empty"></div>
+      <div class="tl-node">
+        <div class="tl-dot">🌍</div>
+        <div class="tl-date">Des 1521–Sep 1522</div>
+      </div>
+      <div class="tl-content">
+        <span class="tl-tag tag-discover">Pulang</span>
+        <div class="tl-title">Elcano Memimpin Kepulangan</div>
+        <div class="tl-text">Trinidad mencoba kembali via Pasifik namun gagal dan ditangkap Portugal. Victoria di bawah komando Elcano memilih jalur barat melalui Samudra Hindia, melewati Tanjung Harapan (18 Mei 1522), dan naik ke utara sepanjang pantai barat Afrika. Karena takut dicegat armada Portugis, awak sengaja menghindari singgah, hingga kelaparan memaksa mereka mampir di Kepulauan Tanjung Verde.</div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="timeline-item">
+      <div class="tl-content">
+        <span class="tl-tag tag-return">Kembali</span>
+        <div class="tl-title">Victoria Kembali ke Spanyol</div>
+        <div class="tl-text">Pada 6 September 1522, kapal Victoria tiba di Sanlúcar de Barrameda, hampir persis tiga tahun setelah berangkat. Dari 270 orang yang berlayar, hanya 18 yang kembali. Elcano dan 17 awak berjalan kaki tanpa alas kaki membawa lilin menyala ke gereja sebagai nazar. Mereka menghadap Raja Carlos I di Valladolid dan menjadi 18 orang Eropa pertama yang mengelilingi bumi.</div>
+      </div>
+      <div class="tl-node">
+        <div class="tl-dot">🏆</div>
+        <div class="tl-date">6 Sep 1522</div>
+      </div>
+      <div class="tl-empty"></div>
+    </div>
+
+  </div><!-- /timeline -->
+</section>
+
+<!-- ── LEGACY ── -->
+<section class="legacy-section">
+  <div style="max-width:780px; margin:0 auto; text-align:center; margin-bottom:0;">
+    <div class="section-label">Warisan Sejarah</div>
+    <h2 class="section-title">Apa yang Diwariskan Magellan?</h2>
+    <p style="color:var(--legacy-text); font-style:italic; max-width:600px; margin:0 auto;">Ekspedisi Magellan–Elcano bukan sekadar petualangan. Ia mengubah peta dunia, membuka era perdagangan global, dan membuktikan bahwa bumi yang kita pijak memang bulat.</p>
+  </div>
+
+  <div class="legacy-grid">
+    <div class="legacy-card">
+      <span class="legacy-icon">🌐</span>
+      <h3>Bumi Itu Bulat</h3>
+      <p>Ekspedisi ini menjadi bukti empiris pertama bahwa bumi berbentuk bulat. Mereka berlayar terus ke barat dan kembali dari timur, membuktikan teori yang selama ini masih diperdebatkan.</p>
+    </div>
+    <div class="legacy-card">
+      <span class="legacy-icon">🗓️</span>
+      <h3>Garis Tanggal Internasional</h3>
+      <p>Awak Victoria bingung mengapa kalender mereka tertinggal sehari dibanding orang Spanyol. Fenomena ini menjadi cikal bakal konsep Garis Tanggal Internasional yang kita kenal hingga kini.</p>
+    </div>
+    <div class="legacy-card">
+      <span class="legacy-icon">📦</span>
+      <h3>Globalisasi Perdagangan</h3>
+      <p>Rute barat ke Kepulauan Rempah membuka jalur dagang baru bagi Spanyol. Pada abad ke-17, wilayah Spanyol memproduksi sebagian besar perak dunia, sepertiga di antaranya mengalir ke China lewat perdagangan ini.</p>
+    </div>
+    <div class="legacy-card">
+      <span class="legacy-icon">🇵🇭</span>
+      <h3>Filipina &amp; Maluku</h3>
+      <p>Peta kekuasaan Asia Tenggara berubah. Spanyol menguasai Filipina; Portugal mengklaim Maluku lewat Perjanjian Zaragoza 1529. Ekspedisi ini menentukan nasib kawasan selama berabad-abad.</p>
+    </div>
+    <div class="legacy-card">
+      <span class="legacy-icon">📜</span>
+      <h3>Jurnal Pigafetta</h3>
+      <p>Catatan harian Antonio Pigafetta adalah sumber primer tentang ekspedisi ini, mencatat bahasa, budaya, flora, dan fauna yang ditemui, sekaligus memastikan kisah ini tidak terlupakan.</p>
+    </div>
+    <div class="legacy-card">
+      <span class="legacy-icon">⭐</span>
+      <h3>Awan Magellan</h3>
+      <p>Nama Magellan diabadikan di langit: dua galaksi satelit Bima Sakti yang dapat dilihat dari belahan bumi selatan, yaitu Large &amp; Small Magellanic Cloud, dinamai untuk menghormatinya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOURCES ── -->
+<section class="sources-section">
+  <h3>Sumber &amp; Referensi</h3>
+  <ul class="sources-list">
+    <li>Wikipedia, <em>Magellan expedition</em> &amp; <em>Timeline of the Magellan expedition</em></li>
+    <li>Encyclopædia Britannica, <em>Ferdinand Magellan: Circumnavigation of the Globe</em></li>
+    <li>History.com, <em>Ferdinand Magellan: Early Years, Expedition &amp; Legacy</em></li>
+    <li>Origins: Current Events in Historical Perspective (Ohio State University), <em>Magellan's Circumnavigation of the Earth</em></li>
+    <li>Penn Today (University of Pennsylvania), <em>Around the World in 1,082 Days</em> (Interview with Prof. Antonio Feros)</li>
+    <li>PubMed Central / NCBI, <em>Ferdinand Magellan (1480–1521), 500 years from the expedition: the first step towards globalization</em></li>
+    <li>World History Encyclopedia, <em>Timeline: Ferdinand Magellan</em></li>
+    <li>Antonio Pigafetta, <em>Relazione del primo viaggio intorno al mondo</em> (Jurnal primer ekspedisi, abad ke-16)</li>
+  </ul>
+</section>
+
+<!-- footer dimuat via fetch KBDI -->
+
+<script>
+  /* ── Pembuka pilihan: kompas membesar, lalu membuka artikel atau film ── */
+  (function(){
+    var root=document.documentElement, ov=document.getElementById('mg-open');
+    if(!ov) return;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function lock(){root.classList.remove('mg-skip');root.classList.add('mg-lock');}
+    function unlock(){root.classList.remove('mg-lock');root.classList.add('mg-skip');}
+    function toFilm(){try{sessionStorage.setItem('mg-arrive','1')}catch(e){} location.href='interaktif.html';}
+    /* letakkan pembuka tepat di bawah header KBDI, tanpa celah */
+    function syncTop(){var h=document.getElementById('kbdi-header');
+      var b=h?Math.max(0,Math.round(h.getBoundingClientRect().bottom)):0;
+      ov.style.setProperty('--mg-top',b+'px');}
+    var tries=0;(function wait(){syncTop();if(!document.getElementById('kbdi-header')&&tries++<200)requestAnimationFrame(wait);})();
+    window.addEventListener('resize',syncTop);
+    /* hapus #artikel dari alamat, supaya refresh berikutnya kembali ke pembuka */
+    if(location.hash==='#artikel'&&history.replaceState) history.replaceState(null,'',location.pathname+location.search);
+    var busy=false;
+    ov.querySelectorAll('[data-go]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(busy) return; busy=true;
+        var target=btn.getAttribute('data-go');
+        ov.classList.add('mg-go');
+        var zoom=reduce?150:1250;
+        if(target==='interaktif'){ setTimeout(toFilm, zoom); return; }
+        setTimeout(function(){
+          window.scrollTo(0,0);
+          ov.classList.add('mg-out');
+          setTimeout(unlock, reduce?100:560);
+        }, zoom-250);
+      });
+    });
+    /* tautan "Tonton versi interaktif" di artikel juga memakai efek kedatangan */
+    document.querySelectorAll('a[href="interaktif.html"]').forEach(function(a){
+      a.addEventListener('click',function(){try{sessionStorage.setItem('mg-arrive','1')}catch(e){}});
+    });
+    /* kembali dengan tombol Back peramban: tampilkan pembuka dari awal lagi */
+    window.addEventListener('pageshow',function(e){
+      if(!e.persisted) return;
+      ov.classList.remove('mg-go','mg-out');busy=false;window.scrollTo(0,0);lock();
+    });
+  })();
+</script>
+
+<script>
+  // ── 1. Terapkan tema tersimpan SEBELUM fetch ──
+  var savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  // ── 2. Fetch HEADER ──
+  fetch('https://edukbdi.github.io/header.html')
+    .then(function(r) { return r.text(); })
+    .then(function(html) {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      var header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        var isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        var footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  // ── 3. Fetch FOOTER ──
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(function(r) { return r.text(); })
+    .then(function(html) {
+      document.body.insertAdjacentHTML('beforeend', html);
+      var footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+
+  // ── 4. Reading progress bar ──
+  window.addEventListener('scroll', function() {
+    var doc = document.documentElement;
+    var scrolled = doc.scrollTop || document.body.scrollTop;
+    var total = doc.scrollHeight - doc.clientHeight;
+    var bar = document.getElementById('mg-progress');
+    if (bar) bar.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // ── 5. Timeline fade-in ──
+  var items = document.querySelectorAll('.timeline-item');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  items.forEach(function(item) { observer.observe(item); });
+</script>
+</body>
+</html>

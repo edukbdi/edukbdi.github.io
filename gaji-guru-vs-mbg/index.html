@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mana yang Lebih Baik? Gaji Guru Rp20 Juta vs Program MBG — KBDI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* DARK MODE (default) */
+  :root {
+    --ink:       #e8e0d0;
+    --paper:     #141210;
+    --cream:     #1d1a16;
+    --rust:      #d4613a;
+    --gold:      #d4a855;
+    --muted:     #857870;
+    --rule:      #2e2a24;
+    --highlight: #2a2310;
+    --data-bg:      #0d0b09;
+    --data-row-alt: #1a1714;
+    --data-lbl-c:   #9a9080;
+    --data-val-c:   #e8e0d0;
+    --math-bg:   #1a1714;
+    --aside-bg:  #1a1714;
+    --aside-bd:  #2e2a24;
+    --compare-odd:  #141210;
+    --compare-even: #1a1714;
+    --compare-head: #3a2010;
+    --compare-head-text: #f0d8b8;
+    --concl-text:   #c8bfaf;
+    --pull-bg:      #1d1a16;
+    --tag-risky-bg: #2a1208;
+    --tag-risky-c:  #d4613a;
+    --tag-ok-bg:    #0a1f0f;
+    --tag-ok-c:     #5aad70;
+    --sby-bg:    #1e1000;
+    --sby-bd:    #d4613a;
+  }
+  /* LIGHT MODE */
+  html.light {
+    --ink:       #1a1612;
+    --paper:     #f5f0e8;
+    --cream:     #ede8dc;
+    --rust:      #b5451b;
+    --gold:      #c9963a;
+    --muted:     #7a7060;
+    --rule:      #d0c8b8;
+    --highlight: #fff3cd;
+    --data-bg:      #1a1612;
+    --data-row-alt: #232018;
+    --data-lbl-c:   #aaa090;
+    --data-val-c:   #f5f0e8;
+    --math-bg:   #ede8dc;
+    --aside-bg:  #ede8dc;
+    --aside-bd:  #d0c8b8;
+    --compare-odd:  #f5f0e8;
+    --compare-even: #ede8dc;
+    --compare-head: #1a1612;
+    --compare-head-text: #f5f0e8;
+    --concl-text:   #e0d8cc;
+    --pull-bg:      #ede8dc;
+    --tag-risky-bg: #fde8e0;
+    --tag-risky-c:  #b5451b;
+    --tag-ok-bg:    #e6f4ea;
+    --tag-ok-c:     #2d7a40;
+    --sby-bg:    #fff3e0;
+    --sby-bd:    #b5451b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(15px, 2.2vw, 18px);
+    line-height: 1.75;
+    transition: background .3s, color .3s;
+    padding-top: 64px;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 28px 0 16px;
+    text-align: center;
+  }
+  .masthead-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .masthead-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .masthead-sub {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* DATELINE / META */
+  .dateline {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .dateline span { display: flex; align-items: center; gap: 6px; }
+  .dateline-dot {
+    width: 5px; height: 5px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* DROP CAP + LEAD */
+  .lead-section {
+    padding: 36px 0 20px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 36px;
+  }
+  .lead-section p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: 0.8;
+    margin-right: 8px;
+    margin-top: 8px;
+    color: var(--rust);
+  }
+  .lead-section p {
+    margin-bottom: 1.2em;
+    font-size: 1.15rem;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--rust);
+    border-right: 4px solid var(--rust);
+    padding: 28px 36px;
+    margin: 40px 0;
+    text-align: center;
+    background: var(--pull-bg);
+  }
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  html.light .pull-quote blockquote { color: #1a1612; }
+  .pull-quote cite {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-top: 12px;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* SECTION HEADER */
+  .section-head {
+    margin: 48px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--rust);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* BODY TEXT */
+  .body-text p {
+    margin-bottom: 1.3em;
+    font-size: 1.05rem;
+  }
+  .body-text p strong {
+    font-weight: 600;
+  }
+
+  /* DATA BOX */
+  .data-box {
+    background: var(--data-bg);
+    color: var(--data-val-c);
+    padding: 32px 36px;
+    margin: 36px 0;
+    position: relative;
+  }
+  .data-box::before {
+    content: 'DATA';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    background: var(--rust);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+  }
+  .data-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--gold);
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+  }
+  .data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid #2a2620;
+    gap: 16px;
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    color: var(--data-lbl-c);
+    flex: 1;
+  }
+  .data-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--data-val-c);
+    white-space: nowrap;
+  }
+  .data-value.highlight { color: var(--gold); font-size: 1.15rem; }
+  .data-total {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 2px solid var(--rust);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .data-total .data-label { color: var(--data-val-c); font-weight: 600; }
+  .data-total .data-value { color: var(--rust); font-size: 1.3rem; }
+
+  /* MATH BLOCK */
+  .math-block {
+    background: var(--math-bg);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    padding: 28px 32px;
+    margin: 32px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+  }
+  .math-block .math-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+    font-style: normal;
+    font-family: 'Source Serif 4', serif;
+  }
+  .math-line {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+    align-items: baseline;
+  }
+  .math-op {
+    color: var(--rust);
+    min-width: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .math-desc {
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .math-result {
+    border-top: 2px solid var(--rust);
+    margin-top: 14px;
+    padding-top: 10px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--rust);
+    letter-spacing: 0.02em;
+  }
+
+  /* FOOTNOTE STYLE ASIDE */
+  .aside-note {
+    float: right;
+    width: 220px;
+    margin: 0 0 24px 32px;
+    padding: 16px;
+    background: var(--aside-bg);
+    border: 1px solid var(--aside-bd);
+    border-top: 3px solid var(--muted);
+    font-size: 0.82rem;
+    font-family: 'Source Serif 4', serif;
+    color: var(--muted);
+    line-height: 1.5;
+    clear: right;
+  }
+  .aside-note strong {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 0.95rem;
+  }
+  .compare-table thead tr {
+    background: var(--compare-head);
+    color: var(--compare-head-text);
+  }
+  .compare-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--compare-head-text);
+  }
+  .compare-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  .compare-table tbody tr:nth-child(odd) { background: var(--compare-odd); }
+  .compare-table tbody tr:nth-child(even) {
+    background: var(--compare-even);
+  }
+  .compare-table tbody td {
+    padding: 12px 16px;
+    vertical-align: top;
+    color: var(--ink);
+  }
+  .compare-table tbody td:first-child {
+    font-weight: 600;
+    font-family: 'Source Serif 4', serif;
+  }
+  .tag-risky {
+    display: inline-block;
+    background: var(--tag-risky-bg);
+    color: var(--tag-risky-c);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .tag-feasible {
+    display: inline-block;
+    background: var(--tag-ok-bg);
+    color: var(--tag-ok-c);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* SBY HIGHLIGHT BOX */
+  .sby-highlight {
+    background: var(--sby-bg);
+    border-left: 4px solid var(--sby-bd);
+    border-radius: 0 4px 4px 0;
+    padding: 18px 20px;
+    margin: 24px 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .sby-highlight .sby-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+  html.light .sby-highlight { color: #1a1612; }
+
+  /* CONCLUSION */
+  .conclusion {
+    background: var(--data-bg);
+    color: var(--concl-text);
+    padding: 48px;
+    margin: 48px 0 0;
+  }
+  .conclusion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .conclusion p {
+    margin-bottom: 1.2em;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e0d8cc;
+  }
+  .conclusion p strong { color: var(--data-val-c); }
+
+  /* SOURCES */
+  .sources-section {
+    padding: 28px 0;
+    border-top: 2px double var(--rule);
+    margin-top: 0;
+  }
+  .sources-section h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .sources-list {
+    list-style: none;
+    column-count: 2;
+    column-gap: 32px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .sources-list li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+  .sources-list li::before {
+    content: '▸ ';
+    color: var(--rust);
+  }
+
+  /* DIVIDER */
+  .rule-ornament {
+    text-align: center;
+    margin: 40px 0;
+    color: var(--muted);
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 15px; line-height: 1.7; }
+    .page { padding: 0 16px; }
+    .masthead { padding: 20px 0 14px; }
+    .masthead-label { font-size: 9px; letter-spacing: 0.18em; }
+    .masthead-title { font-size: clamp(1.75rem, 8vw, 2.4rem); line-height: 1.08; }
+    .masthead-sub { font-size: 0.95rem; margin-top: 8px; }
+    .dateline { gap: 12px; flex-wrap: wrap; font-size: 10px; }
+    .aside-note { float: none; width: 100%; margin: 0 0 20px 0; }
+    .sources-list { column-count: 1; }
+    .pull-quote { padding: 18px 16px; }
+    .pull-quote blockquote { font-size: 1.2rem; }
+    .data-box { padding: 24px 16px; }
+    .data-box h3 { font-size: 1rem; }
+    .data-row { flex-direction: column; gap: 2px; }
+    .data-value { font-size: 0.95rem; }
+    .data-total { flex-direction: column; gap: 4px; }
+    .data-total .data-value { font-size: 1.1rem; }
+    .math-block { padding: 18px 14px; font-size: 0.82rem; }
+    .math-line { flex-wrap: wrap; }
+    .math-desc { margin-left: 0; }
+    .section-head { margin: 36px 0 16px; }
+    .section-head h2 { font-size: clamp(1.25rem, 5vw, 1.8rem); }
+    .compare-table { font-size: 0.8rem; }
+    .compare-table thead th { font-size: 9px; padding: 8px 10px; }
+    .compare-table tbody td { padding: 8px 10px; }
+    .conclusion { padding: 28px 16px; }
+    .conclusion h2 { font-size: 1.5rem; }
+    .lead-section p:first-child::first-letter { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <p class="masthead-label">Analisis Kebijakan Pendidikan · Indonesia · RAPBN 2026</p>
+    <h1 class="masthead-title">Mana yang Lebih Baik?<br><em>Gaji Guru Rp20 Juta</em><br>atau Program MBG?</h1>
+    <p class="masthead-sub">Membongkar angka fiskal, kompleksitas sistem, kualitas pendidikan, dan trade-off di balik narasi yang terdengar sederhana</p>
+  </header>
+
+  <div class="dateline">
+    <span><span class="dateline-dot"></span> Kebijakan Fiskal</span>
+    <span><span class="dateline-dot"></span> Pendidikan Nasional</span>
+    <span><span class="dateline-dot"></span> RAPBN 2026</span>
+  </div>
+
+  <!-- LEAD -->
+  <div class="lead-section body-text">
+    <p>"Guru seharusnya digaji lebih layak." Pernyataan itu benar secara moral. Hampir tidak ada yang membantah. Setiap Hari Guru, narasi ini muncul kembali — dari panggung politik, dari kolom opini, dari ruang guru yang lembab di pelosok Sumba Timur. Tapi ketika kita mulai bongkar angkanya, keterbatasan fiskal, dan kompleksitas sistem yang ada, kita akan menemukan bahwa ini jauh lebih rumit dari sekadar soal <em>political will</em>.</p>
+    <p>Artikel ini bukan pembelaan terhadap status quo rendahnya gaji guru Indonesia. Ini adalah upaya membaca situasi dengan jernih: apakah realistis menggaji seluruh guru Indonesia minimal Rp20 juta per bulan? Dan jika tidak — atau belum — lalu apa yang seharusnya dilakukan?</p>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-head">
+    <p class="section-num">§ 01</p>
+    <h2>Berapa Sebenarnya Jumlah Guru di Indonesia?</h2>
+  </div>
+
+  <div class="body-text">
+    <div class="aside-note">
+      <strong>Data DAPODIK 2026</strong>
+      Total guru terdaftar: <strong>4.651.526 orang</strong>, mencakup semua jenjang dari TK hingga SLB. Belum termasuk guru madrasah di bawah Kemenag yang berjumlah jutaan tambahan.
+    </div>
+
+    <p>Sebelum bicara angka gaji, kita perlu tahu dulu siapa yang harus digaji. <strong>Berdasarkan Data Pokok Pendidikan (DAPODIK) 2026, jumlah guru terdaftar di Indonesia mencapai 4.651.526 orang.</strong> Angka ini mencakup guru TK, SD, SMP, SMA, SMK, SLB, hingga PKBM — belum termasuk ratusan ribu guru madrasah di bawah Kementerian Agama.</p>
+
+    <p>Dari jumlah tersebut, statusnya sangat beragam. Ada guru PNS yang sudah bersertifikasi dan menerima tunjangan profesi, ada guru PPPK yang statusnya ASN namun tanpa jaminan pensiun, dan ada guru honorer yang masih menerima gaji jauh di bawah UMR.</p>
+
+    <p>Distribusinya pun tidak merata. Berdasarkan Analisis Beban Kerja dari Dapodik per Desember 2024, Indonesia masih <strong>kekurangan sekitar 374.000 guru</strong> di berbagai satuan pendidikan negeri — sementara di sisi lain ada ratusan ribu guru yang surplus di kota-kota besar. Masalahnya bukan hanya soal jumlah, tapi soal distribusi yang timpang antara kota dan daerah 3T.</p>
+  </div>
+
+  <!-- MATH BLOCK -->
+  <div class="math-block">
+    <p class="math-title">Simulasi Kebutuhan Anggaran: Jika Seluruh Guru Digaji Rp20 Juta/bulan (DAPODIK 2026)</p>
+    <div class="math-line">
+      <span class="math-op">&nbsp;</span>
+      <span>4.651.526 guru × Rp20 juta/bulan</span>
+    </div>
+    <div class="math-line">
+      <span class="math-op">×</span>
+      <span>12 bulan</span>
+    </div>
+    <div class="math-result">= Rp 1.116 triliun/tahun hanya untuk gaji guru</div>
+    <div class="math-line" style="margin-top: 16px;">
+      <span class="math-op">Belum termasuk</span>
+      <span>THR, Gaji ke-13 (PNS), Tunjangan Sertifikasi</span>
+    </div>
+    <div style="margin-top: 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.6;">Rp1.116 T = <strong style="color:var(--rust);">147%</strong> dari anggaran pendidikan RAPBN 2026, atau <strong style="color:var(--rust);">32%</strong> dari total penerimaan APBN Rp3.147 T. Belum termasuk guru madrasah, dosen, operator sekolah, BOS, PIP, sarpras, dll.</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-head">
+    <p class="section-num">§ 02</p>
+    <h2>Anggaran Pendidikan Sudah Besar — Tapi Tidak Cukup untuk Itu</h2>
+  </div>
+
+  <div class="body-text">
+    <p>Indonesia mengalokasikan <strong>Rp757,8 triliun</strong> untuk anggaran pendidikan dalam RAPBN 2026 — setara 20% dari total belanja negara, sesuai amanat konstitusi. Angka ini merupakan yang tertinggi sepanjang sejarah. Tapi mari kita lihat lebih dekat.</p>
+  </div>
+
+  <div class="data-box">
+    <h3>Postur Anggaran Pendidikan RAPBN 2026</h3>
+    <div class="data-row">
+      <span class="data-label">Total Belanja Negara</span>
+      <span class="data-value">Rp 3.786,5 T</span>
+    </div>
+    <div class="data-row">
+      <span class="data-label">Anggaran Pendidikan (20% wajib)</span>
+      <span class="data-value highlight">Rp 757,8 T</span>
+    </div>
+    <div class="data-row">
+      <span class="data-label">↳ Melalui Belanja Pemerintah Pusat (K/L)</span>
+      <span class="data-value">Rp 467,5 T</span>
+    </div>
+    <div class="data-row">
+      <span class="data-label">↳ Melalui Transfer ke Daerah</span>
+      <span class="data-value">Rp 253,4 T</span>
+    </div>
+    <div class="data-row">
+      <span class="data-label">↳ Melalui Pembiayaan (LPDP, dll)</span>
+      <span class="data-value">Rp 37,0 T</span>
+    </div>
+    <div class="data-row">
+      <span class="data-label">Program MBG (Badan Gizi Nasional — TERPISAH dari pendidikan)</span>
+      <span class="data-value highlight">Rp 268,0 T</span>
+    </div>
+    <div class="data-total">
+      <span class="data-label">Gabungan Pendidikan + MBG</span>
+      <span class="data-value">Rp 1.025,8 T</span>
+    </div>
+    <div style="margin-top: 12px; font-size: 0.78rem; color: #999; font-family: 'IBM Plex Mono', monospace;">Sumber: Nota Keuangan RAPBN TA 2026, Kemenkeu RI</div>
+  </div>
+
+  <div class="body-text">
+    <p>Dari Rp757,8 T anggaran pendidikan, sebagian besar sudah "terkunci" untuk kebutuhan operasional wajib: BOS untuk 43,5 juta siswa, tunjangan profesi guru ASN, PIP, KIP Kuliah, dan pembangunan infrastruktur sekolah. Ruang fiskal yang tersisa untuk menaikkan gaji secara revolusioner sangat sempit.</p>
+    <p>Simulasi di atas menunjukkan kebutuhan <strong>Rp1.116 triliun</strong> hanya untuk gaji guru — setara <strong>147% dari seluruh anggaran pendidikan</strong>. Jangankan program lain, anggaran pendidikan yang ada pun tidak cukup untuk menutup biaya gaji saja.</p>
+  </div>
+
+  <div class="pull-quote">
+    <blockquote>"Kenaikan gaji guru tanpa disertai reformasi seleksi dan kompetensi hanya akan meningkatkan daya beli guru yang sudah ada — bukan meningkatkan kualitas pendidikan."</blockquote>
+    <cite>Hanushek &amp; Woessmann, 2011 — dikutip dalam kajian kebijakan guru Indonesia</cite>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-head">
+    <p class="section-num">§ 03</p>
+    <h2>Masalah Daerah: APBD yang Tidak Sebanding</h2>
+  </div>
+
+  <div class="body-text">
+    <p>Problem fiskal ini tidak hanya terjadi di pusat. Desentralisasi pendidikan di Indonesia membuat sebagian besar guru dibiayai melalui APBD daerah. Dan kesenjangan antar daerah sangat ekstrem.</p>
+
+    <p>Ambil contoh Kota Banda Aceh: berdasarkan DAPODIK, terdapat <strong>6.356 guru terdaftar</strong> di sana. Jika masing-masing digaji Rp20 juta per bulan, kebutuhan mencapai Rp127,1 miliar per bulan — atau <strong>Rp1,525 triliun setahun</strong>. Sementara total APBD Kota Banda Aceh hanya <strong>Rp899,17 miliar</strong>. Gaji guru saja sudah membutuhkan <em>169,6% dari seluruh APBD kota</em> — sebelum ada satu pun program lain yang berjalan. Ini bukan soal kemauan politik; ini adalah aritmatika yang tidak bisa dipaksakan.</p>
+
+    <p>Kasus serupa terjadi di ratusan kabupaten/kota di Papua, NTT, Maluku, dan daerah tertinggal lainnya. Transfer ke Daerah dalam RAPBN 2026 dialokasikan Rp650 triliun untuk seluruh Indonesia — mencakup semua kebutuhan daerah, bukan hanya pendidikan. Kebijakan kenaikan gaji guru yang seragam secara nasional hampir tidak mungkin dilaksanakan tanpa menyebabkan kebangkrutan fiskal di banyak daerah.</p>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-head">
+    <p class="section-num">§ 04</p>
+    <h2>Dilema Kualitas: Naik Gaji, Tapi Kualitas Belum Tentu Ikut Naik</h2>
+  </div>
+
+  <div class="body-text">
+    <div class="aside-note">
+      <strong>PISA 2022</strong>
+      Matematika: 366 (rata-rata OECD: 472)<br>
+      Membaca: 359 (rata-rata OECD: 476)<br>
+      Sains: 383 (rata-rata OECD: 485)<br><br>
+      Peringkat 68 dari 81 negara. Stagnan 20 tahun.
+    </div>
+
+    <p>Inilah ironi paling menyakitkan dalam debat ini. Seandainya kita berhasil menaikkan gaji guru secara revolusioner hari ini — apakah kualitas pendidikan Indonesia akan langsung membaik?</p>
+
+    <p>Jawabannya: <strong>tidak otomatis.</strong> Penelitian SMERU Research Institute menemukan bahwa program sertifikasi guru yang telah melipatgandakan pendapatan banyak guru <em>"belum memiliki dampak yang signifikan terhadap kinerja siswa."</em> Studi Fahmi, Maulana, dan Yusuf (2011) yang membandingkan guru bersertifikat dan tidak bersertifikat tidak menemukan bukti cukup bahwa sertifikasi berdampak signifikan pada prestasi siswa.</p>
+
+    <p>Fakta ini dikonfirmasi oleh data PISA. Selama 20 tahun Indonesia mengikuti PISA (sejak 2000), skor kita stagnan di kisaran yang sama meski anggaran pendidikan terus naik setiap tahun. <strong>Skor rata-rata PISA 2022 Indonesia adalah 369 poin</strong> — jauh di bawah rata-rata OECD yang 489 poin, dan hampir sama dengan skor Indonesia di tahun 2003.</p>
+
+    <div class="sby-highlight">
+      <span class="sby-label">⚠ Studi Kasus — Efek Kebijakan Populis</span>
+      Di periode kedua pemerintahan SBY, ribuan guru honorer diangkat menjadi PNS <strong>tanpa melalui seleksi CPNS</strong> — kebijakan populis yang disukai secara politik pada saat itu. Dampak jangka panjangnya bisa dilihat hari ini: nilai rata-rata Tes Kompetensi Akademik (TKA) tertinggi di seluruh Indonesia, yakni di Yogyakarta, pada 2025 hanya mencapai <strong>4,2 dari 10</strong>. Kebijakan yang menyenangkan jangka pendek bisa merusak kualitas sistemik secara permanen.
+    </div>
+
+    <p>Masalahnya ada di hulu: kualitas Lembaga Pendidikan Tenaga Kependidikan (LPTK) yang mencetak guru. Standar masuk yang rendah di banyak program keguruan, kurikulum yang belum relevan dengan kebutuhan kelas abad ke-21, dan minimnya mentor serta komunitas belajar untuk guru di daerah — semua ini tidak akan selesai hanya dengan menaikkan nominal gaji.</p>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-head">
+    <p class="section-num">§ 05</p>
+    <h2>Skenario "Naik Gaji Revolusioner" dan Konsekuensinya</h2>
+  </div>
+
+  <div class="body-text">
+    <p>Mari kita bayangkan skenario paling berani: pemerintah memutuskan menaikkan gaji guru menjadi minimal Rp15–20 juta, tapi hanya untuk yang lulus uji kompetensi ketat berstandar OECD. Terdengar masuk akal?</p>
+
+    <p>Masalahnya: <strong>berapa persen guru yang akan lulus?</strong> Jika standar dinaikkan secara signifikan, data asesmen kompetensi guru yang ada menunjukkan bahwa mayoritas guru existing belum memenuhi standar tersebut. Yang tidak lulus harus diapakan? Di-PHK? Itu artinya puluhan ribu bahkan ratusan ribu guru PNS dan PPPK harus dicopot dari jabatannya — sesuatu yang secara hukum dan sosial-politik hampir tidak mungkin dilakukan tanpa krisis besar.</p>
+
+    <p>Dan jika guru tidak di-PHK tapi tetap digaji tinggi meski kompetensinya rendah, maka kita hanya membuang uang tanpa output yang proporsional. Ini seperti menaikkan gaji seluruh pemain Persija menjadi setara pemain Real Madrid — tanpa ada mekanisme seleksi yang memastikan kualitas yang sepadan.</p>
+
+    <p>Satu-satunya jalan yang masuk akal adalah reformasi bertahap dan sistemik: <em>perbaiki LPTK, perketat rekrutmen, naikkan gaji secara bertahap berbasis kinerja dan kompetensi, sambil melakukan redistribusi guru yang lebih adil ke daerah 3T.</em> Tapi ini butuh puluhan tahun — bukan janji kampanye yang bisa diselesaikan dalam satu periode pemerintahan.</p>
+  </div>
+
+  <div class="rule-ornament">— ✦ —</div>
+
+  <!-- SECTION 6 -->
+  <div class="section-head">
+    <p class="section-num">§ 06</p>
+    <h2>MBG: Bukan Pengganti, Tapi Intervensi di Titik yang Berbeda</h2>
+  </div>
+
+  <div class="body-text">
+    <p>Di sinilah program Makan Bergizi Gratis (MBG) menemukan logikanya. MBG tidak mencoba memperbaiki <em>supply</em> (kualitas guru) — ia menyerang dari sisi <em>demand</em>: kondisi siswa itu sendiri.</p>
+
+    <p>RAPBN 2026 mengalokasikan <strong>Rp268 triliun untuk MBG melalui Badan Gizi Nasional</strong> — sebuah anggaran yang berdiri sendiri dan tidak diambil dari pos pendidikan. Total kebutuhan untuk menjangkau 82,9 juta penerima (siswa, balita, ibu hamil/menyusui) diperkirakan Rp335 triliun. Ini program paling mahal kedua dalam RAPBN 2026 setelah Transfer ke Daerah.</p>
+
+    <p>Logika di baliknya didukung riset: <strong>anak yang lapar tidak bisa belajar dengan efektif dari guru sebaik apapun.</strong> Di daerah terpencil seperti NTT atau pedalaman Kalimantan, pada musim panen banyak anak yang tidak masuk sekolah karena lebih memilih membantu orang tua di ladang demi bisa makan. Jika sekolah menjamin makanan bergizi, hambatan kehadiran siswa berkurang.</p>
+
+    <p>Studi Bank Dunia menunjukkan program pemberian makan bergizi dapat meningkatkan tingkat kehadiran, partisipasi, dan menurunkan angka stunting. Indonesia berada di peringkat 10 besar dunia dalam prevalensi stunting — kondisi yang berdampak langsung pada kemampuan kognitif anak jangka panjang.</p>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Dimensi</th>
+        <th>Kenaikan Gaji Revolusioner</th>
+        <th>Program MBG</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kebutuhan Anggaran</td>
+        <td>±Rp 1.116 triliun/tahun (DAPODIK 2026)</td>
+        <td>Rp 268–335 triliun/tahun</td>
+      </tr>
+      <tr>
+        <td>Sumber Dana</td>
+        <td>Mayoritas dari anggaran pendidikan + APBD</td>
+        <td>K/L tersendiri (Badan Gizi Nasional)</td>
+      </tr>
+      <tr>
+        <td>Dampak Langsung</td>
+        <td>Kesejahteraan guru existing</td>
+        <td>Gizi + kehadiran siswa</td>
+      </tr>
+      <tr>
+        <td>Dampak pada Kualitas Pendidikan</td>
+        <td>Tidak otomatis, perlu reformasi kompetensi</td>
+        <td>Mengurangi hambatan belajar dari sisi siswa</td>
+      </tr>
+      <tr>
+        <td>Risiko Implementasi</td>
+        <td><span class="tag-risky">TINGGI</span> — PHK massal, krisis daerah</td>
+        <td><span class="tag-feasible">SEDANG</span> — logistik, kualitas pangan</td>
+      </tr>
+      <tr>
+        <td>Feasibilitas Politik</td>
+        <td><span class="tag-risky">SANGAT SULIT</span></td>
+        <td><span class="tag-feasible">LEBIH MUDAH</span></td>
+      </tr>
+      <tr>
+        <td>Preseden Global</td>
+        <td>Finlandia, Singapura (butuh 30+ tahun)</td>
+        <td>Brazil, India, Japan (school lunch program)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="body-text">
+    <p>Namun penting untuk tidak terjebak dalam narasi bahwa MBG adalah solusi sempurna. Implementasinya di lapangan masih bermasalah — ada laporan keracunan makanan, masalah distribusi ke daerah 3T, hingga dugaan keterlibatan oknum yang memperbesar biaya. Riset CISDI juga mengingatkan bahwa MBG bukan solusi komprehensif untuk stunting; akar masalah kemiskinan hanya bisa diselesaikan dengan program perlindungan sosial yang lebih sistemik seperti PKH.</p>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <h2>Kesimpulan: Pilihan di antara Dua Jalan yang Sama-sama Tidak Mudah</h2>
+    <p>Dari seluruh analisis di atas, jawabannya jelas: <strong>menggaji seluruh guru Indonesia minimal Rp20 juta per bulan secara revolusioner dan serentak adalah tidak realistis secara fiskal</strong> dalam kondisi APBN dan APBD saat ini, dan berpotensi tidak efektif secara pedagogis jika tidak dibarengi dengan reformasi kompetensi yang komprehensif.</p>
+    <p>Tapi ini bukan berarti cita-cita itu salah. Finlandia dan Singapura membuktikan bahwa profesi guru yang terhormat dan bergaji tinggi menghasilkan sistem pendidikan terbaik di dunia — tapi butuh tiga dekade reformasi sistemik dari hulu ke hilir: perbaikan LPTK, seleksi ketat, tunjangan berbasis kinerja, dan keseriusan politik yang konsisten lintas rezim.</p>
+    <p>Yang perlu dihindari adalah narasi palsu: bahwa <strong>memilih MBG berarti mengabaikan guru</strong>, atau bahwa <strong>naik gaji guru secara instan adalah satu-satunya tanda pemerintah peduli pendidikan.</strong> Keduanya salah. Yang lebih tepat adalah: dalam keterbatasan fiskal dan kapasitas implementasi saat ini, intervensi MBG menyerang masalah yang lebih mendasar — memastikan anak Indonesia tidak kelaparan di bangku sekolah — sambil reformasi guru yang sistemik dibangun secara bertahap dan berkelanjutan.</p>
+    <p>Ada satu rekomendasi yang luput dari perdebatan publik: <strong>gunakan Sekolah Rakyat sebagai pilot project.</strong> Jika pemerintah berani menggaji guru Sekolah Rakyat minimal Rp15 juta dengan seleksi yang ketat, kita akan punya data empiris dalam 3–5 tahun tentang apakah gaji tinggi + seleksi ketat benar-benar menghasilkan output pendidikan yang lebih baik untuk siswa pra-sejahtera. Dari sana, kebijakan bisa diperluas dengan pijakan yang lebih kuat dari sekadar retorika.</p>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources-section">
+    <h3>Sumber &amp; Referensi</h3>
+    <ul class="sources-list">
+      <li>Nota Keuangan RAPBN TA 2026, Kemenkeu RI — hal. 129–130, 182</li>
+      <li>Kemendikbud, Data Pokok Pendidikan (Dapodik) 2026 · datadikdasmen.com</li>
+      <li>Puslapdik Kemendikdasmen, "Jumlah Guru di Indonesia Ideal, Tetapi Tidak Merata" (Okt 2025)</li>
+      <li>PISA 2022, OECD — skor Indonesia: 366 (mat), 359 (baca), 383 (sains)</li>
+      <li>SMERU Research Institute, "Penilaian Kebijakan untuk Meningkatkan Kualitas Guru" (2012)</li>
+      <li>Fahmi, Maulana &amp; Yusuf (2011), dampak sertifikasi guru terhadap prestasi siswa</li>
+      <li>Hanushek &amp; Woessmann (2011), insentif finansial guru dan kompetensi</li>
+      <li>Survei Dompet Dhuafa &amp; IDEAS (2024), gaji guru honorer Indonesia</li>
+      <li>World Bank (2024), dampak program makan bergizi terhadap pendidikan</li>
+      <li>CISDI, kajian MBG dan permasalahan stunting komprehensif</li>
+    </ul>
+  </div>
+
+</div><!-- .page -->
+
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>

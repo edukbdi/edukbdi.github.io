@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ketika Sakit Jiwa Masih Jadi Aib: Stigma Kesehatan Mental yang Tak Kunjung Pudar di Indonesia | KBDI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:          #0d0a1a;
+      --bg2:         #130f24;
+      --bg3:         #1c1535;
+      --surface:     #1a1330;
+      --border:      rgba(123,111,160,0.2);
+      --text:        #e2dff0;
+      --text2:       #9b93b8;
+      --accent:      #a78fd4;
+      --accent2:     #c9b8f0;
+      --accent3:     #7B6FA0;
+      --accent4:     #d4a8c7;
+      --warn:        #f0c674;
+      --danger:      #f08080;
+      --heading:     #f0ecff;
+      --card-bg:     rgba(26,19,48,0.85);
+      --glow:        0 0 32px rgba(123,111,160,0.2);
+      --glow2:       0 4px 24px rgba(167,143,212,0.15);
+    }
+    html.light {
+      --bg:          #f5f3ff;
+      --bg2:         #ede9ff;
+      --bg3:         #e0d9ff;
+      --surface:     #ffffff;
+      --border:      rgba(93,83,128,0.2);
+      --text:        #1e1a30;
+      --text2:       #5a5075;
+      --accent:      #5D5380;
+      --accent2:     #7B6FA0;
+      --accent3:     #4a4070;
+      --accent4:     #9c6b8a;
+      --warn:        #b07d10;
+      --danger:      #c0392b;
+      --heading:     #100d20;
+      --card-bg:     rgba(255,255,255,0.92);
+      --glow:        0 4px 24px rgba(93,83,128,0.12);
+      --glow2:       0 4px 20px rgba(93,83,128,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      transition: background 0.4s, color 0.4s;
+      overflow-x: hidden;
+      padding-top: 64px;
+    }
+
+    /* ── CANVAS ── */
+    #neuro-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    html.light #neuro-canvas { opacity: 0.22; }
+
+    /* ── LAYOUT ── */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(123,111,160,0.12);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    html.light .hero-tag { background: rgba(93,83,128,0.08); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 5vw, 2.9rem);
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.22;
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: var(--text2);
+      font-style: italic;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── DIVIDER ── */
+    .mind-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0;
+    }
+    .mind-divider::before, .mind-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    .mind-divider-icon {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(123,111,160,0.1);
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    /* ── INTRO BOX ── */
+    .intro-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--glow);
+    }
+    .intro-box p {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    /* ── SECTION HEADINGS ── */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-weight: 700;
+      color: var(--heading);
+      margin: 52px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2 .icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    h2 .icon.purple { background: rgba(123,111,160,0.15); }
+    h2 .icon.rose   { background: rgba(212,168,199,0.15); }
+    h2 .icon.warn   { background: rgba(240,198,116,0.15); }
+    h2 .icon.danger { background: rgba(240,128,128,0.15); }
+    h2 .icon.green  { background: rgba(100,200,150,0.15); }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 28px 0 10px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.85;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 20px 0;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+
+    /* ── 4 ANGGAPAN GRID ── */
+    .anggapan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 28px 0;
+    }
+    @media (max-width: 540px) {
+      .anggapan-grid { grid-template-columns: 1fr; }
+    }
+    .anggapan-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .anggapan-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent));
+      border-radius: 14px 14px 0 0;
+    }
+    .anggapan-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+      border-color: var(--accent);
+    }
+    .anggapan-icon {
+      font-size: 26px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .anggapan-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+    .anggapan-implikasi {
+      font-size: 0.82rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+    .anggapan-implikasi strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ALUR BOX ── */
+    .alur-box {
+      background: linear-gradient(135deg, rgba(123,111,160,0.08), rgba(212,168,199,0.06));
+      border: 1px solid rgba(123,111,160,0.25);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 28px 0;
+    }
+    html.light .alur-box {
+      background: linear-gradient(135deg, rgba(93,83,128,0.05), rgba(156,107,138,0.04));
+      border-color: rgba(93,83,128,0.2);
+    }
+    .alur-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alur-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .alur-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+    }
+    .alur-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 36px;
+      bottom: -4px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .alur-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(123,111,160,0.15);
+      border: 2px solid var(--accent3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .alur-text {
+      padding: 6px 0 20px;
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .alur-text strong { color: var(--accent2); }
+
+    /* ── STAT HIGHLIGHT ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px 0;
+    }
+    @media (max-width: 600px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glow2);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+    .stat-source {
+      font-size: 0.68rem;
+      color: var(--text2);
+      opacity: 0.6;
+      margin-top: 6px;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .quote-block {
+      border-left: 3px solid var(--accent);
+      padding: 16px 24px;
+      margin: 28px 0;
+      background: rgba(123,111,160,0.06);
+      border-radius: 0 10px 10px 0;
+    }
+    .quote-block p {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--accent2);
+      margin: 0;
+      line-height: 1.75;
+    }
+    .quote-source {
+      font-size: 0.78rem;
+      color: var(--text2);
+      margin-top: 10px;
+      font-style: normal;
+    }
+
+    /* ── PASUNG HIGHLIGHT ── */
+    .danger-box {
+      background: rgba(240,128,128,0.06);
+      border: 1px solid rgba(240,128,128,0.25);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 24px 0;
+    }
+    html.light .danger-box {
+      background: rgba(192,57,43,0.04);
+      border-color: rgba(192,57,43,0.2);
+    }
+    .danger-box-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .danger-box p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* ── COUNTER MITOS ── */
+    .mitos-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+    .mitos-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .mitos-row:last-child { border-bottom: none; }
+    @media (max-width: 500px) {
+      .mitos-row { grid-template-columns: 1fr; }
+    }
+    .mitos-col {
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .mitos-col:first-child {
+      border-right: 1px solid var(--border);
+      color: var(--danger);
+    }
+    @media (max-width: 500px) {
+      .mitos-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+    .mitos-col:last-child { color: var(--text); }
+    .mitos-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(123,111,160,0.1);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 500px) {
+      .mitos-header { grid-template-columns: 1fr; }
+    }
+    .mitos-header-col {
+      padding: 10px 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text2);
+    }
+    .mitos-header-col:first-child {
+      border-right: 1px solid var(--border);
+    }
+    @media (max-width: 500px) {
+      .mitos-header-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ── REKONSILIASI ── */
+    .rekon-box {
+      background: linear-gradient(135deg, rgba(123,111,160,0.1), rgba(100,200,150,0.06));
+      border: 1px solid rgba(123,111,160,0.3);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 28px 0;
+    }
+    html.light .rekon-box {
+      background: linear-gradient(135deg, rgba(93,83,128,0.06), rgba(5,150,105,0.04));
+    }
+    .rekon-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .rekon-item:last-child { margin-bottom: 0; }
+    .rekon-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(123,111,160,0.2);
+      border: 1px solid var(--accent3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .rekon-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.7;
+      padding-top: 3px;
+    }
+    .rekon-text strong { color: var(--accent2); }
+
+    /* ── AJAKAN PENUTUP ── */
+    .ajakan-box {
+      background: var(--card-bg);
+      border: 2px solid var(--accent3);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 40px 0 0;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--glow);
+    }
+    .ajakan-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 18px;
+    }
+    .ajakan-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .ajakan-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .ajakan-step-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .hotline-box {
+      background: rgba(123,111,160,0.1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+    .hotline-box strong { color: var(--accent); }
+
+    /* ── SOURCES ── */
+    .sources {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .sources-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+    }
+    .sources-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sources-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+    .source-num {
+      min-width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(123,111,160,0.12);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .sources-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .sources-list a:hover { text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .page-wrapper { padding: 0 16px 60px; }
+      .hero { padding: 36px 0 28px; }
+      .intro-box { padding: 18px 18px; }
+      .alur-box, .rekon-box { padding: 20px; }
+      .ajakan-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="neuro-canvas"></canvas>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">🧠 Kesehatan Mental &nbsp;·&nbsp; KBDI</div>
+    <h1>Ketika Sakit Jiwa<br>Masih Jadi <em>Aib</em></h1>
+    <p class="hero-sub">Stigma Kesehatan Mental yang Tak Kunjung Pudar di Indonesia</p>
+    <div class="hero-meta">
+      <span>📅 2025</span>
+      <span>⏱ 8 menit baca</span>
+      <span>📚 Berbasis data Riskesdas & Kemenkes</span>
+    </div>
+  </div>
+
+  <div class="mind-divider"><div class="mind-divider-icon">🫧</div></div>
+
+  <!-- HOOK -->
+  <div class="intro-box">
+    <p>Ketika Rina mulai sering menangis tanpa sebab dan tidak mau makan, keluarganya tidak langsung membawanya ke dokter. Mereka yakin ini ujian dari Tuhan — solusinya perbanyak ibadah. Tiga bulan kemudian, kondisinya memburuk. Baru setelah itu mereka ke psikiater, dan diagnosis datang: depresi berat yang sudah terlambat ditangani. Kisah Rina bukan pengecualian. Di Indonesia, ini adalah pola yang berulang.</p>
+  </div>
+
+  <!-- BAGIAN 1: EMPAT ANGGAPAN -->
+  <h2><span class="icon purple">🪬</span> Empat Anggapan yang Jadi Penghalang</h2>
+
+  <p>Sebelum membahas dampaknya, penting untuk dipahami: yang bermasalah bukan agama atau keyakinan itu sendiri, melainkan cara sebagian penganutnya mengaplikasikan keyakinan tersebut hingga menjadi penghalang bagi orang yang butuh pertolongan medis.</p>
+
+  <div class="anggapan-grid">
+    <div class="anggapan-card" style="--card-accent: #c9a0dc;">
+      <span class="anggapan-icon">😤</span>
+      <div class="anggapan-label">"Lebay / Terlalu Banyak Pikiran"</div>
+      <div class="anggapan-implikasi">
+        <strong>Dampaknya</strong>
+        Korban merasa malu, menyembunyikan gejala, dan tidak berani minta bantuan. Paling umum dan lintas latar belakang.
+      </div>
+    </div>
+    <div class="anggapan-card" style="--card-accent: #a78fd4;">
+      <span class="anggapan-icon">🕌</span>
+      <div class="anggapan-label">"Kurang Ibadah / Lemah Iman"</div>
+      <div class="anggapan-implikasi">
+        <strong>Dampaknya</strong>
+        Pasien merasa <em>berdosa</em> karena sakit. Pengobatan dianggap tidak perlu — cukup dengan pendekatan spiritual.
+      </div>
+    </div>
+    <div class="anggapan-card" style="--card-accent: #d4a8c7;">
+      <span class="anggapan-icon">☯️</span>
+      <div class="anggapan-label">"Kutukan / Karma"</div>
+      <div class="anggapan-implikasi">
+        <strong>Dampaknya</strong>
+        Keluarga cenderung pasrah. Ada rasa malu sosial yang mendorong mereka menyembunyikan kondisi pasien.
+      </div>
+    </div>
+    <div class="anggapan-card" style="--card-accent: #f0c674;">
+      <span class="anggapan-icon">👻</span>
+      <div class="anggapan-label">"Kerasukan Jin / Setan"</div>
+      <div class="anggapan-implikasi">
+        <strong>Dampaknya</strong>
+        Paling berbahaya secara praktis — ada tindakan alternatif (ruqyah, dukun) yang menunda atau memperburuk kondisi.
+      </div>
+    </div>
+  </div>
+
+  <p>Keempat anggapan ini bukan sekadar salah kaprah — melainkan <strong>pemicu rantai diam</strong> yang membuat ribuan orang Indonesia tidak pernah mendapat pertolongan yang mereka butuhkan.</p>
+
+  <!-- ALUR -->
+  <div class="alur-box">
+    <div class="alur-title">🔗 Bagaimana Stigma Bekerja</div>
+    <div class="alur-steps">
+      <div class="alur-step">
+        <div class="alur-dot">1</div>
+        <div class="alur-text"><strong>Anggapan keliru beredar</strong> di keluarga dan lingkungan sosial</div>
+      </div>
+      <div class="alur-step">
+        <div class="alur-dot">2</div>
+        <div class="alur-text"><strong>Pasien & keluarga merasa malu, takut dihakimi,</strong> atau merasa berdosa</div>
+      </div>
+      <div class="alur-step">
+        <div class="alur-dot">3</div>
+        <div class="alur-text"><strong>Kondisi disembunyikan</strong> — tidak mau terus terang kepada siapapun</div>
+      </div>
+      <div class="alur-step">
+        <div class="alur-dot">4</div>
+        <div class="alur-text"><strong>Terlambat mendapat pertolongan</strong> — baru diketahui saat krisis</div>
+      </div>
+      <div class="alur-step">
+        <div class="alur-dot">5</div>
+        <div class="alur-text"><strong>Kondisi memburuk</strong> — yang seharusnya bisa ditangani dini menjadi kronis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mind-divider"><div class="mind-divider-icon">🔬</div></div>
+
+  <!-- BAGIAN 2: MITOS GENERASI DULU -->
+  <h2><span class="icon rose">👴</span> "Orang Dulu Tidak Stres" — Benarkah?</h2>
+
+  <p>Salah satu argumen yang sering dipakai untuk meremehkan kesehatan mental generasi sekarang adalah perbandingan dengan masa lalu: <em>"Nenek moyang kita hidup susah tapi kuat-kuat saja,"</em> atau <em>"Dulu tidak ada yang namanya anxiety."</em></p>
+
+  <div class="mitos-box">
+    <div class="mitos-header">
+      <div class="mitos-header-col">❌ Anggapan yang Beredar</div>
+      <div class="mitos-header-col">✅ Fakta yang Lebih Akurat</div>
+    </div>
+    <div class="mitos-row">
+      <div class="mitos-col">"Dulu tidak ada yang stres atau depresi"</div>
+      <div class="mitos-col">Gangguan mental sudah ada sejak manusia ada — hanya tidak ada nama dan alat ukurnya</div>
+    </div>
+    <div class="mitos-row">
+      <div class="mitos-col">"Generasi sekarang terlalu manja"</div>
+      <div class="mitos-col">Yang dulu disebut "gila", "kerasukan", atau "aneh" sebagian besar adalah gangguan mental tidak terdiagnosis</div>
+    </div>
+    <div class="mitos-row">
+      <div class="mitos-col">"Orang dulu kuat-kuat saja"</div>
+      <div class="mitos-col">Sebagian memang kuat; sebagian lain menderita dalam diam tanpa ada yang tahu namanya</div>
+    </div>
+    <div class="mitos-row">
+      <div class="mitos-col">"Tidak ada yang depresi di zaman dulu"</div>
+      <div class="mitos-col">Ilmu psikiatri modern baru sistematis di abad ke-20 — sebelumnya tidak ada sistem diagnosis yang memadai</div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p>Absennya diagnosis bukan bukti absennya penyakit. Yang berbeda bukan kondisinya — yang berbeda adalah kemampuan kita untuk menamakannya.</p>
+  </div>
+
+  <p>Generasi sekarang bukan lebih lemah. Mereka adalah generasi yang <strong>akhirnya berani bicara</strong> — dan itulah yang membuat kasusnya terlihat lebih banyak.</p>
+
+  <div class="mind-divider"><div class="mind-divider-icon">📊</div></div>
+
+  <!-- BAGIAN 3: DATA -->
+  <h2><span class="icon warn">📊</span> Dampak Nyata: Angka yang Tidak Bisa Diabaikan</h2>
+
+  <p>Data dari Riset Kesehatan Dasar (Riskesdas) 2018 dan Kementerian Kesehatan RI menggambarkan skala masalah ini secara jelas.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">19 Jt+</div>
+      <div class="stat-label">Penduduk usia 15+ mengalami gangguan mental emosional</div>
+      <div class="stat-source">Riskesdas 2018</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">&lt;10%</div>
+      <div class="stat-label">Penderita gangguan jiwa yang mendapat layanan terapi profesional</div>
+      <div class="stat-source">Kemenkes RI / UGM</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">14,3%</div>
+      <div class="stat-label">Rumah tangga yang pernah memasung anggota keluarga dengan gangguan jiwa berat</div>
+      <div class="stat-source">Riskesdas 2018</div>
+    </div>
+  </div>
+
+  <p>Yang paling mengkhawatirkan: lebih dari 90% penderita gangguan jiwa di Indonesia tidak mendapat pengobatan yang memadai. Mereka tidak pergi ke psikiater atau psikolog — sebagian besar justru berobat ke tenaga non-medis seperti dukun atau kiai, bukan karena memilih, tapi karena tidak tahu atau tidak berani mencari bantuan yang tepat.</p>
+
+  <!-- PASUNG -->
+  <div class="danger-box">
+    <div class="danger-box-title">⚠️ Kasus Pasung: Ketika Stigma Berujung Pelanggaran HAM</div>
+    <p>Berdasarkan data Kemenkes, jumlah Orang Dengan Gangguan Jiwa (ODGJ) yang menjalani pasung mencapai 4.989 orang (2019), 6.452 orang (2020), dan 4.304 orang hingga triwulan II 2022. Praktik ini sudah dilarang sejak 1977, namun terus terjadi — sebagian besar karena keluarga tidak memiliki akses ke layanan kesehatan jiwa, dan sebagian lagi karena anggapan bahwa pasien "kerasukan" dan cukup dikurung. Pemerintah menargetkan Indonesia bebas pasung pada 2045.</p>
+  </div>
+
+  <p>Yang memperparah situasi: banyak pasien yang berhasil dibebaskan dari pasung, kembali dipasung setelah kondisinya membaik — karena keluarga menganggap pengobatan sudah tidak perlu dilanjutkan.</p>
+
+  <div class="mind-divider"><div class="mind-divider-icon">☮️</div></div>
+
+  <!-- BAGIAN 4: SAINS VS IMAN -->
+  <h2><span class="icon green">🤝</span> Tidak Harus Memilih: Sains dan Iman Bisa Berjalan Beriringan</h2>
+
+  <p>Artikel ini bukan serangan terhadap agama atau spiritualitas. Sebaliknya — penting untuk dipertegas bahwa tidak ada doktrin resmi agama besar di Indonesia yang melarang pengobatan medis untuk gangguan mental. Yang ada adalah interpretasi sebagian orang yang kemudian menjadi norma sosial.</p>
+
+  <div class="rekon-box">
+    <div class="rekon-item">
+      <div class="rekon-num">1</div>
+      <div class="rekon-text"><strong>Agama tidak melarang pengobatan medis.</strong> Tidak ada satu pun doktrin resmi yang menyatakan gangguan mental cukup diselesaikan dengan ritual saja. Yang ada adalah kesalahpahaman yang tersebar dari mulut ke mulut.</div>
+    </div>
+    <div class="rekon-item">
+      <div class="rekon-num">2</div>
+      <div class="rekon-text"><strong>Banyak psikiater dan psikolog Indonesia adalah orang beragama.</strong> Mereka justru sering mengintegrasikan pendekatan spiritual dalam terapi — keduanya tidak saling meniadakan.</div>
+    </div>
+    <div class="rekon-item">
+      <div class="rekon-num">3</div>
+      <div class="rekon-text"><strong>Doa dan ikhtiar bisa berjalan berdampingan.</strong> Silakan berikhtiar secara spiritual — tapi juga bawa ke dokter. Yang berbahaya adalah ketika ritual <em>menggantikan</em> pengobatan, bukan melengkapinya.</div>
+    </div>
+    <div class="rekon-item">
+      <div class="rekon-num">4</div>
+      <div class="rekon-text"><strong>Mencari pengobatan adalah bagian dari ikhtiar.</strong> Dalam banyak tafsir keagamaan, menyerah pada penyakit tanpa usaha bukan tanda beriman — justru sebaliknya. Berobat adalah bentuk tanggung jawab.</div>
+    </div>
+  </div>
+
+  <p>Framing yang tepat bukan <em>"pilih agama atau pilih dokter"</em> — tapi <em>"gunakan semua jalan yang tersedia untuk sembuh."</em> Ini bukan tentang menyerang keyakinan siapapun, ini tentang tidak membiarkan orang menderita karena kesalahpahaman.</p>
+
+  <div class="mind-divider"><div class="mind-divider-icon">💜</div></div>
+
+  <!-- BAGIAN 5: PENUTUP -->
+  <h2><span class="icon purple">🌱</span> Apa yang Bisa Kita Lakukan</h2>
+
+  <p>Mengubah stigma tidak terjadi dalam semalam. Tapi ada langkah-langkah konkret yang bisa dimulai dari hari ini.</p>
+
+  <div class="ajakan-box">
+    <div class="ajakan-title">Tiga Langkah Nyata</div>
+    <div class="ajakan-steps">
+      <div class="ajakan-step">
+        <div class="ajakan-step-icon">👁️</div>
+        <div>Jika kamu melihat tanda-tanda pada diri sendiri atau orang sekitar — sedih berkepanjangan, menarik diri, kehilangan minat — <strong>jangan tunggu sampai parah.</strong> Segera cari bantuan profesional.</div>
+      </div>
+      <div class="ajakan-step">
+        <div class="ajakan-step-icon">🤐</div>
+        <div><strong>Jangan hakimi</strong> orang yang sedang berjuang dengan kesehatan mentalnya menggunakan label agama atau moral. Kata-kata yang meremehkan bisa membuat seseorang memilih diam selamanya.</div>
+      </div>
+      <div class="ajakan-step">
+        <div class="ajakan-step-icon">📞</div>
+        <div>Layanan kesehatan jiwa tersedia di <strong>Puskesmas</strong> dan dapat diakses dengan BPJS Kesehatan. Bicarakan dengan dokter umum sebagai langkah pertama.</div>
+      </div>
+    </div>
+    <div class="hotline-box">
+      🆘 <strong>Into The Light Indonesia:</strong> 119 ext 8 (Hotline Kesehatan Jiwa Kemenkes, 24 jam)<br>
+      🏥 Layanan kesehatan jiwa tersedia di Puskesmas seluruh Indonesia — gratis dengan BPJS
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <div class="sources-title">Sumber & Referensi</div>
+    <ul class="sources-list">
+      <li>
+        <span class="source-num">1</span>
+        <div>Kementerian Kesehatan RI. <em>Laporan Riset Kesehatan Dasar (Riskesdas) 2018.</em> Badan Litbangkes Kemenkes RI.
+        <a href="https://www.kemkes.go.id" target="_blank">kemkes.go.id</a></div>
+      </li>
+      <li>
+        <span class="source-num">2</span>
+        <div>ANTARA News. <em>Kemenkes: 4.304 Orang dengan Gangguan Jiwa Terdeteksi Dipasung.</em> Oktober 2022.
+        <a href="https://www.antaranews.com/berita/3160105/kemenkes-4304-orang-dengan-gangguan-jiwa-terdeteksi-dipasung" target="_blank">antaranews.com</a></div>
+      </li>
+      <li>
+        <span class="source-num">3</span>
+        <div>Universitas Gadjah Mada. <em>Minim Psikolog, Ribuan Penderita Gangguan Jiwa Belum Tertangani.</em> Dr. Eka Viora SpKJ, Direktur Bina Kesehatan Jiwa Kemenkes.
+        <a href="https://ugm.ac.id/id/berita/9715-minim-psikolog-ribuan-penderita-gangguan-jiwa-belum-tertangani" target="_blank">ugm.ac.id</a></div>
+      </li>
+      <li>
+        <span class="source-num">4</span>
+        <div>Headline.co.id. <em>Kemenkes Dorong Daerah Wujudkan Indonesia Bebas Pasung 2045.</em> Februari 2026.
+        <a href="https://www.headline.co.id/71512/kemenkes-dorong-daerah-wujudkan-indonesia-bebas-pasung-2045" target="_blank">headline.co.id</a></div>
+      </li>
+      <li>
+        <span class="source-num">5</span>
+        <div>Puskesmas Manyaran, Dinkes Kota Semarang. <em>Data Prevalensi Gangguan Mental Emosional Indonesia.</em>
+        <a href="https://dinkes.semarangkota.go.id/manyaran/post/5744" target="_blank">dinkes.semarangkota.go.id</a></div>
+      </li>
+      <li>
+        <span class="source-num">6</span>
+        <div>Badan Kebijakan Kesehatan Kemenkes RI. <em>Factsheet Kesehatan Jiwa: Depresi pada Anak Muda di Indonesia.</em>
+        <a href="https://repository.badankebijakan.kemkes.go.id" target="_blank">badankebijakan.kemkes.go.id</a></div>
+      </li>
+    </ul>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- KBDI Script -->
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+<!-- Neuro Canvas Animation -->
+<script>
+(function() {
+  const canvas = document.getElementById('neuro-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  const isDark = () => !document.documentElement.classList.contains('light');
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  // Neuron node
+  class Node {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = 2 + Math.random() * 3;
+      this.vx = (Math.random() - 0.5) * 0.25;
+      this.vy = (Math.random() - 0.5) * 0.25;
+      this.pulse = Math.random() * Math.PI * 2;
+      this.pulseSpeed = 0.02 + Math.random() * 0.02;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.pulse += this.pulseSpeed;
+      if (this.x < 0 || this.x > W) this.vx *= -1;
+      if (this.y < 0 || this.y > H) this.vy *= -1;
+    }
+    draw() {
+      const alpha = 0.4 + Math.sin(this.pulse) * 0.3;
+      const c = isDark()
+        ? `rgba(167,143,212,${alpha})`
+        : `rgba(93,83,128,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r + Math.sin(this.pulse) * 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = c;
+      ctx.fill();
+    }
+  }
+
+  // Signal pulse along connection
+  class Signal {
+    constructor(from, to) {
+      this.from = from;
+      this.to = to;
+      this.t = 0;
+      this.speed = 0.008 + Math.random() * 0.012;
+      this.done = false;
+    }
+    update() {
+      this.t += this.speed;
+      if (this.t >= 1) this.done = true;
+    }
+    draw() {
+      const x = this.from.x + (this.to.x - this.from.x) * this.t;
+      const y = this.from.y + (this.to.y - this.from.y) * this.t;
+      const c = isDark()
+        ? `rgba(201,184,240,0.9)`
+        : `rgba(93,83,128,0.8)`;
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = c;
+      ctx.fill();
+    }
+  }
+
+  const NODE_COUNT = 40;
+  const MAX_DIST = 160;
+  let nodes = [];
+  let signals = [];
+  let frame = 0;
+
+  function init() {
+    resize();
+    nodes = Array.from({ length: NODE_COUNT }, () => new Node());
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    // Draw connections
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist / MAX_DIST) * (isDark() ? 0.18 : 0.12);
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = isDark()
+            ? `rgba(123,111,160,${alpha})`
+            : `rgba(93,83,128,${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Spawn signals occasionally
+    if (frame % 40 === 0 && nodes.length > 1) {
+      const a = nodes[Math.floor(Math.random() * nodes.length)];
+      const b = nodes[Math.floor(Math.random() * nodes.length)];
+      if (a !== b) signals.push(new Signal(a, b));
+    }
+
+    // Update & draw nodes
+    nodes.forEach(n => { n.update(); n.draw(); });
+
+    // Update & draw signals
+    signals = signals.filter(s => !s.done);
+    signals.forEach(s => { s.update(); s.draw(); });
+
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', () => { resize(); init(); });
+  init();
+  loop();
+})();
+</script>
+
+</body>
+</html>

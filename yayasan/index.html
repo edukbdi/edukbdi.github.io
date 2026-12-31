@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fungsi Gelap Yayasan bagi Orang Kaya – KBDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════
+       BANKNOTE TOKENS
+    ══════════════════════════════════ */
+    :root {
+      --bg:          #0c120d;
+      --surface:     #0f1810;
+      --surface2:    #172018;
+      --border:      rgba(180,210,130,0.10);
+      --text:        #e4e8d8;
+      --text-muted:  #8fa87a;
+      --text-dim:    #526045;
+      --gold:        #c9a84c;
+      --gold-dim:    rgba(201,168,76,0.14);
+      --gold-glow:   rgba(201,168,76,0.07);
+      --green-line:  rgba(90,180,100,0.11);
+      --red:         #c05a3a;
+      --red-dim:     rgba(192,90,58,0.12);
+      --pos:         #4a9e6a;
+      --pos-dim:     rgba(74,158,106,0.12);
+      --link:        #c9a84c;
+    }
+    html.light {
+      --bg:          #f0ead6;
+      --surface:     #ebe3c8;
+      --surface2:    #dfd6bb;
+      --border:      rgba(60,90,40,0.13);
+      --text:        #1a2410;
+      --text-muted:  #4a5e38;
+      --text-dim:    #8a9a70;
+      --gold:        #8a5e0a;
+      --gold-dim:    rgba(138,94,10,0.13);
+      --gold-glow:   rgba(138,94,10,0.06);
+      --green-line:  rgba(30,100,50,0.08);
+      --red:         #8a2a10;
+      --red-dim:     rgba(138,42,16,0.10);
+      --pos:         #1a6e3a;
+      --pos-dim:     rgba(26,110,58,0.10);
+      --link:        #8a5e0a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.78;
+      transition: background 0.35s, color 0.35s;
+    }
+
+    /* Guilloche line pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 28px,
+        var(--green-line) 28px, var(--green-line) 29px
+      );
+      opacity: 0.55;
+    }
+
+    .hero, article { position: relative; z-index: 1; }
+
+    /* ══════════════════════════════════
+       HERO — split into two stacked zones
+       ZONE 1: illustration area (dark bg)
+       ZONE 2: title text area (slightly lighter)
+       Like Magellan: image on top, text below
+    ══════════════════════════════════ */
+    .hero {
+      background: #0a1009;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* ── Zone 1: Illustration ── */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px 32px;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    /* radial glow behind coin */
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 55%,
+        rgba(201,168,76,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* guilloche lines inside visual zone */
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 22px,
+        rgba(90,180,100,0.05) 22px, rgba(90,180,100,0.05) 23px
+      );
+      pointer-events: none;
+    }
+
+    .illus-svg {
+      width: 300px;
+      max-width: 60vw;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 8px 36px rgba(0,0,0,0.55));
+    }
+
+    /* decorative inset border for visual zone */
+    .hero-visual-border {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,168,76,0.10);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    /* corner ornaments */
+    .hero-visual-border::before,
+    .hero-visual-border::after {
+      content: '◆';
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.5rem;
+      opacity: 0.35;
+    }
+    .hero-visual-border::before { top: 6px; left: 10px; }
+    .hero-visual-border::after  { top: 6px; right: 10px; }
+
+    /* ── Zone 2: Title text ── */
+    .hero-text {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px 52px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* subtle top fade from visual zone */
+    .hero-text::before {
+      content: '';
+      position: absolute;
+      top: -24px; left: 0; right: 0;
+      height: 24px;
+      background: linear-gradient(to bottom, transparent, var(--surface));
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      background: var(--gold-dim);
+      padding: 4px 16px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .hero-kicker::before,
+    .hero-kicker::after { content: '◆'; font-size: 0.42rem; opacity: 0.55; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-rule {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 18px;
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.65;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta-sep { color: var(--gold); opacity: 0.4; }
+
+    @media (max-width: 600px) {
+      .hero-visual { padding: 44px 18px 24px; min-height: 240px; }
+      .illus-svg { width: 210px; }
+      .hero-text { padding: 32px 18px 42px; }
+      .hero h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); }
+    }
+
+    /* ══════════════════════════════════
+       CONTENT
+    ══════════════════════════════════ */
+    .content-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 90px;
+    }
+
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 4.2em;
+      font-weight: 700;
+      float: left;
+      line-height: 0.78;
+      margin: 0.06em 0.1em 0 0;
+      color: var(--gold);
+    }
+
+    p { margin-bottom: 1.4em; }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.3rem, 2.7vw, 1.8rem);
+      font-weight: 700;
+      color: var(--text);
+      margin: 3em 0 0.75em;
+      padding-bottom: 0.5em;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 44px; height: 2px;
+      background: var(--gold);
+    }
+
+    h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2.2em 0 0.6em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3::before {
+      content: '';
+      display: inline-block;
+      width: 16px; height: 2px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    a { color: var(--link); text-underline-offset: 3px; }
+    strong { color: var(--text); }
+
+    /* Pull quote */
+    .pull-quote {
+      position: relative;
+      margin: 2.4em 0;
+      padding: 20px 26px 20px 34px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-glow);
+    }
+    .pull-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -6px; left: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      color: var(--gold);
+      opacity: 0.22;
+      line-height: 1;
+    }
+    .pull-quote p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.77rem;
+      font-style: normal;
+      color: var(--text-dim);
+    }
+
+    /* Stat row */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1px;
+      margin: 2.2em 0;
+      border: 1px solid var(--border);
+      background: var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .stat-box { background: var(--surface); padding: 22px 16px; text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 13px;
+      margin: 2em 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 20px 18px;
+      position: relative;
+    }
+    .card.red { border-color: rgba(192,90,58,0.28); }
+    .card.red::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      border-radius: 5px 5px 0 0;
+    }
+    .card-icon { font-size: 1.35rem; margin-bottom: 9px; opacity: 0.82; }
+    .card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .card.red h4 { color: var(--red); }
+    .card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.55; margin: 0; }
+
+    /* Myth vs Fact */
+    .myth-fact { border: 1px solid var(--border); border-radius: 5px; overflow: hidden; margin: 2.2em 0; }
+    .myth-fact-hdr {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .myth-fact-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .myth-fact-row:last-child { border-bottom: none; }
+    .myth-col, .fact-col {
+      padding: 12px 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .myth-col { background: var(--red-dim); border-right: 1px solid var(--border); }
+    .fact-col  { background: var(--pos-dim); }
+    .myth-lbl, .fact-lbl {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .myth-lbl { color: var(--red); }
+    .fact-lbl  { color: var(--pos); }
+    /* HP: tetap dua kolom, hanya font & padding mengecil */
+    @media (max-width: 480px) {
+      .myth-col, .fact-col { padding: 10px 8px; font-size: 0.76rem; }
+      .myth-fact-hdr { padding: 7px 8px; }
+      .myth-lbl, .fact-lbl { font-size: 0.58rem; letter-spacing: 0.1em; }
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 20px 24px; margin: 2.2em 0;
+    }
+    .callout-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.67rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 9px;
+    }
+    .callout p { font-size: 0.92rem; color: var(--text-muted); margin: 0; line-height: 1.65; }
+
+    /* Timeline */
+    .timeline { margin: 2em 0; }
+    .tl-item { display: flex; gap: 18px; margin-bottom: 18px; }
+    .tl-left { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot {
+      width: 20px; height: 20px; min-width: 20px;
+      background: var(--gold); border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+    .tl-line { width: 1px; flex: 1; background: var(--border); margin-top: 3px; }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-body { padding-top: 1px; padding-bottom: 14px; }
+    .tl-year {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.71rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .tl-text { font-size: 0.91rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Divider */
+    .divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 3em 0; position: relative;
+    }
+    .divider::after {
+      content: '◆  ◆  ◆';
+      position: absolute; top: -0.63em;
+      left: 50%; transform: translateX(-50%);
+      background: var(--bg); color: var(--gold);
+      font-size: 0.52rem; letter-spacing: 0.5em;
+      padding: 0 10px; opacity: 0.45;
+    }
+
+    .closing-note {
+      color: var(--text-muted); font-size: 0.95rem;
+      font-style: italic; border-left: 2px solid var(--border);
+      padding-left: 18px; margin: 0;
+    }
+
+    /* Footnotes */
+    .footnotes {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.79rem; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 24px; margin-top: 3em;
+    }
+    .footnotes h5 {
+      font-size: 0.67rem; text-transform: uppercase;
+      letter-spacing: 0.18em; color: var(--text-dim); margin-bottom: 14px;
+    }
+    .footnotes ol { padding-left: 18px; }
+    .footnotes li { margin-bottom: 8px; line-height: 1.55; }
+    .footnotes a { color: var(--link); }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .content-wrap { padding: 38px 18px 68px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HERO
+     Zone 1 (top)  : Illustration
+     Zone 2 (below): Title + subtitle
+     Seperti Magellan — tidak tumpang tindih
+══════════════════════════════════ -->
+
+  <!-- Zone 2: Title text — clearly separated below illustration -->
+  <div class="hero-text">
+    <div class="hero-kicker">Investigasi · Ekonomi Politik</div>
+    <h1>Fungsi <em>Gelap</em> Yayasan<br>bagi Orang Kaya</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Di balik wajah dermawan yang tampak mulia, yayasan sering kali menjadi instrumen canggih untuk menghindari pajak, mengamankan aset, dan membangun dinasti kekayaan antargenerasi.</p>
+    <div class="hero-meta">
+      <span>KBDI Edukasi</span>
+      <span class="meta-sep">◆</span>
+      <span>April 2026</span>
+      <span class="meta-sep">◆</span>
+      <span>12 menit baca</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ARTICLE BODY
+══════════════════════════════════ -->
+<article class="content-wrap">
+
+  <p class="drop-cap">Ketika seorang konglomerat mengumumkan mendirikan yayasan sosial senilai ratusan miliar rupiah, respons publik hampir selalu sama: tepuk tangan. Nama mereka menghiasi portal berita dengan headline yang hangat. Foto-foto penyerahan bantuan diedit dengan cahaya lembut. Narasi tentang "memberi kembali kepada masyarakat" mengalir deras.</p>
+
+  <p>Tapi ada pertanyaan yang hampir tidak pernah diajukan: <strong>apakah ini benar-benar tentang amal, atau tentang sesuatu yang lain?</strong></p>
+
+  <p>Studi akademis, investigasi jurnalistik, dan data perpajakan global selama dua dekade terakhir mengungkap gambar yang jauh lebih kompleks. Yayasan — terutama yang didirikan oleh individu atau keluarga superkaya — kerap berfungsi ganda: satu wajah menghadap publik dengan senyum filantropi, satu wajah lagi menghadap kantor hukum dan konsultan pajak.</p>
+
+  <h2>Apa yang Dimaksud "Yayasan" di Sini?</h2>
+
+  <p>Sebelum kita masuk lebih dalam, penting untuk menarik batas. Bukan semua yayasan bermasalah. Indonesia memiliki ribuan yayasan yang dijalankan oleh guru madrasah, aktivis desa, dan relawan yang bekerja tanpa pamrih. Artikel ini secara spesifik membahas <em>private foundation</em> — yayasan yang dikendalikan sepenuhnya oleh individu atau keluarga kaya — yang beroperasi di persimpangan antara filantropi dan perencanaan keuangan elite.</p>
+
+  <p>Di Indonesia, yayasan diatur melalui <a href="https://peraturan.bpk.go.id/Details/43947/uu-no-16-tahun-2001" target="_blank">UU No. 16 Tahun 2001</a> yang direvisi oleh UU No. 28 Tahun 2004. Aset pendiri "dipisahkan" menjadi aset yayasan, dan <strong>secara resmi tidak boleh dikembalikan kepada pendirinya dalam bentuk keuntungan.</strong> Kata kunci: "secara resmi."</p>
+
+  <div class="callout">
+    <div class="callout-title">§ Landasan Hukum</div>
+    <p>UU No. 16/2001 Pasal 5 menetapkan bahwa kekayaan yayasan tidak boleh dialihkan kepada Pembina, Pengurus, atau Pengawas. Namun UU No. 28/2004 membuka celah: pengurus yang bekerja penuh waktu dan bukan pendiri dapat menerima kompensasi — sebuah pengecualian yang, dalam praktik, bisa dimanfaatkan secara kreatif.</p>
+  </div>
+
+  <h2>Enam Fungsi "Gelap" yang Terdokumentasi</h2>
+
+  <h3>1. Penghindaran Pajak yang Sah Secara Hukum</h3>
+
+  <p>Ini adalah fungsi paling signifikan dan paling banyak didokumentasikan. Profesor hukum Ray D. Madoff dari Boston College dalam bukunya <em>The Second Estate</em> berargumen bahwa filantropi telah menjadi bagian dari "playbook penghindaran pajak" yang digunakan oleh orang-orang superkaya.</p>
+
+  <div class="pull-quote">
+    <p>"Aturan pajak memberi dua sistem berbeda: satu untuk orang yang punya penghasilan, satu untuk orang yang punya kekayaan. Bagi yang kaya, mereka bermain dengan aturan berbeda — yang bersama-sama memberikan keuntungan senilai hingga 60 persen dari jumlah donasi."</p>
+    <cite>— Ray D. Madoff, profesor hukum Boston College; dikutip Chronicle of Philanthropy, 2025</cite>
+  </div>
+
+  <p>Mekanismenya konkret: seseorang menyumbangkan aset yang nilainya sudah naik signifikan (saham, properti, atau kripto) ke yayasan yang mereka kendalikan sendiri. Dalam satu gerakan, mereka mendapat tiga manfaat sekaligus: terhindar dari pajak capital gains, mendapat pengurangan pajak penghasilan di tahun berjalan, dan mempertahankan kendali efektif atas aset tersebut.</p>
+
+  <p>Di Indonesia, <a href="https://www.pajak.go.id/en/node/38167" target="_blank">Direktorat Jenderal Pajak sendiri telah mendokumentasikan</a> bagaimana yayasan bisa digunakan sebagai kendaraan penghindaran pajak — mulai dari membebankan pengeluaran perusahaan melalui yayasan terkait, hingga skema pemberian "natura" yang disalurkan lewat yayasan penyalur.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">Rp41,8T</div>
+      <div class="stat-label">Estimasi kerugian pajak Indonesia per tahun akibat penghindaran pajak (Tax Justice Network, 2023)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">$73,3M</div>
+      <div class="stat-label">Estimasi pendapatan pajak hilang di AS akibat deductions filantropi tahun 2022 (IPS, 2024)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">60%</div>
+      <div class="stat-label">Nilai manfaat pajak yang bisa diperoleh orang kaya dari satu donasi aset, menurut analisis akademis</div>
+    </div>
+  </div>
+
+  <h3>2. "Parkir Aset" Jangka Panjang</h3>
+
+  <p>Di Amerika Serikat, private foundation hanya diwajibkan mendistribusikan 5% asetnya per tahun ke badan amal aktif. Artinya, 95% aset bisa terus "diparkir" dan diinvestasikan — tumbuh bebas pajak — tanpa batas waktu. Laporan IPS 2024 menemukan bahwa <strong>68% donasi besar miliarder Giving Pledge</strong> mengalir ke private foundation atau DAF — bukan langsung ke badan amal aktif. Di Indonesia kondisi lebih rentan lagi: tidak ada kewajiban distribusi minimum sama sekali.</p>
+
+  <h3>3. Pemutihan Citra (Image Laundering)</h3>
+
+  <p>Nama yayasan dikaitkan dengan penyebab mulia, sementara aktivitas bisnis utama yang mungkin kontroversial tenggelam di bawah narasi dermawan.</p>
+
+  <div class="myth-fact">
+    <div class="myth-fact-hdr">
+      <span class="myth-lbl">❌ Narasi Umum</span>
+      <span class="fact-lbl">✓ Temuan Riset</span>
+    </div>
+    <div class="myth-fact-row">
+      <div class="myth-col"><p>"Yayasan ini bukti bahwa konglomerat peduli pada masyarakat."</p></div>
+      <div class="fact-col"><p>Laporan IPS menemukan banyak miliarder menggunakan filantropi untuk memperkuat suara politik dan melindungi aset — bukan semata memberi.</p></div>
+    </div>
+    <div class="myth-fact-row">
+      <div class="myth-col"><p>"Mendirikan yayasan berarti kekayaan diserahkan ke publik."</p></div>
+      <div class="fact-col"><p>Dalam private foundation, pendiri atau keluarganya tetap memegang kendali penuh atas bagaimana, kapan, dan kepada siapa dana didistribusikan.</p></div>
+    </div>
+    <div class="myth-fact-row">
+      <div class="myth-col"><p>"Dana yayasan langsung membantu orang miskin."</p></div>
+      <div class="fact-col"><p>Riset menunjukkan donor kaya cenderung menyumbang ke intermediaries yang mereka kendalikan, bukan langsung ke badan amal aktif di lapangan.</p></div>
+    </div>
+  </div>
+
+  <h3>4. Pelestarian Dinasti Kekayaan</h3>
+
+  <p>Alih-alih mewariskan aset langsung kepada anak cucu — yang akan kena pajak warisan — kekayaan dipindahkan ke yayasan keluarga. Generasi berikutnya masuk sebagai pengurus, secara hukum bukan "penerima warisan" tapi secara faktual menikmati manfaat penuh. Fenomena ini dikenal sebagai <em>dynastic philanthropy</em>.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-year">Generasi 1</div>
+        <div class="tl-text">Pendiri mentransfer aset bernilai tinggi ke yayasan. Mendapat pengurangan pajak besar dan menghindari capital gains. Tetap menjabat sebagai Ketua Pembina.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-year">Generasi 2</div>
+        <div class="tl-text">Anak-anak pendiri diangkat sebagai pengurus. Menerima gaji/honorarium yang "sah." Mengelola investasi aset yayasan yang terus tumbuh bebas pajak.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-year">Generasi 3+</div>
+        <div class="tl-text">Kekayaan tetap terpusat dalam lingkaran keluarga, bebas pajak warisan, dengan kendali penuh — sementara secara formal tercatat sebagai "nirlaba."</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>5. Advokasi Kebijakan Terselubung</h3>
+
+  <p>Yayasan memberikan platform kuat untuk mempengaruhi kebijakan publik tanpa bersaing di arena politik yang transparan. Peneliti dari The Nation mendokumentasikan bagaimana jaringan donor besar menggunakan <em>weaponized philanthropy</em> — mendanai think tank dan universitas untuk menghasilkan riset yang mendukung kepentingan bisnis mereka, seolah-olah rekomendasi akademis independen.</p>
+
+  <h3>6. Kendaraan untuk Opasitas Keuangan</h3>
+
+  <p>Investigasi openDemocracy menjuluki Donor-Advised Fund sebagai <em>"hidden underbelly of US philanthropy"</em> — memungkinkan perpindahan dana besar tanpa pengungkapan penuh. Laporan BEPS dari OECD secara eksplisit menyebut yayasan dan trust bisa digunakan dalam skema penghindaran pajak lintas negara. <a href="https://theconversation.com/penyebab-melebarnya-ketimpangan-ekonomi-dari-sudut-pandang-perpajakan-240748" target="_blank">The Conversation Indonesia</a> merekomendasikan agar <em>beneficial ownership</em> semua yayasan dibuka transparan kepada publik.</p>
+
+  <h2>Konteks Indonesia: Di Mana Titik Rentannya?</h2>
+
+  <div class="card-grid">
+    <div class="card red">
+      <div class="card-icon">⚖️</div>
+      <h4>Tidak Ada Payout Minimum</h4>
+      <p>Tidak ada kewajiban distribusi minimum tahunan dalam UU Yayasan Indonesia, berbeda dengan Amerika yang mewajibkan 5% per tahun.</p>
+    </div>
+    <div class="card red">
+      <div class="card-icon">🔍</div>
+      <h4>Transparansi Terbatas</h4>
+      <p>Kewajiban publikasi laporan keuangan hanya berlaku jika yayasan menerima dana publik. Yayasan yang didanai penuh oleh pendiri kaya tidak wajib melapor terbuka.</p>
+    </div>
+    <div class="card red">
+      <div class="card-icon">🏦</div>
+      <h4>Celah PPh dan PPN</h4>
+      <p>Penghasilan yayasan pendidikan dan penelitian dikecualikan dari PPh. Kombinasi insentif ini bisa dioptimalkan secara agresif oleh konsultan pajak.</p>
+    </div>
+    <div class="card red">
+      <div class="card-icon">🌐</div>
+      <h4>Struktur Lintas Negara</h4>
+      <p>Konglomerat dengan aset di Singapura, Belanda, atau Mauritius bisa mengkombinasikan yayasan Indonesia dengan struktur offshore untuk meminimalkan pajak global.</p>
+    </div>
+  </div>
+
+  <h2>Tidak Hitam-Putih: Catatan Metodologis</h2>
+
+  <p>Analisis kritis ini tidak berarti semua yayasan yang didirikan orang kaya adalah jahat. Yang menjadi masalah bukan individunya, melainkan <strong>sistemnya</strong>: sistem yang secara struktural memberikan keuntungan tidak proporsional kepada orang kaya dalam konteks "filantropi," sementara publik menanggung biaya berupa pajak yang tidak terkumpul.</p>
+
+  <div class="pull-quote">
+    <p>"Ketimpangan kekayaan menciptakan ketimpangan suara. Ketika satu fondasi yang dikendalikan oleh satu keluarga memiliki anggaran lebih besar dari anggaran kementerian, sesuatu yang salah dengan keseimbangan kekuasaan di demokrasi kita."</p>
+    <cite>— Parafrase dari analisis Institute for Policy Studies tentang konsentrasi filantropi, 2024</cite>
+  </div>
+
+  <h2>Apa yang Seharusnya Berubah?</h2>
+
+  <p><strong>Pertama,</strong> wajibkan transparansi penuh <em>beneficial ownership</em> untuk semua yayasan di Indonesia. Publik berhak tahu siapa yang benar-benar mengendalikan uang yang diklaim "untuk masyarakat."</p>
+  <p><strong>Kedua,</strong> tetapkan minimum distribusi tahunan. Yayasan yang menikmati keistimewaan pajak seharusnya diwajibkan menyalurkan proporsi tertentu asetnya ke badan amal aktif setiap tahun.</p>
+  <p><strong>Ketiga,</strong> perkuat pengawasan DJP terhadap transaksi antara yayasan dengan perusahaan afiliasi pendiri — titik paling rawan penyalahgunaan.</p>
+  <p><strong>Keempat,</strong> tingkatkan melek perpajakan publik. Ketika masyarakat lebih paham cara kerja sistem ini, tekanan untuk reformasi akan lebih kuat.</p>
+
+  <hr class="divider" />
+
+  <p class="closing-note">Yayasan bisa menjadi instrumen kebaikan yang genuine. Tapi ia juga bisa menjadi topeng yang sangat efisien — legal, dapat dipercaya secara sosial, dan sulit diserang karena namanya selalu dikaitkan dengan hal-hal baik. Memahami dualitas ini bukan sinisme. Ini adalah literasi keuangan yang diperlukan di era ketimpangan yang semakin melebar.</p>
+
+  <hr class="divider" />
+
+  <div class="footnotes">
+    <h5>Sumber &amp; Referensi</h5>
+    <ol>
+      <li>UU No. 16 Tahun 2001 tentang Yayasan (direvisi UU No. 28/2004). <a href="https://peraturan.bpk.go.id/Details/43947/uu-no-16-tahun-2001" target="_blank">peraturan.bpk.go.id</a></li>
+      <li>Council on Foundations. "Nonprofit Law in Indonesia." <a href="https://cof.org/country-notes/nonprofit-law-indonesia" target="_blank">cof.org</a> (2022)</li>
+      <li>Madoff, R.D. <em>The Second Estate</em> (2025); dikutip <a href="https://www.philanthropy.com/news/how-the-rich-use-philanthropy-to-dodge-taxes/" target="_blank">Chronicle of Philanthropy</a></li>
+      <li>Institute for Policy Studies. "The True Cost of Billionaire Philanthropy." <a href="https://ips-dc.org/report-true-cost-of-billionaire-philanthropy/" target="_blank">ips-dc.org</a> (2024)</li>
+      <li>Inequality.org. "Revealing the True Cost of Billionaire Philanthropy." <a href="https://inequality.org/article/true-cost-of-billionaire-philanthropy/" target="_blank">inequality.org</a> (2024)</li>
+      <li>The Nation. "The Perils of Billionaire Philanthropy." <a href="https://www.thenation.com/article/archive/philanthropy-charity-inequality-taxes/" target="_blank">thenation.com</a></li>
+      <li>ProPublica. "How the Ultrawealthy Use Private Foundations to Bank Millions in Tax Deductions." <a href="https://www.propublica.org/article/how-private-nonprofits-ultrawealthy-tax-deductions-museums-foundation-art" target="_blank">propublica.org</a> (2023)</li>
+      <li>Direktorat Jenderal Pajak RI. "Praktik Penghindaran Pajak di Indonesia." <a href="https://pajak.go.id/en/node/38167" target="_blank">pajak.go.id</a></li>
+      <li>The Conversation Indonesia. "Penyebab melebarnya ketimpangan ekonomi dari sudut pandang perpajakan." <a href="https://theconversation.com/penyebab-melebarnya-ketimpangan-ekonomi-dari-sudut-pandang-perpajakan-240748" target="_blank">theconversation.com</a> (2026)</li>
+      <li>Tax Justice Network. Estimasi kerugian pajak Indonesia (2023), dikutip The Conversation Indonesia.</li>
+      <li>MUC Consulting. "Foundations, Nonprofit Organizations Not Exempt from Tax Matters." <a href="https://muc.co.id/en/article/foundations-nonprofit-organizations-not-exempt-from-tax-matters" target="_blank">muc.co.id</a></li>
+      <li>openDemocracy. "How DAFs let anonymous givers fund hate." <a href="https://www.opendemocracy.net/en/5050/donor-advised-funds-daf-us-charity-law-loophole-bankroll-hate/" target="_blank">opendemocracy.net</a> (2023)</li>
+      <li>OXFAM / The Conversation. "Sudah saatnya menagih tanggung jawab moral konglomerat lewat keadilan pajak." <a href="https://theconversation.com/sudah-saatnya-menagih-tanggung-jawab-moral-konglomerat-lewat-keadilan-pajak-186932" target="_blank">theconversation.com</a></li>
+    </ol>
+  </div>
+
+</article>
+
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+</body>
+</html>

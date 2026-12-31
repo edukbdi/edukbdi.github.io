@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berkaca dari Sejarah Janissary: Bila Militer Masuk Terlalu Jauh ke Ranah Sipil | KBDI</title>
+  <meta name="description" content="Janissary hancur bukan karena musuh dari luar. Pelajaran dari sejarah mereka tentang bahaya militer yang masuk terlalu dalam ke ranah sipil — dan relevansinya dengan Indonesia." />
+  <link rel="icon" href="https://edukbdi.github.io/logo_KBDI/kbdi_trans.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --bg2:       #131720;
+      --bg3:       #1a2030;
+      --surface:   #1e2535;
+      --surface2:  #242d40;
+      --border:    rgba(42,82,152,0.2);
+      --text:      #e2e8f0;
+      --text-muted:#94a3b8;
+      --text-faint:#4a5568;
+      --accent:    #2a5298;
+      --accent2:   #4a72c8;
+      --accent3:   #6a92e8;
+      --red:       #8b2020;
+      --red2:      #c04040;
+      --max-w:     780px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html.light {
+      --bg:        #f0f4f8;
+      --bg2:       #e2e8f0;
+      --bg3:       #d4dce8;
+      --surface:   #ffffff;
+      --surface2:  #f8fafc;
+      --border:    rgba(42,82,152,0.15);
+      --text:      #1a202c;
+      --text-muted:#4a5568;
+      --text-faint:#718096;
+      --accent:    #2a5298;
+      --accent2:   #1a3a78;
+      --accent3:   #2a5298;
+      --red:       #7a1818;
+      --red2:      #a02020;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body); font-size: 16px;
+      line-height: 1.7; overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      z-index: 9999; transition: width 0.1s linear;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      position: relative; min-height: 76vh;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 70% 50%, rgba(42,82,152,.12) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(8,32,80,.2) 0%, transparent 50%),
+                  linear-gradient(160deg, #060810 0%, #0a0d18 50%, #080c14 100%);
+    }
+    .hero-dust { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .dust-p {
+      position:absolute; border-radius:50%; background:#2a5298;
+      animation:floatDust var(--d,6s) ease-in-out infinite alternate; opacity:0;
+    }
+    @keyframes floatDust {
+      0%  { opacity:0; transform:translateY(0); }
+      50% { opacity:var(--mx,.1); }
+      100%{ opacity:0; transform:translateY(-28px); }
+    }
+
+    /* perwira — pola burger: besar, opacity rendah, di belakang teks */
+    .hero-figure {
+      position: absolute;
+      right: clamp(-40px, -4vw, 0px);
+      bottom: 0;
+      width: min(580px, 72vw);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+      filter: drop-shadow(0 0 40px rgba(42,82,152,.2));
+    }
+    .hero-figure svg { width:100%; height:auto; display:block; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(20px,6vw,80px) clamp(50px,8vw,80px);
+      max-width: 700px;
+      animation: fadeUp .8s .1s both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    .hero-category {
+      display:flex; align-items:center; gap:12px; margin-bottom:18px;
+      font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent3);
+    }
+    .hero-category-line { width:36px; height:2px; background:var(--accent3); flex-shrink:0; }
+    .hero-title { font-family:var(--font-display); line-height:.92; margin-bottom:20px; }
+    .hero-title .l1 { display:block; font-size:clamp(34px,5.5vw,68px);  color:#94a3b8; }
+    .hero-title .l2 { display:block; font-size:clamp(50px,9vw,106px);   color:#e2e8f0; }
+    .hero-title .l3 { display:block; font-size:clamp(26px,4.2vw,52px);  color:var(--accent3); }
+    .hero-title .l4 { display:block; font-size:clamp(38px,6.8vw,86px);  color:#e2e8f0; }
+    .hero-title .l5 { display:block; font-size:clamp(26px,4.2vw,52px);  color:#94a3b8; }
+    .hero-title .l6 { display:block; font-size:clamp(38px,6.8vw,82px);  color:var(--red2); }
+    .hero-sub {
+      font-style:italic; font-size:clamp(14px,1.8vw,17px);
+      color:rgba(148,163,184,.75); line-height:1.65; max-width:480px; margin-bottom:28px;
+    }
+    .hero-meta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:12px; color:rgba(74,85,104,.9); }
+    .hero-pill {
+      padding:5px 14px; border:1px solid rgba(42,82,152,.4); border-radius:20px;
+      font-size:11px; font-weight:500; letter-spacing:.05em; color:var(--accent3);
+    }
+
+    /* ══ STAT BAND ══ */
+    .stat-band { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:2rem 20px; }
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:1.5rem; max-width:var(--max-w); margin:0 auto; text-align:center; }
+    .stat-number { font-family:var(--font-display); font-size:clamp(1.8rem,4.5vw,2.8rem); color:var(--accent3); line-height:1; display:block; }
+    .stat-label { font-size:.7rem; color:var(--text-faint); letter-spacing:.06em; text-transform:uppercase; margin-top:4px; }
+
+    /* ══ ARTIKEL ══ */
+    .article-wrap { max-width:var(--max-w); margin:0 auto; padding:3rem 20px 4rem; }
+    .prose p { font-size:clamp(.95rem,2vw,1.05rem); color:var(--text); line-height:1.85; margin-bottom:1.8rem; }
+    .prose strong { font-weight:700; }
+
+    /* ══ SECTION HEADING ══ */
+    .section-heading {
+      font-family:var(--font-display); font-size:clamp(1.7rem,3.8vw,2.3rem);
+      letter-spacing:.04em; color:var(--text); margin:3rem 0 1rem;
+      padding-bottom:.5rem; border-bottom:2px solid var(--accent); position:relative;
+    }
+    .section-heading::after { content:''; position:absolute; bottom:-2px; left:0; width:40px; height:2px; background:var(--accent3); }
+
+    /* ══ FOTO INLINE ══ */
+    .article-photo { width:100%; margin:2rem 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+    .article-photo img { width:100%; height:clamp(160px,30vw,280px); object-fit:cover; display:block; filter:saturate(.7) brightness(.85); transition:filter .3s; }
+    .article-photo:hover img { filter:saturate(.9) brightness(.95); }
+    .article-photo-caption { padding:.6rem 1rem; font-size:.75rem; color:var(--text-faint); font-style:italic; background:var(--surface); }
+
+    /* ══ PULL QUOTE ══ */
+    .pull-quote {
+      margin:2rem 0; padding:1.2rem 1.6rem 1.2rem 1.8rem;
+      border-top:2px solid var(--accent); border-bottom:1px solid var(--border);
+      font-style:italic; font-size:clamp(1rem,2.2vw,1.08rem); color:var(--text-muted); line-height:1.7; position:relative;
+    }
+    .pull-quote::before { content:'\201C'; position:absolute; top:-16px; left:14px; font-size:56px; color:var(--accent); line-height:1; opacity:.2; }
+
+    /* ══ NOTE BOX ══ */
+    .note-box {
+      margin:1.8rem 0; padding:1.2rem 1.4rem;
+      background:rgba(42,82,152,.07); border:1px solid rgba(42,82,152,.25); border-radius:8px;
+      font-size:.9rem; color:var(--text-muted); line-height:1.7;
+    }
+    html.light .note-box { background:rgba(42,82,152,.05); border-color:rgba(42,82,152,.2); }
+    .note-label { display:flex; align-items:center; gap:8px; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent3); margin-bottom:.7rem; }
+    .note-label::after { content:''; flex:1; height:1px; background:rgba(42,82,152,.25); }
+    .note-box ul { padding-left:1.2rem; }
+    .note-box li { margin-bottom:.4rem; }
+
+    /* ══ TIMELINE VERTIKAL DWIFUNGSI ══ */
+    .dwi-timeline { margin:2rem 0; }
+    .dwi-title { font-family:var(--font-display); font-size:clamp(1rem,2.2vw,1.2rem); letter-spacing:.05em; color:var(--text); margin-bottom:1.2rem; text-align:center; }
+    .dwi-list { display:flex; flex-direction:column; gap:0; position:relative; padding-left:2.5rem; }
+    .dwi-list::before { content:''; position:absolute; left:.9rem; top:8px; bottom:8px; width:2px; background:linear-gradient(to bottom, var(--accent3), rgba(42,82,152,.2)); }
+    .dwi-item { position:relative; padding:.8rem 0 .8rem 1rem; }
+    .dwi-dot {
+      position:absolute; left:-1.6rem; top:1.1rem;
+      width:12px; height:12px; border-radius:50%;
+      background:var(--accent3); border:2px solid var(--bg2);
+      box-shadow:0 0 0 3px rgba(42,82,152,.25);
+    }
+    .dwi-dot.red { background:var(--red2); box-shadow:0 0 0 3px rgba(139,32,32,.25); }
+    .dwi-dot.faint { background:var(--text-faint); box-shadow:0 0 0 3px rgba(74,85,104,.15); }
+    .dwi-year { font-family:var(--font-display); font-size:1.1rem; color:var(--accent3); line-height:1; }
+    .dwi-dot.red ~ .dwi-year { color:var(--red2); }
+    .dwi-event { font-size:.9rem; color:var(--text); font-weight:600; margin:.2rem 0 .15rem; }
+    .dwi-desc { font-size:.82rem; color:var(--text-muted); line-height:1.5; }
+
+    /* ══ PERBANDINGAN DUA KOLOM ══ */
+    .compare-wrap { margin:2rem 0; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .compare-header { display:grid; grid-template-columns:1fr 1fr; border-bottom:2px solid var(--border); }
+    .compare-col-head { padding:1rem 1.2rem; text-align:center; }
+    .compare-col-head.left  { background:rgba(42,82,152,.08); border-right:1px solid var(--border); }
+    .compare-col-head.right { background:rgba(139,32,32,.08); }
+    .compare-era { display:block; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); margin-bottom:.3rem; }
+    .compare-col-title { display:block; font-family:var(--font-display); font-size:clamp(1rem,2.5vw,1.3rem); letter-spacing:.05em; }
+    .compare-col-head.left  .compare-col-title { color:var(--accent3); }
+    .compare-col-head.right .compare-col-title { color:var(--red2); }
+    .compare-col-sub { display:block; font-size:.75rem; color:var(--text-faint); margin-top:.2rem; font-style:italic; }
+    .compare-row { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--border); }
+    .compare-row:last-child { border-bottom:none; }
+    .compare-cell { padding:.9rem 1.1rem; }
+    .compare-cell.left  { background:rgba(42,82,152,.03); border-right:1px solid var(--border); }
+    .compare-cell.right { background:rgba(139,32,32,.03); }
+    .compare-item-title { font-size:clamp(.72rem,1.8vw,.82rem); font-weight:600; letter-spacing:.04em; text-transform:uppercase; margin-bottom:.3rem; }
+    .compare-cell.left  .compare-item-title { color:var(--accent3); }
+    .compare-cell.right .compare-item-title { color:var(--red2); }
+    .compare-item-desc { font-size:clamp(.78rem,1.8vw,.88rem); color:var(--text-muted); line-height:1.5; }
+
+    /* ══ TIMELINE CARDS ══ */
+    .timeline-list { display:flex; flex-direction:column; gap:.9rem; margin:1.8rem 0; }
+    .tl-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:10px;
+      padding:1.2rem 1.4rem; display:grid; grid-template-columns:80px 1fr; gap:1rem; align-items:start;
+      opacity:0; transform:translateX(-10px); transition:border-color .2s,transform .2s;
+    }
+    .tl-card.visible { opacity:1; transform:translateX(0); transition:opacity .5s,transform .5s,border-color .2s; }
+    .tl-card:hover { border-color:var(--accent3); transform:translateX(4px); }
+    .tl-badge { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:.4rem; text-align:center; }
+    .tl-year { font-family:var(--font-display); font-size:1.1rem; color:var(--accent3); display:block; line-height:1; }
+    .tl-sublabel { font-size:.6rem; color:var(--text-faint); letter-spacing:.05em; text-transform:uppercase; margin-top:2px; }
+    .tl-title { font-family:var(--font-display); font-size:1rem; letter-spacing:.04em; color:var(--text); margin-bottom:.3rem; }
+    .tl-desc { font-size:.85rem; color:var(--text-muted); line-height:1.55; }
+    .tl-tag { display:inline-block; margin-top:.4rem; font-size:.6rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:2px 8px; border-radius:20px; }
+    .tag-blue { background:rgba(42,82,152,.12); color:var(--accent3); border:1px solid rgba(42,82,152,.25); }
+    .tag-red  { background:rgba(139,32,32,.14);  color:#c04040; border:1px solid rgba(139,32,32,.3); }
+
+    /* ══ PIE CHART ══ */
+    .pie-wrap { margin:2rem 0; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.6rem 1.2rem; }
+    .pie-title { font-family:var(--font-display); font-size:clamp(1rem,2.2vw,1.2rem); letter-spacing:.05em; color:var(--text); text-align:center; margin-bottom:.3rem; }
+    .pie-sub { font-size:.78rem; color:var(--text-faint); text-align:center; margin-bottom:1.4rem; font-style:italic; }
+    .pie-layout { display:flex; align-items:center; justify-content:center; gap:2rem; flex-wrap:wrap; }
+    .pie-legend { display:flex; flex-direction:column; gap:.8rem; min-width:160px; }
+    .pie-legend-item { display:flex; align-items:center; gap:.7rem; }
+    .pie-legend-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .pie-legend-label { font-size:.82rem; color:var(--text-muted); }
+    .pie-legend-pct { font-family:var(--font-display); font-size:1rem; margin-left:auto; }
+
+    /* ══ RADIAL BELA NEGARA ══ */
+    .radial-wrap { margin:2rem 0; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.6rem 1rem; }
+    .radial-title { font-family:var(--font-display); font-size:clamp(1rem,2.2vw,1.2rem); letter-spacing:.05em; color:var(--text); text-align:center; margin-bottom:.3rem; }
+    .radial-sub { font-size:.78rem; color:var(--text-faint); text-align:center; margin-bottom:1rem; font-style:italic; }
+
+    /* ══ RELATED CARD ══ */
+    .related-card {
+      margin: 2.5rem 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .related-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+    }
+    .related-card-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent3);
+      background: rgba(42,82,152,.1);
+      border: 1px solid rgba(42,82,152,.25);
+      padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .related-card-badge::before { content: '●'; font-size: .5rem; }
+    .related-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem,2.5vw,1.4rem);
+      letter-spacing: .03em; color: var(--text);
+      margin-bottom: .7rem; line-height: 1.2;
+    }
+    .related-card-desc {
+      font-size: clamp(.85rem,1.8vw,.95rem);
+      color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem;
+    }
+    .related-card-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: #fff; font-size: .88rem; font-weight: 700;
+      padding: .7rem 1.4rem; border-radius: 8px;
+      text-decoration: none; transition: background .2s, transform .2s;
+    }
+    .related-card-btn:hover { background: var(--accent2); transform: translateX(3px); }
+
+    /* ══ SOURCES ══ */
+    .sources-wrap { background:var(--surface); border-top:1px solid var(--border); padding:2rem 20px 3rem; margin-top:2.5rem; }
+    .sources-inner { max-width:var(--max-w); margin:0 auto; }
+    .sources-title { font-family:var(--font-display); font-size:1rem; letter-spacing:.1em; color:var(--text-faint); text-transform:uppercase; margin-bottom:.8rem; }
+    .sources-list { list-style:decimal; padding-left:1.3rem; }
+    .sources-list li { font-size:.8rem; color:var(--text-faint); line-height:1.6; margin-bottom:.4rem; }
+    .sources-list a { color:var(--accent3); text-decoration:none; }
+    .sources-list a:hover { text-decoration:underline; }
+
+    /* ══ REVEAL ══ */
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease,transform .5s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:600px){
+      .stat-grid { grid-template-columns:repeat(2,1fr); gap:1rem; }
+      .tl-card { grid-template-columns:64px 1fr; gap:.7rem; padding:1rem; }
+      .article-wrap { padding:2rem 20px 3rem; }
+      .pie-layout { flex-direction:column; gap:1rem; }
+    }
+  </style>
+</head>
+
+<body>
+<div id="scroll-progress"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-dust" id="dustContainer"></div>
+
+  <!-- Perwira di hero kanan -->
+  <div class="hero-figure" aria-hidden="true">
+    <svg viewBox="0 0 260 500" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible" style="overflow:visible;">
+      <style>
+        /* Lengan kanan hormat — loop: diam 3s, naik .6s, tahan 1.2s, turun .6s */
+    </style>
+
+      <!-- Podium -->
+      <rect x="75" y="390" width="110" height="95" rx="3" fill="#1e2535"/>
+      <rect x="75" y="390" width="110" height="6" rx="1" fill="#2a5298" opacity=".6"/>
+      <rect x="67" y="385" width="126" height="10" rx="2" fill="#242d40"/>
+      <!-- Mikrofon -->
+      <rect x="126" y="335" width="8" height="55" rx="3" fill="#242d40"/>
+      <ellipse cx="130" cy="330" rx="9" ry="12" fill="#131720"/>
+      <ellipse cx="130" cy="330" rx="6" ry="8" fill="#1e2535"/>
+      <!-- Badan seragam -->
+      <path d="M85 230Q95 222 130 220Q165 222 175 230L183 382Q155 390 130 392Q105 390 77 382Z" fill="#1a2035"/>
+      <!-- Epaulet kiri -->
+      <rect x="83" y="230" width="24" height="9" rx="3" fill="#2a5298"/>
+      <!-- Epaulet kanan -->
+      <rect x="153" y="230" width="24" height="9" rx="3" fill="#2a5298"/>
+      <!-- Bintang epaulet kiri -->
+      <polygon points="95,226 97,231 102,231 98,234 100,239 95,236 90,239 92,234 88,231 93,231" fill="#6a92e8" opacity=".9"/>
+      <!-- Bintang epaulet kanan -->
+      <polygon points="165,226 167,231 172,231 168,234 170,239 165,236 160,239 162,234 158,231 163,231" fill="#6a92e8" opacity=".9"/>
+      <!-- Dasi -->
+      <path d="M120 222L130 248L140 222Q135 220 130 220Q125 220 120 222Z" fill="#0d0f14"/>
+      <!-- Tanda pangkat -->
+      <rect x="112" y="260" width="36" height="20" rx="3" fill="#242d40"/>
+      <rect x="114" y="262" width="32" height="16" rx="2" fill="#1a2030"/>
+      <polygon points="130,264 132,269 138,269 133,272 135,278 130,275 125,278 127,272 122,269 128,269" fill="#6a92e8" opacity=".8"/>
+      <!-- Sabuk -->
+      <rect x="85" y="332" width="90" height="9" rx="2" fill="#242d40"/>
+      <rect x="124" y="329" width="12" height="15" rx="2" fill="#2a3550"/>
+      <!-- Medali -->
+      <rect x="100" y="285" width="7" height="9" rx="1" fill="#c9a84c" opacity=".9"/>
+      <rect x="109" y="285" width="7" height="9" rx="1" fill="#c04040" opacity=".9"/>
+      <rect x="118" y="285" width="7" height="9" rx="1" fill="#6a92e8" opacity=".9"/>
+      <!-- Kepala -->
+      <ellipse cx="130" cy="182" rx="26" ry="30" fill="#c49060"/>
+      <!-- Topi -->
+      <path d="M104 168Q104 144 130 142Q156 144 156 168L154 174Q142 178 130 178Q118 178 106 174Z" fill="#131720"/>
+      <rect x="102" y="172" width="56" height="6" rx="1" fill="#1e2535"/>
+      <rect x="104" y="172" width="52" height="3" rx="1" fill="#2a5298" opacity=".6"/>
+      <!-- Emblem topi -->
+      <ellipse cx="130" cy="160" rx="9" ry="7" fill="#1e2535"/>
+      <polygon points="130,154 132,159 138,159 133,162 135,168 130,164 125,168 127,162 122,159 128,159" fill="#6a92e8" opacity=".8"/>
+
+      <!-- Lengan kiri (statis) -->
+      <path d="M85 234Q62 245 56 308L67 312Q74 256 92 246Z" fill="#1a2035"/>
+      <!-- Tangan kiri (statis) -->
+      <ellipse cx="60" cy="314" rx="8" ry="6" fill="#c49060"/>
+
+      <!-- Lengan + tangan kanan -->
+      <path d="M175 234Q198 245 204 308L193 312Q186 256 168 246Z" fill="#1a2035"/>
+      <ellipse cx="200" cy="314" rx="8" ry="6" fill="#c49060"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-category">
+      <div class="hero-category-line"></div>
+      Politik · Militer &amp; Demokrasi
+    </div>
+    <h1 class="hero-title">
+      <span class="l1">BERKACA DARI SEJARAH</span>
+      <span class="l2">JANISSARY</span>
+      <span class="l3">BILA MILITER</span>
+      <span class="l4">MASUK TERLALU</span>
+      <span class="l5">JAUH KE</span>
+      <span class="l6">RANAH SIPIL</span>
+    </h1>
+    <p class="hero-sub">Janissary tidak hancur karena musuh dari luar. Mereka hancur karena tidak ada yang cukup berani berkata tidak lebih awal — dan pola ini terus berulang dalam sejarah.</p>
+    <div class="hero-meta">
+      <span class="hero-pill">Politik</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM7.25 4.5v4l3 1.8-.75 1.2-3.5-2.1V4.5z"/></svg>
+        ~15 menit membaca
+      </span>
+      <span>Indonesia · Analisis</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STAT BAND ══ -->
+<div class="stat-band">
+  <div class="stat-grid">
+    <div><span class="stat-number">1966</span><span class="stat-label">Dwifungsi Resmi</span></div>
+    <div><span class="stat-number">1998</span><span class="stat-label">Reformasi</span></div>
+    <div><span class="stat-number">3</span><span class="stat-label">UU Militer Utama</span></div>
+    <div><span class="stat-number">27+</span><span class="stat-label">Pos Sipil Terbuka TNI</span></div>
+  </div>
+</div>
+
+<!-- ══ ARTIKEL ══ -->
+<main>
+<div class="article-wrap">
+<div class="prose">
+
+  <!-- RELATED CARD -->
+  <div class="related-card reveal">
+    <span class="related-card-badge">Baca Lebih Lanjut</span>
+    <div class="related-card-title">Sejarah Janissary: Dari Pasukan yang Ditakuti Hingga Dihancurkan oleh Dirinya Sendiri</div>
+    <p class="related-card-desc">Pelajari kisah lengkap Korps Yeniçeri — dari sistem devşirme, penaklukan Konstantinopel, hingga kehancuran mereka di tangan sultan yang seharusnya mereka lindungi.</p>
+    <a class="related-card-btn" href="https://edukbdi.github.io/janissary/">
+      Baca Artikel Lengkap
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+
+  <p class="reveal">Janissary tidak langsung menjadi ancaman bagi Kesultanan Ottoman. Mereka perlahan-lahan diberi ruang — satu konsesi kecil, lalu satu lagi, hingga tidak ada lagi yang bisa membatasi mereka. Ketika seorang sultan akhirnya mencoba, sudah terlambat.</p>
+
+  <p class="reveal">Artikel ini tidak membicarakan Janissary secara langsung. Ini tentang cermin yang mereka tinggalkan — dan apa yang kita lihat di dalamnya ketika militer, di mana pun dan kapan pun, mulai melangkah terlalu jauh ke wilayah yang bukan miliknya.</p>
+
+  <!-- BAGIAN 1 -->
+  <h2 class="section-heading reveal">Dwifungsi: Warisan yang Tidak Pernah Benar-benar Pergi</h2>
+
+  <div class="article-photo reveal">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Suharto_resigns.jpg" alt="Soeharto mengumumkan pengunduran diri 1998" loading="lazy"/>
+    <div class="article-photo-caption">Soeharto mengumumkan pengunduran diri pada 21 Mei 1998 — mengakhiri 32 tahun Orde Baru dan secara formal menghapus Dwifungsi ABRI. (Wikimedia Commons / Public Domain)</div>
+  </div>
+
+  <p class="reveal">Dwifungsi adalah doktrin yang melegitimasi peran ganda militer Indonesia — sebagai kekuatan pertahanan sekaligus kekuatan sosial-politik. Gagasan awalnya dicetuskan Jenderal A.H. Nasution pada 1958 sebagai "Jalan Tengah", lalu dikukuhkan secara resmi melalui TAP MPRS No. XXIV/MPRS/1966 di era Orde Baru. Di bawah doktrin ini, perwira militer aktif menduduki kursi DPR, MPR, kabinet, BUMN, hingga pemerintahan daerah — bukan melalui pemilihan, melainkan penunjukan.</p>
+
+  <p class="reveal">Reformasi 1998 secara formal mengakhiri Dwifungsi. Fraksi ABRI di DPR/MPR dihapus. Tapi bukan berarti polanya selesai.</p>
+
+  <!-- Timeline Dwifungsi Vertikal -->
+  <div class="dwi-timeline reveal">
+    <div class="dwi-title">Kronologi Dwifungsi ABRI/TNI</div>
+    <div class="dwi-list">
+      <div class="dwi-item">
+        <div class="dwi-dot"></div>
+        <div class="dwi-year">1958</div>
+        <div class="dwi-event">Konsep "Jalan Tengah" Nasution</div>
+        <div class="dwi-desc">A.H. Nasution mencetuskan gagasan bahwa militer bukan hanya alat pertahanan, tapi juga harus terlibat dalam pembinaan negara. Disampaikan di Dies Natalis AMN Magelang.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot"></div>
+        <div class="dwi-year">1959</div>
+        <div class="dwi-event">Dekret Presiden Soekarno</div>
+        <div class="dwi-desc">Kembali ke UUD 1945 memberikan landasan konstitusional bagi peran politik ABRI sebagai golongan fungsional dan kekuatan sosial politik.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot red"></div>
+        <div class="dwi-year" style="color:var(--red2)">1966</div>
+        <div class="dwi-event">TAP MPRS — Dwifungsi Resmi</div>
+        <div class="dwi-desc">TAP MPRS No. XXIV/MPRS/1966 menetapkan peran ganda militer secara resmi. Orde Baru dimulai, militer mengisi hampir semua pos strategis pemerintahan.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot red"></div>
+        <div class="dwi-year" style="color:var(--red2)">1969</div>
+        <div class="dwi-event">TAP MPRS No. II/1969 — Dikuatkan</div>
+        <div class="dwi-desc">Dwifungsi semakin diperkuat. Gubernur di 22 dari 26 provinsi dijabat militer aktif. Militer menguasai jalur politik, ekonomi, dan keamanan sekaligus.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot"></div>
+        <div class="dwi-year">1998</div>
+        <div class="dwi-event">Reformasi — Dwifungsi Dihapus Formal</div>
+        <div class="dwi-desc">Gelombang reformasi memaksa pencabutan Dwifungsi. Fraksi ABRI di DPR/MPR dihapus. Militer secara formal ditarik dari politik praktis.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot"></div>
+        <div class="dwi-year">2004</div>
+        <div class="dwi-event">UU TNI No. 34 — Celah Tetap Ada</div>
+        <div class="dwi-desc">UU TNI melarang bisnis dan politik, tapi membuka pintu bagi prajurit aktif untuk menduduki 27+ jabatan sipil di kementerian dan lembaga negara tertentu.</div>
+      </div>
+      <div class="dwi-item">
+        <div class="dwi-dot faint"></div>
+        <div class="dwi-year" style="color:var(--text-faint)">Kini</div>
+        <div class="dwi-event">Pola Berlanjut — Lebih Halus</div>
+        <div class="dwi-desc">Purnawirawan mengisi pos sipil sebagai individu. Jaringan institusional berjalan tanpa seragam. Kultur dan pengaruh tetap hadir meski nama Dwifungsi sudah resmi dihapus.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote reveal">
+    Yang terjadi setelah 1998 lebih halus dan lebih sulit dilacak: purnawirawan mengisi jabatan sipil sebagai individu, bukan sebagai representasi institusi. Celah hukum dibuka melalui regulasi. Kultur dan jaringan tetap berjalan, meski seragamnya sudah dilepas.
+  </div>
+
+  <!-- BAGIAN 2 -->
+  <h2 class="section-heading reveal">Militer di Jabatan Sipil: Ketika Kultur Komando Ikut Pindah</h2>
+
+  <div class="article-photo reveal">
+    <svg viewBox="0 0 780 220" style="width:100%;display:block;" xmlns="http://www.w3.org/2000/svg">
+      <rect width="780" height="220" fill="#0a0d18"/>
+      <circle cx="50" cy="20" r="1" fill="white" opacity=".4"/>
+      <circle cx="150" cy="35" r="1" fill="white" opacity=".3"/>
+      <circle cx="280" cy="15" r="1.2" fill="white" opacity=".5"/>
+      <circle cx="450" cy="28" r="1" fill="white" opacity=".3"/>
+      <circle cx="600" cy="18" r="1" fill="white" opacity=".4"/>
+      <circle cx="720" cy="32" r="1.2" fill="white" opacity=".35"/>
+      <rect x="0" y="185" width="780" height="35" fill="#0d1020"/>
+      <rect x="190" y="80" width="400" height="110" fill="#1a2035"/>
+      <rect x="60" y="100" width="140" height="90" fill="#151c2e"/>
+      <rect x="580" y="100" width="140" height="90" fill="#151c2e"/>
+      <ellipse cx="390" cy="80" rx="80" ry="30" fill="#1e2840"/>
+      <ellipse cx="390" cy="72" rx="55" ry="22" fill="#242d48"/>
+      <ellipse cx="390" cy="66" rx="30" ry="14" fill="#2a3450"/>
+      <rect x="387" y="38" width="6" height="30" fill="#2a3450"/>
+      <polygon points="390,28 395,42 385,42" fill="#c9a84c" opacity=".7"/>
+      <rect x="220" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="250" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="280" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="310" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="460" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="490" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="520" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="550" y="100" width="8" height="90" fill="#242d48"/>
+      <rect x="360" y="140" width="60" height="50" rx="3" fill="#0d1020"/>
+      <rect x="230" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="265" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="300" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="465" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="500" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="535" y="115" width="20" height="25" rx="2" fill="#131820"/>
+      <rect x="80" y="120" width="25" height="20" rx="2" fill="#1a2535"/>
+      <rect x="115" y="120" width="25" height="20" rx="2" fill="#1a2535"/>
+      <rect x="595" y="120" width="25" height="20" rx="2" fill="#1a2535"/>
+      <rect x="630" y="120" width="25" height="20" rx="2" fill="#1a2535"/>
+      <rect x="330" y="180" width="120" height="6" fill="#242d48"/>
+      <rect x="155" y="85" width="3" height="40" fill="#4a5568"/>
+      <rect x="158" y="85" width="20" height="6" fill="#c04040"/>
+      <rect x="158" y="91" width="20" height="7" fill="#e8e0d0"/>
+      <rect x="612" y="85" width="3" height="40" fill="#4a5568"/>
+      <rect x="615" y="85" width="20" height="6" fill="#c04040"/>
+      <rect x="615" y="91" width="20" height="7" fill="#e8e0d0"/>
+      <defs>
+        <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a0d18" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#0a0d18" stop-opacity=".5"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="150" width="780" height="70" fill="url(#fadeDown)"/>
+    </svg>
+    <div class="article-photo-caption">Ilustrasi Kompleks Gedung DPR/MPR di Senayan, Jakarta — lembaga yang di era Orde Baru diisi oleh Fraksi ABRI tanpa mekanisme pemilihan.</div>
+  </div>
+
+  <p class="reveal">UU TNI No. 34 Tahun 2004 membuka pintu bagi prajurit aktif untuk menduduki jabatan sipil di 27+ kementerian dan lembaga — termasuk Kemenko Polhukam, Kemenhan, BIN, BSSN, BNPT, Basarnas, BNN, BNPB, Bakamla, dan Mahkamah Agung. Persoalannya bukan hanya siapa yang duduk di kursi itu. Persoalannya adalah apa yang ikut terbawa ketika mereka duduk di sana.</p>
+
+  <!-- Perbandingan kultur -->
+  <div class="compare-wrap reveal">
+    <div class="compare-header">
+      <div class="compare-col-head left">
+        <span class="compare-era">Birokrasi Sipil</span>
+        <span class="compare-col-title">Kultur Deliberatif</span>
+        <span class="compare-col-sub">Diskusi, sanggah, koreksi</span>
+      </div>
+      <div class="compare-col-head right">
+        <span class="compare-era">Kultur Militer</span>
+        <span class="compare-col-title">Kultur Komando</span>
+        <span class="compare-col-sub">Siap, laksanakan, tidak ada sanggah</span>
+      </div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Pengambilan Keputusan</div><div class="compare-item-desc">Melalui diskusi dan masukan berbagai pihak sebelum keputusan final</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Pengambilan Keputusan</div><div class="compare-item-desc">Top-down — atasan memutuskan, bawahan melaksanakan tanpa pertanyaan</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Kritik Internal</div><div class="compare-item-desc">Bawahan diharapkan memberi masukan, mengoreksi, dan mengusulkan alternatif</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Kritik Internal</div><div class="compare-item-desc">"Siap, Komandan" — menyanggah atasan dianggap insubordinasi serius</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Akuntabilitas</div><div class="compare-item-desc">Kepada publik, legislatif, dan mekanisme pengawasan independen</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Akuntabilitas</div><div class="compare-item-desc">Kepada rantai komando — loyalitas ke atas, bukan ke publik atau hukum sipil</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Hierarki</div><div class="compare-item-desc">Fungsional — jabatan lebih tinggi bukan berarti secara sosial lebih tinggi</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Hierarki</div><div class="compare-item-desc">Total dan sosial — pangkat menentukan status sebagai manusia, bukan hanya jabatan</div></div>
+    </div>
+  </div>
+
+  <p class="reveal">Ketika perwira militer mengisi pos birokrasi sipil, mereka membawa kultur komando yang mengakar. Rapat yang seharusnya jadi forum diskusi berubah menjadi seremoni persetujuan. Bawahan sipil yang terbiasa memberi masukan mendadak harus belajar diam. Kebijakan tidak diuji oleh kritik internal karena tidak ada yang berani. Ini bukan persoalan individu yang buruk — ini persoalan dua sistem yang tidak kompatibel, dan yang lebih kuat selalu mendominasi yang lemah.</p>
+
+  <!-- BAGIAN 3 -->
+  <h2 class="section-heading reveal">Bisnis di Balik Seragam</h2>
+
+  <p class="reveal">UU TNI dan UU Polri secara tegas melarang anggota aktif berbisnis. Di atas kertas, aturannya jelas. Dalam praktiknya, batas itu tidak selalu berdiri tegak.</p>
+
+  <p class="reveal">Yang terjadi bukan selalu kepemilikan bisnis langsung. Polanya lebih halus: <em>backing</em> — keterlibatan oknum dalam memberikan perlindungan kepada usaha tertentu, baik legal maupun ilegal, dengan imbalan finansial. Ini adalah biaya tidak resmi yang sudah diperhitungkan dalam kalkulasi bisnis di banyak daerah.</p>
+
+  <div class="note-box reveal">
+    <div class="note-label">Catatan Faktual</div>
+    <ul>
+      <li>TNI memiliki yayasan-yayasan ekonomi: Yayasan Kartika Eka Paksi (AD), Yayasan Bhumyamca (AL), Yayasan Adi Upaya (AU)</li>
+      <li>Koperasi militer seperti Primkopad, Primkopal, Primkopau beroperasi di berbagai sektor bisnis</li>
+      <li>Reformasi 2004 mengamanatkan pengalihan bisnis militer ke negara — proses yang menurut berbagai laporan LSM belum selesai sepenuhnya</li>
+      <li>Praktik pembekingan usaha oleh oknum telah didokumentasikan oleh Imparsial dan KontraS dalam laporan reformasi sektor keamanan</li>
+    </ul>
+  </div>
+
+  <p class="reveal">Janissary melakukan hal yang persis sama — memasuki sektor ekonomi, menggunakan status militer sebagai tameng bisnis. Hasilnya bukan hanya korupsi finansial, melainkan korupsi institusional: loyalitas mulai terbagi antara tugas negara dan kepentingan pribadi.</p>
+
+  <!-- BAGIAN 4 -->
+  <h2 class="section-heading reveal">Impunitas dan Peradilan yang Terpisah</h2>
+
+  <div class="compare-wrap reveal">
+    <div class="compare-header">
+      <div class="compare-col-head left">
+        <span class="compare-era">Peradilan Sipil</span>
+        <span class="compare-col-title">Terbuka &amp; Umum</span>
+        <span class="compare-col-sub">Berlaku untuk semua warga negara</span>
+      </div>
+      <div class="compare-col-head right">
+        <span class="compare-era">Peradilan Militer</span>
+        <span class="compare-col-title">Internal &amp; Tertutup</span>
+        <span class="compare-col-sub">Militer mengadili militer sendiri</span>
+      </div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Yurisdiksi</div><div class="compare-item-desc">Mengadili semua orang tanpa memandang status — termasuk anggota TNI yang melanggar hukum sipil</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Yurisdiksi</div><div class="compare-item-desc">Hanya mengadili anggota militer — termasuk untuk tindak pidana umum yang melibatkan korban sipil</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Transparansi</div><div class="compare-item-desc">Sidang terbuka untuk umum, putusan dapat diakses publik dan diawasi media</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Transparansi</div><div class="compare-item-desc">Sidang cenderung tertutup, informasi terbatas, pengawasan publik sangat minim</div></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell left"><div class="compare-item-title">Hukuman — Kasus Korban Sipil</div><div class="compare-item-desc">Mengikuti KUHP — proporsional dengan berat kasus, setara dengan pelaku sipil</div></div>
+      <div class="compare-cell right"><div class="compare-item-title">Hukuman — Kasus Korban Sipil</div><div class="compare-item-desc">Cenderung jauh lebih ringan dibanding kasus setara di peradilan umum — terutama jika korbannya warga sipil. Pola ini berulang dan terdokumentasi oleh berbagai lembaga hukum dan HAM</div></div>
+    </div>
+  </div>
+
+  <p class="reveal">Ketika anggota militer terlibat tindak pidana terhadap warga sipil, mereka hampir selalu diadili oleh pengadilan militer. Berbagai catatan lembaga hukum dan HAM menunjukkan pola yang konsisten: hukuman yang dijatuhkan jauh lebih ringan dibandingkan kasus serupa di peradilan umum — bahkan untuk kasus kekerasan yang mengakibatkan korban jiwa sipil.</p>
+
+  <div class="note-box reveal">
+    <div class="note-label">Keterbatasan Hukum yang Dirasakan Sehari-hari</div>
+    <ul>
+      <li><strong>Polisi tidak bisa menilang anggota TNI</strong> — berdasarkan UU No. 31 Tahun 1997 tentang Peradilan Militer, yang berwenang menindak pelanggaran TNI hanya Polisi Militer (POM) dan Ankum (Atasan yang Berhak Menghukum), bukan polisi lalu lintas sipil</li>
+      <li>Tindakan maksimal yang bisa dilakukan polisi sipil terhadap anggota TNI yang melanggar lalu lintas hanya sebatas teguran lisan</li>
+      <li>Dalam praktiknya, tidak adanya kewenangan ini sering dimanfaatkan — menciptakan persepsi bahwa seragam militer adalah kebebasan dari aturan yang mengikat warga biasa</li>
+    </ul>
+  </div>
+
+  <p class="reveal">Sistem yang tidak sama di depan hukum bukan hanya tidak adil — ia secara aktif merusak kepercayaan publik terhadap institusi negara. Dan institusi yang tidak dipercaya rakyatnya adalah institusi yang sudah mulai kehilangan legitimasinya.</p>
+
+  <!-- BAGIAN 5 -->
+  <h2 class="section-heading reveal">Arogansi, Jiwa Korsa yang Disalahgunakan, dan Budaya Feodal</h2>
+
+  <p class="reveal">Salah satu warisan paling persisten dari terlalu dalamnya militer di ranah sipil adalah sesuatu yang tidak tertulis dalam undang-undang mana pun: rasa bahwa seragam memberi status yang lebih tinggi dari warga negara biasa.</p>
+
+  <p class="reveal">Ini bukan hanya soal oknum. Ini produk dari sistem hierarki militer yang bersifat total — di mana pangkat bukan hanya menentukan posisi dalam rantai komando, tapi menentukan derajat sosial seseorang secara keseluruhan. Seorang perwira bukan hanya lebih tinggi secara jabatan — ia secara kultural dikondisikan untuk merasa lebih tinggi sebagai manusia.</p>
+
+  <p class="reveal"><strong>Jiwa korsa</strong> — solidaritas internal militer — adalah nilai yang di medan perang bisa menyelamatkan nyawa. Tapi ketika dibawa ke interaksi sipil, nilai yang sama bisa menjadi pelindung bagi anggota yang bermasalah. Ketika terjadi konflik antara anggota militer dan warga sipil, tekanan kultural yang sangat kuat mendorong sesama anggota untuk berdiri di pihak rekan mereka — bukan di pihak yang benar. Bukan karena mereka tidak tahu mana yang salah, tapi karena meninggalkan rekan berarti mengkhianati korsa.</p>
+
+  <p class="reveal">Pola ini bukan abstrak. Sebuah insiden yang viral pada Mei 2026 menggambarkannya dengan sangat konkret: seorang penjaga toko kelontong di Kemayoran, Jakarta Pusat, dianiaya setelah terjadi perselisihan soal biaya admin transaksi sebesar Rp 1.000. Pelaku adalah anggota TNI. Yang kemudian datang ke lokasi bukan hanya satu orang — lebih dari sepuluh orang ikut hadir. Jiwa korsa, yang seharusnya menjadi kekuatan kolektif di medan perang, berubah menjadi kekuatan kolektif untuk mengintimidasi warga sipil atas perkara yang sepele. Korban trauma dan memilih meninggalkan pekerjaannya.</p>
+
+  <div class="note-box reveal">
+    <div class="note-label">Perbandingan Global</div>
+    <ul>
+      <li><strong>Jerman pasca-PD II</strong> membangun konsep <em>Innere Führung</em> — prajurit sebagai "warga negara dalam seragam" yang tunduk pada nilai-nilai demokratis</li>
+      <li><strong>Swedia dan Norwegia</strong> menerapkan ombudsman militer yang bisa menerima pengaduan dari anggota militer maupun sipil</li>
+      <li><strong>Filipina</strong> setelah jatuhnya Marcos melakukan reformasi mendalam termasuk pendidikan HAM dalam kurikulum militer</li>
+    </ul>
+  </div>
+
+  <!-- BAGIAN 6 — KEMAMPUAN MENURUN -->
+  <h2 class="section-heading reveal">Ketika Sibuk Memerintah, Lupa Menjadi Tentara</h2>
+
+  <p class="reveal">Janissary di akhir masa kejayaannya bukan hanya korup secara politik — mereka juga lemah secara militer. Generasi baru yang masuk tanpa seleksi ketat tidak punya kemampuan tempur pendahulunya, tapi tetap mempertahankan privilege seolah-olah mereka masih pasukan terbaik dunia.</p>
+
+  <p class="reveal">Pola ini bukan hanya milik Ottoman. Ketika institusi militer terlalu dalam terlibat di ranah sipil, fokus dan energi terbaik institusi itu tidak lagi tercurah untuk tugas utamanya: pertahanan negara.</p>
+
+  <!-- PIE CHART -->
+  <div class="pie-wrap reveal">
+    <div class="pie-title">Pembagian Energi Institusi Militer</div>
+    <div class="pie-sub" style="color:var(--text-muted);">Ilustrasi konseptual — ketika urusan sipil menyita porsi yang semestinya untuk tugas pertahanan</div>
+    <div class="pie-layout">
+      <svg viewBox="0 0 200 200" width="200" height="200" style="flex-shrink:0;">
+        <!-- circumference = 2*pi*70 ≈ 440 -->
+        <!-- Pertahanan 45% → 198 -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#2a5298" stroke-width="28"
+          stroke-dasharray="198 242" stroke-dashoffset="110"/>
+        <!-- Jabatan sipil 25% → 110 -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#c04040" stroke-width="28"
+          stroke-dasharray="110 330" stroke-dashoffset="-88"/>
+        <!-- Bisnis yayasan 15% → 66 -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#c9a84c" stroke-width="28"
+          stroke-dasharray="66 374" stroke-dashoffset="-198"/>
+        <!-- Birokrasi 15% → 66 -->
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#4a6080" stroke-width="28"
+          stroke-dasharray="66 374" stroke-dashoffset="-264"/>
+        <!-- Lubang tengah -->
+        <circle cx="100" cy="100" r="56" fill="var(--surface)"/>
+        <text x="100" y="95" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="18" fill="#e2e8f0">MILITER</text>
+        <text x="100" y="112" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#94a3b8">Pembagian Energi</text>
+      </svg>
+      <div class="pie-legend">
+        <div class="pie-legend-item">
+          <div class="pie-legend-dot" style="background:#2a5298;"></div>
+          <span class="pie-legend-label">Tugas Pertahanan</span>
+          <span class="pie-legend-pct" style="color:#6a92e8;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">45%</span>
+        </div>
+        <div class="pie-legend-item">
+          <div class="pie-legend-dot" style="background:#c04040;"></div>
+          <span class="pie-legend-label">Jabatan Sipil</span>
+          <span class="pie-legend-pct" style="color:#e06060;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">25%</span>
+        </div>
+        <div class="pie-legend-item">
+          <div class="pie-legend-dot" style="background:#c9a84c;"></div>
+          <span class="pie-legend-label">Bisnis &amp; Yayasan</span>
+          <span class="pie-legend-pct" style="color:#c9a84c;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">15%</span>
+        </div>
+        <div class="pie-legend-item">
+          <div class="pie-legend-dot" style="background:#4a6080;"></div>
+          <span class="pie-legend-label">Birokrasi Internal</span>
+          <span class="pie-legend-pct" style="color:#8aaccc;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;">15%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      <!-- Node pusat -->
+      <circle cx="210" cy="160" r="42" fill="#2a5298" opacity=".15"/>
+      <circle cx="210" cy="160" r="34" fill="#2a5298" opacity=".25"/>
+      <circle cx="210" cy="160" r="26" fill="#2a5298"/>
+      <text x="210" y="155" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="10" fill="white" letter-spacing=".5">ENERGI</text>
+      <text x="210" y="167" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="10" fill="white" letter-spacing=".5">INSTITUSI</text>
+
+      <!-- Cabang 1: Tugas Pertahanan (atas kiri) -->
+      <line x1="210" y1="134" x2="100" y2="55" stroke="#2a5298" stroke-width="2"/>
+      <circle cx="100" cy="55" r="30" fill="#131720" stroke="#2a5298" stroke-width="2"/>
+      <text x="100" y="48" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#6a92e8">45%</text>
+      <text x="100" y="62" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Tugas</text>
+      <text x="100" y="73" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Pertahanan</text>
+
+      <!-- Cabang 2: Jabatan Sipil (atas kanan) -->
+      <line x1="210" y1="134" x2="320" y2="55" stroke="#c04040" stroke-width="2"/>
+      <circle cx="320" cy="55" r="30" fill="#131720" stroke="#c04040" stroke-width="2"/>
+      <text x="320" y="48" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#c04040">25%</text>
+      <text x="320" y="62" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Jabatan</text>
+      <text x="320" y="73" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Sipil</text>
+
+      <!-- Cabang 3: Bisnis & Yayasan (bawah kiri) -->
+      <line x1="210" y1="186" x2="100" y2="265" stroke="#c9a84c" stroke-width="2"/>
+      <circle cx="100" cy="265" r="30" fill="#131720" stroke="#c9a84c" stroke-width="2"/>
+      <text x="100" y="258" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#c9a84c">15%</text>
+      <text x="100" y="272" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Bisnis &amp;</text>
+      <text x="100" y="283" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Yayasan</text>
+
+      <!-- Cabang 4: Birokrasi Internal (bawah kanan) -->
+      <line x1="210" y1="186" x2="320" y2="265" stroke="#4a5568" stroke-width="2"/>
+      <circle cx="320" cy="265" r="30" fill="#131720" stroke="#4a5568" stroke-width="2"/>
+      <text x="320" y="258" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8">15%</text>
+      <text x="320" y="272" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Birokrasi</text>
+      <text x="320" y="283" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#94a3b8">Internal</text>
+    </svg>
+  </div>
+
+  <p class="reveal">Waktu perwira yang seharusnya untuk meningkatkan doktrin dan kesiapan tempur habis untuk rapat kabinet dan administrasi sipil. Rekrutmen dan promosi yang idealnya berbasis kemampuan mulai dipengaruhi jaringan dan kedekatan politik. Militer yang terlalu sibuk menjadi penguasa tidak punya cukup waktu untuk menjadi tentara yang baik. Janissary membuktikan ini dengan harga yang sangat mahal.</p>
+
+  <!-- BAGIAN 7 — DEMOKRASI TERKIKIS -->
+  <h2 class="section-heading reveal">Bagaimana Demokrasi Terkikis Perlahan</h2>
+
+  <p class="reveal">Tidak ada kudeta dramatis. Tidak ada tank di jalanan. Pengikisan demokrasi oleh militer di era modern bekerja dengan cara yang jauh lebih halus — dan justru karena itu jauh lebih sulit dilawan.</p>
+
+  <div class="timeline-list">
+    <div class="tl-card">
+      <div class="tl-badge"><span class="tl-year">Jalur</span><span class="tl-sublabel">Regulasi</span></div>
+      <div>
+        <div class="tl-title">Melalui Undang-Undang dan Kebijakan</div>
+        <div class="tl-desc">Perluasan kewenangan institusi militer melalui regulasi yang tampak teknis. Setiap peraturan membuka sedikit lebih banyak ruang — hingga akumulasinya signifikan.</div>
+        <span class="tl-tag tag-blue">Struktural</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge"><span class="tl-year">Jalur</span><span class="tl-sublabel">Jabatan</span></div>
+      <div>
+        <div class="tl-title">Melalui Penempatan Orang</div>
+        <div class="tl-desc">Purnawirawan dan perwira aktif mengisi pos-pos strategis. Jaringan institusional tetap berjalan meski seragam sudah dilepas.</div>
+        <span class="tl-tag tag-blue">Jaringan</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge"><span class="tl-year">Jalur</span><span class="tl-sublabel">Anggaran</span></div>
+      <div>
+        <div class="tl-title">Melalui Kontrol Sumber Daya</div>
+        <div class="tl-desc">Institusi yang mengendalikan anggaran dan sumber daya strategis memiliki pengaruh yang melampaui jabatan formalnya. Ketergantungan fiskal menciptakan ketergantungan politik.</div>
+        <span class="tl-tag tag-red">Ekonomi</span>
+      </div>
+    </div>
+    <div class="tl-card">
+      <div class="tl-badge"><span class="tl-year">Jalur</span><span class="tl-sublabel">Budaya</span></div>
+      <div>
+        <div class="tl-title">Melalui Normalisasi</div>
+        <div class="tl-desc">Ketika militer di jabatan sipil menjadi pemandangan biasa, masyarakat berhenti mempertanyakannya. Normalisasi adalah bentuk pengikisan demokrasi yang paling sulit dibalik.</div>
+        <span class="tl-tag tag-red">Kultural</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAGIAN 8 — BELA NEGARA -->
+  <h2 class="section-heading reveal">Bela Negara: Lebih dari Sekadar Seragam</h2>
+
+  <p class="reveal">Program bela negara di Indonesia kerap diidentikkan dengan hal-hal yang berbau militer: baris-berbaris, latihan fisik, disiplin ala barak, bahkan wacana pendidikan militer wajib. Framing ini bukan kebetulan — ia adalah produk dari cara pandang yang menempatkan militer sebagai pusat dari konsep kebangsaan dan ketahanan negara.</p>
+
+  <p class="reveal">Padahal dalam konstitusi dan tradisi akademis pertahanan modern, bela negara jauh lebih luas dari itu. Ketika bela negara dimaknai sempit sebagai urusan militer, dua hal berbahaya terjadi: kontribusi sipil terhadap ketahanan negara menjadi tidak terlihat, dan militer mendapat legitimasi moral untuk hadir di hampir setiap aspek kehidupan bernegara.</p>
+
+  <div class="radial-wrap reveal">
+    <div class="radial-title">Bela Negara adalah Milik Semua</div>
+    <div class="radial-sub" style="color:var(--text-muted);">Militer hanya satu dari banyak bentuk kontribusi nyata kepada negara</div>
+    <svg viewBox="0 0 500 480" style="width:100%;max-width:560px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+      <!-- Garis penghubung -->
+      <line x1="250" y1="215" x2="250" y2="68"  stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="400" y2="118" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="440" y2="270" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="370" y2="400" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="150" y2="410" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="60"  y2="270" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <line x1="250" y1="215" x2="100" y2="118" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+
+      <!-- Node Tengah -->
+      <circle cx="250" cy="215" r="54" fill="#2a5298" opacity=".12"/>
+      <circle cx="250" cy="215" r="44" fill="#2a5298" opacity=".2"/>
+      <circle cx="250" cy="215" r="35" fill="#2a5298"/>
+      <text x="250" y="208" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="14" fill="white" letter-spacing="1">BELA</text>
+      <text x="250" y="225" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="14" fill="white" letter-spacing="1">NEGARA</text>
+
+      <!-- Tentara (atas) -->
+      <circle cx="250" cy="52" r="28" fill="var(--surface2)" stroke="#2a5298" stroke-width="2"/>
+      <text x="250" y="47" text-anchor="middle" font-size="18">⚔️</text>
+      <text x="250" y="64" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#6a92e8" letter-spacing=".5">TENTARA</text>
+      <text x="250" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Pertahanan negara</text>
+
+      <!-- Dokter (kanan atas) -->
+      <circle cx="400" cy="104" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="400" y="99" text-anchor="middle" font-size="18">🏥</text>
+      <text x="400" y="116" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">DOKTER</text>
+      <text x="400" y="148" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Kesehatan rakyat</text>
+
+      <!-- Guru (kanan) -->
+      <circle cx="440" cy="268" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="440" y="263" text-anchor="middle" font-size="18">📚</text>
+      <text x="440" y="280" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">GURU</text>
+      <text x="440" y="312" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Mencerdaskan bangsa</text>
+
+      <!-- Petani (kanan bawah) -->
+      <circle cx="368" cy="398" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="368" y="393" text-anchor="middle" font-size="18">🌾</text>
+      <text x="368" y="410" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">PETANI</text>
+      <text x="368" y="442" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Ketahanan pangan</text>
+
+      <!-- Jurnalis (kiri bawah) -->
+      <circle cx="148" cy="408" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="148" y="403" text-anchor="middle" font-size="18">📰</text>
+      <text x="148" y="420" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">JURNALIS</text>
+      <text x="148" y="452" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Menjaga kebenaran</text>
+
+      <!-- Warga (kiri) -->
+      <circle cx="60" cy="268" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="60" y="263" text-anchor="middle" font-size="18">🗳️</text>
+      <text x="60" y="280" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">WARGA</text>
+      <text x="60" y="312" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Partisipasi demokratis</text>
+
+      <!-- Ilmuwan (kiri atas) -->
+      <circle cx="100" cy="104" r="28" fill="var(--surface2)" stroke="rgba(106,146,232,.5)" stroke-width="2"/>
+      <text x="100" y="99" text-anchor="middle" font-size="18">🔬</text>
+      <text x="100" y="116" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="11" fill="#94a3b8" letter-spacing=".5">ILMUWAN</text>
+      <text x="100" y="148" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#94a3b8">Inovasi &amp; riset</text>
+    </svg>
+  </div>
+
+  <p class="reveal">Bela negara adalah dokter yang berangkat ke pedalaman Papua. Adalah guru yang bertahan mengajar di daerah terpencil. Adalah petani yang menjaga ketahanan pangan. Adalah jurnalis yang meliput kebenaran di tengah tekanan. Adalah warga yang membayar pajak, menjaga lingkungan, dan berpartisipasi aktif dalam demokrasi.</p>
+
+  <p class="reveal">Janissary pun pernah berpikir bahwa karena merekalah yang menjaga negara, maka merekalah yang berhak menentukan nasib negara. Kita tahu bagaimana akhir cerita itu.</p>
+
+  <!-- PENUTUP -->
+  <h2 class="section-heading reveal">Pelajaran dari Janissary</h2>
+
+  <p class="reveal">Janissary tidak hancur dalam satu malam. Mereka hancur karena selama lebih dari dua abad, tidak ada yang cukup berani berkata tidak pada waktu yang tepat. Ketika akhirnya Sultan Mahmud II berhasil membubarkan mereka pada 1826, harganya adalah ribuan nyawa dan hampir satu abad ketertinggalan.</p>
+
+  <p class="reveal">Indonesia bukan yang terburuk dalam hal ini — dan bukan yang terbaik. Reformasi 1998 adalah lompatan nyata. Tapi jarak antara kemajuan dan kemunduran bisa jauh lebih pendek dari yang kita kira, terutama ketika pengawasan sipil melemah dan masyarakat berhenti peduli.</p>
+
+  <div class="pull-quote reveal">
+    Demokrasi yang sehat bukan demokrasi tanpa militer yang kuat — tapi demokrasi di mana militer yang kuat itu tahu dengan tepat di mana batas perannya, dan ada mekanisme yang cukup kuat untuk menjaga batas itu tetap berdiri.
+  </div>
+
+  <p class="reveal">Pertanyaannya bukan apakah militer Indonesia kuat. Pertanyaannya adalah: apakah demokrasi kita cukup kuat untuk memastikan kekuatan itu tetap berada di tempat yang semestinya?</p>
+
+</div>
+</div>
+
+<!-- SUMBER -->
+<div class="sources-wrap">
+  <div class="sources-inner">
+    <p class="sources-title">Sumber &amp; Referensi</p>
+    <ol class="sources-list">
+      <li>UU Republik Indonesia No. 34 Tahun 2004 tentang Tentara Nasional Indonesia.</li>
+      <li>UU Republik Indonesia No. 31 Tahun 1997 tentang Peradilan Militer.</li>
+      <li>UU Republik Indonesia No. 2 Tahun 2002 tentang Kepolisian Negara Republik Indonesia.</li>
+      <li>Crouch, Harold. <em>The Army and Politics in Indonesia.</em> Cornell University Press, 2007.</li>
+      <li>Honna, Jun. <em>Military Politics and Democratization in Indonesia.</em> Routledge, 2003.</li>
+      <li>Mietzner, Marcus. <em>Military Politics, Islam, and the State in Indonesia.</em> ISEAS, 2009.</li>
+      <li>Imparsial. <em>Reformasi Sektor Keamanan Indonesia: Capaian dan Tantangan.</em> Jakarta: Imparsial, 2019.</li>
+      <li>KontraS. <em>Laporan Tahunan: Kekerasan dan Impunitas Aparat Keamanan.</em> Jakarta: KontraS, 2022.</li>
+      <li>ELSAM. <em>Peradilan Militer dan Impunitas: Catatan Kritis.</em> Jakarta: ELSAM, 2021.</li>
+      <li>Kompas.com. "Sejarah Dwifungsi ABRI yang Digagas Sejak Era Orde Lama." 17 Maret 2025.</li>
+      <li>Hukumonline. "Siapa yang Menindak Anggota TNI yang Melanggar Lantas?" 18 November 2020.</li>
+    </ol>
+  </div>
+</div>
+</main>
+
+<script>
+  /* Partikel */
+  const dc = document.getElementById('dustContainer');
+  for(let i=0;i<45;i++){
+    const p=document.createElement('div'); p.className='dust-p';
+    const sz=Math.random()*2+.4;
+    p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*5+4).toFixed(1)}s;--mx:${(Math.random()*.12+.03).toFixed(2)};animation-delay:${(Math.random()*6).toFixed(1)}s;`;
+    dc.appendChild(p);
+  }
+
+  /* Scroll progress */
+  const bar=document.getElementById('scroll-progress');
+  window.addEventListener('scroll',()=>{
+    bar.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%';
+  },{passive:true});
+
+  /* Reveal */
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:.07});
+  document.querySelectorAll('.reveal,.tl-card').forEach(el=>io.observe(el));
+</script>
+
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>
