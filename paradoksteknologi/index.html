@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradoks Teknologi – KBDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════
+       TOKENS
+    ═══════════════════════════════ */
+    :root {
+      --bg:         #0e1117;
+      --bg-card:    #151b27;
+      --bg-surface: #1a2135;
+      --text:       #d4ddf0;
+      --text2:      #8899bb;
+      --text3:      #445577;
+      --accent:     #4af0a0;   /* terminal green */
+      --accent2:    #60aaff;   /* monitor blue */
+      --accent3:    #ffcc44;   /* CRT amber */
+      --adim:       rgba(74,240,160,0.10);
+      --aglow:      rgba(74,240,160,0.22);
+      --border:     rgba(74,240,160,0.12);
+      --borderhi:   rgba(74,240,160,0.38);
+      --fs:         'Lora', serif;
+      --fn:         'Plus Jakarta Sans', sans-serif;
+      --fm:         'VT323', monospace;
+      --r:          8px;
+      --maxw:       730px;
+    }
+
+    html.light {
+      --bg:         #f0f4f0;
+      --bg-card:    #ffffff;
+      --bg-surface: #e4ece4;
+      --text:       #1a2a1a;
+      --text2:      #3a5a3a;
+      --text3:      #8aaa8a;
+      --accent:     #1a8a50;
+      --accent2:    #1a60c0;
+      --accent3:    #c07800;
+      --adim:       rgba(26,138,80,0.08);
+      --aglow:      rgba(26,138,80,0.18);
+      --border:     rgba(26,138,80,0.14);
+      --borderhi:   rgba(26,138,80,0.40);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--fn);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-top: 64px;
+      transition: background .25s, color .25s;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════
+       PIXEL GRID BACKGROUND
+    ═══════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74,240,160,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,240,160,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html.light body::before {
+      background-image:
+        linear-gradient(rgba(26,138,80,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,138,80,0.06) 1px, transparent 1px);
+    }
+
+    /* Scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html.light body::after { display: none; }
+
+    /* ═══════════════════════════════
+       WRAPPER
+    ═══════════════════════════════ */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px 100px;
+    }
+
+    /* ═══════════════════════════════
+       MONITOR HERO — pixel art monitor dekorasi
+    ═══════════════════════════════ */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    /* Monitor dekoratif di pojok kanan hero */
+    .hero-monitor {
+      position: absolute;
+      right: 0;
+      top: 32px;
+      width: 160px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    html.light .hero-monitor { opacity: 0.12; }
+
+    @media(max-width:560px){ .hero-monitor { display:none; } }
+
+    /* Kicker — seperti prompt terminal */
+    .kicker {
+      font-family: var(--fm);
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kicker-cursor {
+      display: inline-block;
+      width: 9px; height: 1.1em;
+      background: var(--accent);
+      animation: blink .9s step-start infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    h1 {
+      font-family: var(--fs);
+      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .lede {
+      font-family: var(--fs);
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+      font-style: italic;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .meta {
+      font-family: var(--fm);
+      font-size: 0.95rem;
+      color: var(--text3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    /* ═══════════════════════════════
+       PIXEL DIVIDER — baris pixel kotak
+    ═══════════════════════════════ */
+    .px-divider {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin: 38px 0;
+      overflow: hidden;
+    }
+
+    .px-divider span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      opacity: 0;
+      animation: pxLoad .04s var(--d, 0s) forwards;
+    }
+
+    @keyframes pxLoad { to { opacity: var(--op, 1); } }
+
+    /* ═══════════════════════════════
+       SECTION LABEL
+    ═══════════════════════════════ */
+    .sec-label {
+      font-family: var(--fm);
+      font-size: 0.95rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-label::before {
+      content: '▶';
+      font-size: 0.65rem;
+    }
+
+    h2 {
+      font-family: var(--fs);
+      font-size: clamp(1.12rem, 3vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    /* ═══════════════════════════════
+       BODY TEXT — bahasa awam, ringan
+    ═══════════════════════════════ */
+    p {
+      font-size: clamp(0.96rem, 2.2vw, 1.05rem);
+      color: var(--text2);
+      margin-bottom: 18px;
+      line-height: 1.85;
+    }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    /* ═══════════════════════════════
+       ANALOGI BOX — terminal window
+    ═══════════════════════════════ */
+    .terminal {
+      background: #060b0f;
+      border: 1px solid var(--borderhi);
+      border-radius: var(--r);
+      margin: 32px 0;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(74,240,160,0.08);
+    }
+
+    html.light .terminal { background: #0f1f0f; }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tb-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    .tb-r { background: #ff5f57; }
+    .tb-y { background: #febc2e; }
+    .tb-g { background: #28c840; }
+
+    .tb-title {
+      font-family: var(--fm);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.3);
+      margin-left: 6px;
+    }
+
+    .terminal-body {
+      padding: 18px 20px;
+      font-family: var(--fm);
+      font-size: 1rem;
+      color: var(--accent);
+      line-height: 1.9;
+    }
+
+    .t-prompt { color: var(--accent2); }
+    .t-cmd    { color: #ffffff; }
+    .t-out    { color: var(--accent); }
+    .t-warn   { color: var(--accent3); }
+    .t-dim    { color: var(--text3); }
+
+    /* ═══════════════════════════════
+       CALLOUT — dengan sudut pixel
+    ═══════════════════════════════ */
+    .callout {
+      position: relative;
+      background: var(--adim);
+      border: 1px solid var(--borderhi);
+      border-radius: var(--r);
+      padding: 18px 20px 18px 52px;
+      margin: 28px 0;
+    }
+
+    .callout::before, .callout::after {
+      content: '';
+      position: absolute;
+      width: 12px; height: 12px;
+      border-color: var(--accent);
+      border-style: solid;
+      opacity: 0.45;
+    }
+
+    .callout::before { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+    .callout::after  { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
+
+    .callout-ico {
+      position: absolute;
+      left: 16px; top: 16px;
+      font-size: 1.3rem;
+    }
+
+    .callout-label {
+      font-family: var(--fm);
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .callout p {
+      font-size: 0.94rem;
+      margin: 0;
+      color: var(--text2);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════
+       STAT CARDS — pixel corner
+    ═══════════════════════════════ */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 14px 16px;
+      text-align: center;
+      position: relative;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+      overflow: hidden;
+    }
+
+    /* pixel corner kiri atas */
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 14px 14px 0 0;
+      border-color: var(--accent) transparent transparent transparent;
+      opacity: 0.5;
+    }
+
+    .stat-card:hover {
+      border-color: var(--borderhi);
+      box-shadow: 0 0 20px var(--aglow);
+      transform: translateY(-3px);
+    }
+
+    .stat-ico { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+
+    .stat-num {
+      font-family: var(--fm);
+      font-size: 2.2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 14px var(--aglow);
+    }
+
+    .stat-desc {
+      font-size: 0.76rem;
+      color: var(--text3);
+      line-height: 1.45;
+    }
+
+    /* ═══════════════════════════════
+       NOTIF DEMO WINDOW
+    ═══════════════════════════════ */
+    .notif-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin: 28px 0;
+    }
+
+    .nw-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nw-dot { width:9px;height:9px;border-radius:50%; }
+    .nw-r{background:#ff5f57;} .nw-y{background:#febc2e;} .nw-g{background:#28c840;}
+
+    .nw-title {
+      font-family: var(--fm);
+      font-size: 0.85rem;
+      color: var(--text3);
+      margin-left: 6px;
+    }
+
+    .nw-body { padding: 4px 0; }
+
+    .nw-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      animation: slideIn .35s ease var(--d,0s) both;
+    }
+
+    .nw-item:last-child { border-bottom: none; }
+
+    @keyframes slideIn {
+      from { opacity:0; transform:translateX(-10px); }
+      to   { opacity:1; transform:translateX(0); }
+    }
+
+    .nw-badge {
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 6px var(--aglow);
+      flex-shrink:0;
+    }
+
+    .nw-app { font-size:1.1rem; flex-shrink:0; }
+
+    .nw-info { flex:1; min-width:0; }
+
+    .nw-appname {
+      font-family: var(--fm);
+      font-size: 0.78rem;
+      color: var(--accent2);
+      letter-spacing: 0.05em;
+    }
+
+    .nw-msg {
+      font-size: 0.84rem;
+      color: var(--text2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nw-time {
+      font-family: var(--fm);
+      font-size: 0.75rem;
+      color: var(--text3);
+      flex-shrink:0;
+    }
+
+    /* ═══════════════════════════════
+       PERBANDINGAN DULU vs SEKARANG
+    ═══════════════════════════════ */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    @media(max-width:480px){ .compare { grid-template-columns:1fr; } }
+
+    .compare-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .compare-col.then { border-top: 3px solid var(--accent2); }
+    .compare-col.now  { border-top: 3px solid var(--accent3); }
+
+    .compare-head {
+      font-family: var(--fm);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .compare-col.then .compare-head { color: var(--accent2); }
+    .compare-col.now  .compare-head { color: var(--accent3); }
+
+    .compare-list { list-style: none; padding: 0; }
+
+    .compare-list li {
+      font-size: 0.85rem;
+      color: var(--text2);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .compare-list li:last-child { border-bottom: none; }
+
+    .compare-list li::before {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .compare-col.then .compare-list li::before { content:'📼'; font-size:0.8rem; }
+    .compare-col.now  .compare-list li::before { content:'💬'; font-size:0.8rem; }
+
+    /* ═══════════════════════════════
+       KONSEP CARDS — pixel style
+    ═══════════════════════════════ */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .concept-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 14px;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .concept-card:hover {
+      border-color: var(--borderhi);
+      transform: translateY(-2px);
+    }
+
+    .cc-ico { font-size:1.5rem; margin-bottom:8px; display:block; }
+
+    .cc-title {
+      font-family: var(--fm);
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 5px;
+      letter-spacing: 0.05em;
+    }
+
+    .cc-desc {
+      font-size: 0.8rem;
+      color: var(--text3);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════
+       BLOCKQUOTE
+    ═══════════════════════════════ */
+    blockquote {
+      margin: 36px 0;
+      padding: 20px 22px;
+      background: var(--adim);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r) var(--r) 0;
+      position: relative;
+    }
+
+    blockquote p {
+      font-family: var(--fs);
+      font-style: italic;
+      font-size: clamp(1rem, 2.3vw, 1.1rem);
+      color: var(--text);
+      margin: 0 0 10px;
+      line-height: 1.65;
+    }
+
+    blockquote cite {
+      font-family: var(--fm);
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    /* ═══════════════════════════════
+       SOURCE NOTE
+    ═══════════════════════════════ */
+    .src {
+      font-family: var(--fm);
+      font-size: 0.78rem;
+      color: var(--text3);
+      margin-top: -10px;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ═══════════════════════════════
+       PENUTUP & REFERENSI
+    ═══════════════════════════════ */
+    .closing {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .references {
+      margin-top: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px 20px;
+    }
+
+    .ref-title {
+      font-family: var(--fm);
+      font-size: 0.85rem;
+      color: var(--text3);
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .references ol { padding-left: 18px; }
+
+    .references li {
+      font-size: 0.8rem;
+      color: var(--text3);
+      margin-bottom: 7px;
+      line-height: 1.55;
+    }
+
+    .references a { color: var(--accent2); text-decoration: none; word-break: break-all; }
+    .references a:hover { text-decoration: underline; }
+
+    /* ═══════════════════════════════
+       ILUSTRASI SVG
+    ═══════════════════════════════ */
+    .ilustrasi {
+      display: block;
+      margin: 28px auto;
+      max-width: 100%;
+      border-radius: var(--r);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .ilustrasi-caption {
+      text-align: center;
+      font-family: var(--fm);
+      font-size: 0.78rem;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+      margin-top: -14px;
+      margin-bottom: 24px;
+    }
+
+    /* Hero banner ilustrasi — full width di atas artikel */
+    .hero-banner-ilus {
+      width: 100%;
+      display: block;
+      margin-bottom: 36px;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media(max-width:600px){
+      body { padding-top: 56px; }
+      .hero { padding: 34px 0 28px; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .concept-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width:380px){
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .concept-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ══════════════════
+       HERO
+  ══════════════════ -->
+  <div class="hero">
+
+    <!-- SVG monitor pixel art -->
+    <svg class="hero-monitor" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Monitor body -->
+      <rect x="4" y="4" width="152" height="100" rx="8" fill="none" stroke="#4af0a0" stroke-width="2.5"/>
+      <rect x="14" y="14" width="132" height="78" rx="3" fill="rgba(74,240,160,0.06)" stroke="#4af0a0" stroke-width="1.2"/>
+      <!-- Screen text lines (retro) -->
+      <rect x="22" y="24" width="60" height="4" rx="2" fill="#4af0a0" opacity=".7"/>
+      <rect x="22" y="34" width="96" height="3" rx="1.5" fill="#4af0a0" opacity=".35"/>
+      <rect x="22" y="42" width="80" height="3" rx="1.5" fill="#4af0a0" opacity=".35"/>
+      <rect x="22" y="50" width="88" height="3" rx="1.5" fill="#4af0a0" opacity=".35"/>
+      <rect x="22" y="58" width="50" height="3" rx="1.5" fill="#4af0a0" opacity=".35"/>
+      <!-- Cursor blink -->
+      <rect x="22" y="68" width="8" height="10" rx="1" fill="#4af0a0" opacity=".9"/>
+      <!-- Stand -->
+      <rect x="68" y="104" width="24" height="16" rx="2" fill="none" stroke="#4af0a0" stroke-width="2"/>
+      <rect x="52" y="120" width="56" height="6" rx="3" fill="none" stroke="#4af0a0" stroke-width="2"/>
+      <!-- Power LED -->
+      <circle cx="140" cy="96" r="3" fill="#4af0a0" opacity=".8"/>
+      <!-- Pixel corners dekor -->
+      <rect x="4" y="4" width="6" height="6" fill="#4af0a0" opacity=".5"/>
+      <rect x="150" y="4" width="6" height="6" fill="#4af0a0" opacity=".5"/>
+      <rect x="4" y="98" width="6" height="6" fill="#4af0a0" opacity=".5"/>
+      <rect x="150" y="98" width="6" height="6" fill="#4af0a0" opacity=".5"/>
+    </svg>
+
+    <!-- BANNER ILUSTRASI HERO -->
+    <svg class="hero-banner-ilus" viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi orang dikelilingi notifikasi digital">
+      <defs>
+        <radialGradient id="bggrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1a2a3a" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#0a0d14" stop-opacity="1"/>
+        </radialGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="700" height="220" fill="url(#bggrad)"/>
+      <!-- Grid dots background -->
+      <g fill="#4af0a0" opacity="0.06">
+        <circle cx="40" cy="40" r="1.5"/><circle cx="80" cy="40" r="1.5"/><circle cx="120" cy="40" r="1.5"/><circle cx="160" cy="40" r="1.5"/><circle cx="200" cy="40" r="1.5"/><circle cx="240" cy="40" r="1.5"/><circle cx="280" cy="40" r="1.5"/><circle cx="320" cy="40" r="1.5"/><circle cx="360" cy="40" r="1.5"/><circle cx="400" cy="40" r="1.5"/><circle cx="440" cy="40" r="1.5"/><circle cx="480" cy="40" r="1.5"/><circle cx="520" cy="40" r="1.5"/><circle cx="560" cy="40" r="1.5"/><circle cx="600" cy="40" r="1.5"/><circle cx="640" cy="40" r="1.5"/><circle cx="680" cy="40" r="1.5"/>
+        <circle cx="40" cy="80" r="1.5"/><circle cx="80" cy="80" r="1.5"/><circle cx="120" cy="80" r="1.5"/><circle cx="160" cy="80" r="1.5"/><circle cx="200" cy="80" r="1.5"/><circle cx="280" cy="80" r="1.5"/><circle cx="320" cy="80" r="1.5"/><circle cx="400" cy="80" r="1.5"/><circle cx="440" cy="80" r="1.5"/><circle cx="480" cy="80" r="1.5"/><circle cx="520" cy="80" r="1.5"/><circle cx="560" cy="80" r="1.5"/><circle cx="600" cy="80" r="1.5"/><circle cx="640" cy="80" r="1.5"/><circle cx="680" cy="80" r="1.5"/>
+        <circle cx="40" cy="120" r="1.5"/><circle cx="80" cy="120" r="1.5"/><circle cx="120" cy="120" r="1.5"/><circle cx="160" cy="120" r="1.5"/><circle cx="200" cy="120" r="1.5"/><circle cx="240" cy="120" r="1.5"/><circle cx="280" cy="120" r="1.5"/><circle cx="360" cy="120" r="1.5"/><circle cx="400" cy="120" r="1.5"/><circle cx="440" cy="120" r="1.5"/><circle cx="480" cy="120" r="1.5"/><circle cx="520" cy="120" r="1.5"/><circle cx="560" cy="120" r="1.5"/><circle cx="600" cy="120" r="1.5"/><circle cx="640" cy="120" r="1.5"/><circle cx="680" cy="120" r="1.5"/>
+        <circle cx="40" cy="160" r="1.5"/><circle cx="80" cy="160" r="1.5"/><circle cx="120" cy="160" r="1.5"/><circle cx="160" cy="160" r="1.5"/><circle cx="240" cy="160" r="1.5"/><circle cx="280" cy="160" r="1.5"/><circle cx="320" cy="160" r="1.5"/><circle cx="400" cy="160" r="1.5"/><circle cx="440" cy="160" r="1.5"/><circle cx="480" cy="160" r="1.5"/><circle cx="520" cy="160" r="1.5"/><circle cx="560" cy="160" r="1.5"/><circle cx="600" cy="160" r="1.5"/><circle cx="640" cy="160" r="1.5"/><circle cx="680" cy="160" r="1.5"/>
+        <circle cx="40" cy="200" r="1.5"/><circle cx="80" cy="200" r="1.5"/><circle cx="120" cy="200" r="1.5"/><circle cx="200" cy="200" r="1.5"/><circle cx="240" cy="200" r="1.5"/><circle cx="280" cy="200" r="1.5"/><circle cx="320" cy="200" r="1.5"/><circle cx="360" cy="200" r="1.5"/><circle cx="440" cy="200" r="1.5"/><circle cx="480" cy="200" r="1.5"/><circle cx="520" cy="200" r="1.5"/><circle cx="560" cy="200" r="1.5"/><circle cx="600" cy="200" r="1.5"/><circle cx="640" cy="200" r="1.5"/><circle cx="680" cy="200" r="1.5"/>
+      </g>
+
+      <!-- ═══ KOMPUTER DESKTOP (kiri) ═══ -->
+      <g transform="translate(60, 30)">
+        <!-- Monitor -->
+        <rect x="0" y="0" width="130" height="90" rx="6" fill="#111a28" stroke="#4af0a0" stroke-width="1.5"/>
+        <rect x="8" y="8" width="114" height="72" rx="3" fill="#0a1020"/>
+        <!-- Screen content — code lines -->
+        <rect x="16" y="16" width="45" height="4" rx="2" fill="#60aaff" opacity=".8"/>
+        <rect x="16" y="26" width="80" height="3" rx="1.5" fill="#4af0a0" opacity=".5"/>
+        <rect x="16" y="34" width="65" height="3" rx="1.5" fill="#4af0a0" opacity=".4"/>
+        <rect x="16" y="42" width="90" height="3" rx="1.5" fill="#4af0a0" opacity=".5"/>
+        <rect x="16" y="50" width="55" height="3" rx="1.5" fill="#ffcc44" opacity=".6"/>
+        <rect x="16" y="58" width="75" height="3" rx="1.5" fill="#4af0a0" opacity=".4"/>
+        <rect x="16" y="66" width="9" height="9" rx="1" fill="#4af0a0" opacity=".9">
+          <animate attributeName="opacity" values="0.9;0;0.9" dur="1s" repeatCount="indefinite"/>
+        </rect>
+        <!-- Stand -->
+        <rect x="50" y="90" width="30" height="14" rx="2" fill="none" stroke="#4af0a0" stroke-width="1.5"/>
+        <rect x="38" y="104" width="54" height="5" rx="2.5" fill="none" stroke="#4af0a0" stroke-width="1.5"/>
+        <!-- Power LED -->
+        <circle cx="122" cy="84" r="3" fill="#4af0a0" opacity=".9">
+          <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Label -->
+        <text x="65" y="125" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#445577" letter-spacing="1">KOMPUTER</text>
+      </g>
+
+      <!-- ═══ ORANG DI TENGAH (dikelilingi perangkat) ═══ -->
+      <g transform="translate(290, 18)" filter="url(#glow)">
+        <!-- Glow aura -->
+        <circle cx="60" cy="100" r="70" fill="none" stroke="#4af0a0" stroke-width="0.5" opacity="0.15"/>
+        <circle cx="60" cy="100" r="55" fill="none" stroke="#4af0a0" stroke-width="0.5" opacity="0.1"/>
+        <!-- Kepala -->
+        <circle cx="60" cy="38" r="18" fill="#1e3050" stroke="#60aaff" stroke-width="2"/>
+        <!-- Wajah — ekspresi stres -->
+        <circle cx="54" cy="34" r="2.5" fill="#60aaff"/>
+        <circle cx="66" cy="34" r="2.5" fill="#60aaff"/>
+        <!-- Alis naik (stres) -->
+        <path d="M51 28 Q54 25 57 28" fill="none" stroke="#60aaff" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M63 28 Q66 25 69 28" fill="none" stroke="#60aaff" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Mulut setengah terbuka / meringis -->
+        <path d="M54 44 Q60 48 66 44" fill="none" stroke="#60aaff" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Badan -->
+        <rect x="42" y="56" width="36" height="45" rx="8" fill="#1e3050" stroke="#60aaff" stroke-width="1.5"/>
+        <!-- Dasi / kemeja garis -->
+        <line x1="60" y1="58" x2="60" y2="100" stroke="#4af0a0" stroke-width="1" opacity="0.5"/>
+        <!-- Tangan kiri — memegang HP -->
+        <line x1="42" y1="68" x2="18" y2="88" stroke="#60aaff" stroke-width="4" stroke-linecap="round"/>
+        <line x1="18" y1="88" x2="18" y2="112" stroke="#60aaff" stroke-width="4" stroke-linecap="round"/>
+        <!-- HP di tangan kiri -->
+        <rect x="6" y="108" width="24" height="40" rx="4" fill="#111a28" stroke="#4af0a0" stroke-width="1.5"/>
+        <rect x="10" y="114" width="16" height="26" rx="2" fill="#0a1020"/>
+        <rect x="12" y="117" width="12" height="2" rx="1" fill="#60aaff" opacity=".7"/>
+        <rect x="12" y="121" width="9" height="2" rx="1" fill="#4af0a0" opacity=".6"/>
+        <rect x="12" y="125" width="11" height="2" rx="1" fill="#4af0a0" opacity=".5"/>
+        <circle cx="18" cy="136" r="2.5" fill="#4af0a0" opacity=".8"/>
+        <!-- Tangan kanan — ke laptop -->
+        <line x1="78" y1="68" x2="102" y2="88" stroke="#60aaff" stroke-width="4" stroke-linecap="round"/>
+        <line x1="102" y1="88" x2="102" y2="108" stroke="#60aaff" stroke-width="4" stroke-linecap="round"/>
+        <!-- Kaki -->
+        <rect x="48" y="101" width="10" height="24" rx="4" fill="#1e3050" stroke="#60aaff" stroke-width="1.5"/>
+        <rect x="62" y="101" width="10" height="24" rx="4" fill="#1e3050" stroke="#60aaff" stroke-width="1.5"/>
+        <!-- Sepatu -->
+        <rect x="44" y="122" width="18" height="6" rx="3" fill="#2a4060" stroke="#4af0a0" stroke-width="1"/>
+        <rect x="58" y="122" width="18" height="6" rx="3" fill="#2a4060" stroke="#4af0a0" stroke-width="1"/>
+        <!-- Keringat / tanda stres -->
+        <text x="76" y="28" font-family="sans-serif" font-size="14" fill="#ffcc44" opacity="0.9">💦</text>
+      </g>
+
+      <!-- ═══ LAPTOP (kanan orang) ═══ -->
+      <g transform="translate(480, 55)">
+        <!-- Layar laptop -->
+        <rect x="0" y="0" width="110" height="72" rx="5" fill="#111a28" stroke="#60aaff" stroke-width="1.5"/>
+        <rect x="7" y="7" width="96" height="58" rx="2" fill="#0a1020"/>
+        <!-- Konten layar -->
+        <rect x="14" y="14" width="40" height="3" rx="1.5" fill="#ffcc44" opacity=".7"/>
+        <rect x="14" y="22" width="70" height="3" rx="1.5" fill="#4af0a0" opacity=".5"/>
+        <rect x="14" y="30" width="55" height="3" rx="1.5" fill="#4af0a0" opacity=".4"/>
+        <rect x="14" y="38" width="75" height="3" rx="1.5" fill="#60aaff" opacity=".5"/>
+        <rect x="14" y="46" width="60" height="3" rx="1.5" fill="#4af0a0" opacity=".4"/>
+        <!-- Webcam dot -->
+        <circle cx="55" cy="4" r="2" fill="#60aaff" opacity=".6"/>
+        <!-- Base laptop -->
+        <rect x="-5" y="72" width="120" height="7" rx="3" fill="#1e3050" stroke="#60aaff" stroke-width="1.5"/>
+        <!-- Keyboard hint -->
+        <rect x="10" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="22" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="34" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="46" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="58" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="70" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <rect x="82" y="74" width="8" height="3" rx="1" fill="#445577"/>
+        <text x="55" y="98" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#445577" letter-spacing="1">LAPTOP</text>
+      </g>
+
+      <!-- ═══ NOTIFIKASI MELAYANG ═══ -->
+      <!-- Notif 1 — WhatsApp -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0s" repeatCount="indefinite"/>
+        <rect x="30" y="158" width="140" height="34" rx="6" fill="#0f2030" stroke="#4af0a0" stroke-width="1.2"/>
+        <text x="44" y="171" font-family="VT323,monospace" font-size="13" fill="#4af0a0">💬 WhatsApp</text>
+        <text x="44" y="185" font-family="sans-serif" font-size="9" fill="#8899bb">Tolong balas segera ya!</text>
+        <circle cx="38" cy="168" r="4" fill="#4af0a0" opacity=".8"/>
+      </g>
+      <!-- Notif 2 — Email -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1s" repeatCount="indefinite"/>
+        <rect x="520" y="158" width="148" height="34" rx="6" fill="#0f2030" stroke="#60aaff" stroke-width="1.2"/>
+        <text x="534" y="171" font-family="VT323,monospace" font-size="13" fill="#60aaff">📧 Email Kantor</text>
+        <text x="534" y="185" font-family="sans-serif" font-size="9" fill="#8899bb">Meeting dalam 5 menit!</text>
+        <circle cx="528" cy="168" r="4" fill="#60aaff" opacity=".8"/>
+      </g>
+      <!-- Notif 3 — Deadline -->
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="2s" repeatCount="indefinite"/>
+        <rect x="270" y="175" width="155" height="34" rx="6" fill="#1a1400" stroke="#ffcc44" stroke-width="1.2"/>
+        <text x="284" y="188" font-family="VT323,monospace" font-size="13" fill="#ffcc44">⚠ Sistem</text>
+        <text x="284" y="202" font-family="sans-serif" font-size="9" fill="#8899bb">3 deadline terlewat hari ini</text>
+        <circle cx="278" cy="185" r="4" fill="#ffcc44" opacity=".8"/>
+      </g>
+
+      <!-- ═══ LABEL JUDUL ═══ -->
+      <text x="350" y="15" text-anchor="middle" font-family="VT323,monospace" font-size="15" fill="#4af0a0" letter-spacing="2" opacity="0.5">// KEHIDUPAN KERJA DIGITAL SEHARI-HARI //</text>
+    </svg>
+    <p class="ilustrasi-caption">// Ilustrasi: Pekerja modern dikepung notifikasi dari berbagai perangkat digital</p>
+
+    <div class="kicker">
+      &gt;_ TEKNOLOGI &amp; MASYARAKAT <span class="kicker-cursor"></span>
+    </div>
+
+    <h1>Paradoks Teknologi: Kenapa Makin Canggih, Kita Makin Sibuk?</h1>
+
+    <p class="lede">
+      Katanya teknologi diciptakan supaya hidup lebih santai. Tapi kenapa kita justru merasa 
+      lebih kewalahan dari sebelumnya? Ternyata ada penjelasan ilmiahnya.
+    </p>
+
+    <div class="meta">
+      <span>// 📅 April 2025</span>
+      <span>// ✍ Redaksi KBDI</span>
+      <span>// ⏱ ~7 menit baca</span>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════
+       PEMBUKA
+  ══════════════════ -->
+  <p>
+    Coba bayangkan ini. Di tahun 1930, seorang ekonom terkenal bernama John Maynard Keynes 
+    membuat prediksi yang cukup berani: ia bilang, pada tahun 2030, teknologi akan begitu 
+    maju sehingga manusia hanya perlu bekerja <strong>15 jam seminggu</strong>. Sisanya? 
+    Santai, liburan, menikmati hidup.
+  </p>
+
+  <p>
+    Kenyataannya? Kita sekarang bisa mengirim pesan ke siapa saja dalam hitungan detik, 
+    menyimpan semua dokumen di Cloud Drive, dan menghadiri rapat tanpa keluar rumah. Tapi bukannya 
+    lebih santai—kita justru <strong>lebih susah berhenti bekerja</strong>. Notifikasi tidak 
+    pernah berhenti. Email datang bahkan saat makan malam. Rapat online bisa dijadwalkan 
+    kapan saja karena "toh tidak perlu ke mana-mana."
+  </p>
+
+  <p>
+    Ini bukan nasib sial, bukan juga kebetulan. Ada sebuah pola yang sudah dikenali 
+    ilmuwan selama lebih dari 150 tahun—dan polanya selalu berulang setiap kali teknologi 
+    baru muncul.
+  </p>
+
+  <!-- PIXEL DIVIDER -->
+  <div class="px-divider" id="div1" aria-hidden="true"></div>
+
+
+  <!-- ══════════════════
+       ANALOGI MESIN CUCI
+  ══════════════════ -->
+  <div class="sec-label">Penjelasan Sederhana</div>
+  <h2>Bayangkan Mesin Cuci yang Membuat Orang Makin Sibuk Mencuci</h2>
+
+  <p>
+    Dulu, mencuci baju adalah pekerjaan berat yang butuh setengah hari penuh. Lalu mesin 
+    cuci ditemukan. Logikanya, sekarang kita punya banyak waktu luang, kan?
+  </p>
+
+  <p>
+    Yang terjadi justru sebaliknya. Karena mencuci jadi mudah dan cepat, <strong>standar 
+    kebersihan baju pun naik</strong>. Kalau dulu kaos yang dipakai dua hari masih oke, 
+    sekarang satu hari langsung masuk keranjang. Volume cucian malah melonjak. Mesin cuci 
+    tidak mengurangi waktu mencuci—ia mengubah ekspektasi kita tentang seberapa sering 
+    harus mencuci.
+  </p>
+
+  <p>
+    Hal yang persis sama terjadi di dunia kerja digital. Email membuat surat menjadi instan 
+    → volume pesan meledak. Rapat daring menghapus kebutuhan perjalanan → jumlah rapat 
+    per minggu malah bertambah. Setiap kemudahan menciptakan celah baru yang langsung 
+    terisi oleh tuntutan baru.
+  </p>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="tb-dot tb-r"></span>
+      <span class="tb-dot tb-y"></span>
+      <span class="tb-dot tb-g"></span>
+      <span class="tb-title">efisiensi.log</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">$</span> <span class="t-cmd">check --paradox jevons</span></div>
+      <div class="t-out">→ Teknologi lebih efisien = biaya turun</div>
+      <div class="t-out">→ Biaya turun = dipakai lebih sering</div>
+      <div class="t-out">→ Dipakai lebih sering = tuntutan naik</div>
+      <div class="t-warn">⚠ Hasil: total beban TIDAK berkurang</div>
+      <div class="t-dim"># Fenomena ini disebut "Rebound Effect"</div>
+      <div class="t-dim"># Pertama diamati oleh W.S. Jevons, 1865</div>
+    </div>
+  </div>
+
+  <!-- ILUSTRASI: Email dulu vs sekarang -->
+  <svg class="ilustrasi" viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" aria-label="Perbandingan surat fisik vs email digital">
+    <defs>
+      <filter id="glow2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- Background -->
+    <rect width="660" height="160" rx="8" fill="#0e1520"/>
+    <!-- Garis tengah pemisah -->
+    <line x1="330" y1="20" x2="330" y2="140" stroke="#445577" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="330" y="14" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#445577" letter-spacing="1">VS</text>
+
+    <!-- KIRI: Surat fisik dulu -->
+    <text x="165" y="30" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#60aaff" letter-spacing="1">📜 DULU: SURAT FISIK</text>
+    <!-- Amplop -->
+    <rect x="80" y="50" width="80" height="55" rx="4" fill="#1a2a40" stroke="#60aaff" stroke-width="1.5"/>
+    <polyline points="80,50 120,80 200,50" fill="none" stroke="#60aaff" stroke-width="1.5"/>
+    <line x1="80" y1="105" x2="115" y2="78" stroke="#60aaff" stroke-width="1" opacity="0.5"/>
+    <line x1="200" y1="105" x2="165" y2="78" stroke="#60aaff" stroke-width="1" opacity="0.5"/>
+    <!-- Perangko -->
+    <rect x="172" y="56" width="16" height="16" rx="2" fill="#1e3a50" stroke="#4af0a0" stroke-width="1"/>
+    <text x="180" y="67" text-anchor="middle" font-size="8" fill="#4af0a0">✉</text>
+    <!-- Keterangan -->
+    <text x="165" y="125" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#4af0a0">1 surat / hari</text>
+    <text x="165" y="140" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#445577">balasan: berhari-hari</text>
+
+    <!-- KANAN: Email sekarang -->
+    <text x="495" y="30" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#ffcc44" letter-spacing="1">📧 SEKARANG: EMAIL</text>
+    <!-- Stack email -->
+    <g filter="url(#glow2)">
+      <rect x="420" y="90" width="80" height="40" rx="3" fill="#1a1400" stroke="#ffcc44" stroke-width="1" opacity="0.5"/>
+      <rect x="418" y="82" width="80" height="40" rx="3" fill="#1a1a00" stroke="#ffcc44" stroke-width="1" opacity="0.7"/>
+      <rect x="416" y="74" width="80" height="40" rx="3" fill="#1a2000" stroke="#ffcc44" stroke-width="1" opacity="0.9"/>
+      <rect x="414" y="50" width="80" height="40" rx="3" fill="#111800" stroke="#ffcc44" stroke-width="1.5"/>
+      <!-- Icon email di atas -->
+      <text x="418" y="66" font-family="sans-serif" font-size="11" fill="#ffcc44" opacity="0.9">📧</text>
+      <rect x="432" y="57" width="32" height="2.5" rx="1" fill="#ffcc44" opacity=".6"/>
+      <rect x="432" y="63" width="50" height="2" rx="1" fill="#ffcc44" opacity=".35"/>
+    </g>
+    <!-- Badge jumlah email -->
+    <circle cx="500" cy="50" r="12" fill="#e53e3e"/>
+    <text x="500" y="55" text-anchor="middle" font-family="VT323,monospace" font-size="14" fill="white">121</text>
+    <!-- Keterangan -->
+    <text x="495" y="125" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#ffcc44">100+ email / hari</text>
+    <text x="495" y="140" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#445577">balasan: dalam menit</text>
+
+    <!-- Panah waktu di bawah -->
+    <line x1="60" y1="152" x2="600" y2="152" stroke="#4af0a0" stroke-width="0.5" opacity="0.3"/>
+    <text x="60" y="152" font-family="VT323,monospace" font-size="10" fill="#4af0a0" opacity="0.4">1950</text>
+    <text x="570" y="152" font-family="VT323,monospace" font-size="10" fill="#4af0a0" opacity="0.4">2025</text>
+    <polygon points="600,152 594,149 594,155" fill="#4af0a0" opacity="0.4"/>
+  </svg>
+  <p class="ilustrasi-caption">// Efisiensi tidak mengurangi volume — justru melipatgandakannya</p>
+
+  <div class="callout">
+    <span class="callout-ico">💡</span>
+    <div class="callout-label">// APA ITU "REBOUND EFFECT"?</div>
+    <p>
+      Sederhananya: ketika sesuatu jadi lebih mudah, kita tidak langsung santai—kita malah 
+      melakukannya <strong>lebih sering atau lebih banyak</strong>. Penghematan yang seharusnya 
+      didapat malah habis karena volume penggunaan naik. Ini berlaku untuk energi, waktu, 
+      maupun tenaga.
+    </p>
+  </div>
+
+
+  <!-- ══════════════════
+       DULU VS SEKARANG
+  ══════════════════ -->
+  <div class="px-divider" id="div2" aria-hidden="true"></div>
+
+  <div class="sec-label">Perbandingan Nyata</div>
+  <h2>Dulu vs. Sekarang: Apa yang Berubah?</h2>
+
+  <p>
+    Sebelum ada smartphone dan internet, ada batas alami antara waktu kerja dan waktu 
+    istirahat. Batas itu kini hampir tidak ada. Coba lihat perbandingannya:
+  </p>
+
+  <div class="compare">
+    <div class="compare-col then">
+      <div class="compare-head">📼 DULU (sebelum smartphone)</div>
+      <ul class="compare-list">
+        <li>Pulang kantor = selesai kerja</li>
+        <li>Surat dikirim, balasan ditunggu berhari-hari</li>
+        <li>Rapat perlu waktu dan tempat khusus</li>
+        <li>Dokumen tersimpan di lemari, tidak ke mana-mana</li>
+        <li>Bos tidak bisa menghubungi malam hari</li>
+      </ul>
+    </div>
+    <div class="compare-col now">
+      <div class="compare-head">💬 SEKARANG (era digital)</div>
+      <ul class="compare-list">
+        <li>Pekerjaan ikut ke kamar tidur lewat HP</li>
+        <li>Pesan masuk dan dibalas dalam menit</li>
+        <li>Rapat bisa kapan saja karena tinggal klik link</li>
+        <li>Semua file bisa diakses dari mana pun</li>
+        <li>Notifikasi muncul bahkan saat liburan</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>
+    Tidak ada yang salah dengan teknologi-teknologi itu sendiri. Masalahnya adalah: 
+    kemudahan yang mereka tawarkan mengubah <strong>ekspektasi orang lain terhadap kita</strong>. 
+    Karena sekarang kita <em>bisa</em> dihubungi kapan saja, muncullah anggapan bahwa 
+    kita <em>seharusnya</em> selalu siap merespons.
+  </p>
+
+
+  <!-- ══════════════════
+       DATA
+  ══════════════════ -->
+  <div class="px-divider" id="div3" aria-hidden="true"></div>
+
+  <div class="sec-label">Data Riset</div>
+  <h2>Bukan Sekadar Perasaan — Ini Sudah Diteliti</h2>
+
+  <p>
+    Gangguan digital di tempat kerja sudah diukur secara ilmiah. Hasilnya cukup mengejutkan.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-ico">🔔</span>
+      <div class="stat-num">77%</div>
+      <div class="stat-desc">karyawan merasa terganggu notifikasi saat bekerja</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-ico">⚡</span>
+      <div class="stat-num">160×</div>
+      <div class="stat-desc">rata-rata gangguan digital per minggu per orang</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-ico">😓</span>
+      <div class="stat-num">59%</div>
+      <div class="stat-desc">karyawan setuju alat digital menambah stres kerja mereka</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-ico">🤖</span>
+      <div class="stat-num">+12%</div>
+      <div class="stat-desc">kelelahan mental lebih tinggi pada pekerja yang banyak memantau AI</div>
+    </div>
+  </div>
+
+  <p class="src">// Sumber: Unily Digital Noise Impact Report; Fortune / Boston Consulting Group, 2026</p>
+
+  <p>
+    Artinya: dalam sehari kerja 8 jam, seseorang yang mendapat notifikasi setiap 15 menit 
+    akan <strong>terganggu konsentrasinya sekitar 32 kali</strong>. Bukan 32 detik yang 
+    terbuang—setiap kali fokus terpecah, otak butuh waktu untuk kembali ke tugas semula. 
+    Riset dari jurnal ilmiah memperkirakan setiap gangguan bisa "mencuri" hingga 
+    beberapa menit waktu fokus efektif.
+  </p>
+
+  <!-- Simulasi notifikasi -->
+  <div class="notif-window">
+    <div class="nw-bar">
+      <span class="nw-dot nw-r"></span>
+      <span class="nw-dot nw-y"></span>
+      <span class="nw-dot nw-g"></span>
+      <span class="nw-title">notifications — hari kerja biasa</span>
+    </div>
+    <div class="nw-body">
+      <div class="nw-item" style="--d:.1s">
+        <span class="nw-badge"></span>
+        <span class="nw-app">📧</span>
+        <div class="nw-info">
+          <div class="nw-appname">Email Kantor</div>
+          <div class="nw-msg">Mohon konfirmasi sebelum jam 12 siang — urgent</div>
+        </div>
+        <span class="nw-time">Baru</span>
+      </div>
+      <div class="nw-item" style="--d:.25s">
+        <span class="nw-badge"></span>
+        <span class="nw-app">💬</span>
+        <div class="nw-info">
+          <div class="nw-appname">WhatsApp Grup</div>
+          <div class="nw-msg">Pak, bisa bantu sekarang? Ada yang darurat</div>
+        </div>
+        <span class="nw-time">2 mnt</span>
+      </div>
+      <div class="nw-item" style="--d:.4s">
+        <span class="nw-badge"></span>
+        <span class="nw-app">📅</span>
+        <div class="nw-info">
+          <div class="nw-appname">Google Meet</div>
+          <div class="nw-msg">Rapat dimulai 5 menit lagi — silakan bergabung</div>
+        </div>
+        <span class="nw-time">4 mnt</span>
+      </div>
+      <div class="nw-item" style="--d:.55s">
+        <span class="nw-badge"></span>
+        <span class="nw-app">📲</span>
+        <div class="nw-info">
+          <div class="nw-appname">Slack</div>
+          <div class="nw-msg">@kamu: deadline dimajukan jadi besok pagi ya</div>
+        </div>
+        <span class="nw-time">6 mnt</span>
+      </div>
+      <div class="nw-item" style="--d:.7s">
+        <span class="nw-app">📊</span>
+        <div class="nw-info">
+          <div class="nw-appname">Trello</div>
+          <div class="nw-msg">4 tugas belum selesai dan sudah jatuh tempo</div>
+        </div>
+        <span class="nw-time">15 mnt</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════
+       OTAK & HP
+  ══════════════════ -->
+  <div class="px-divider" id="div4" aria-hidden="true"></div>
+
+  <div class="sec-label">Sains di Baliknya</div>
+  <h2>Kenapa Notifikasi Itu Melelahkan, Bukan Cuma Mengganggu?</h2>
+
+  <p>
+    Setiap kali HP kita berbunyi atau bergetar, otak kita melepaskan <strong>kortisol</strong>—
+    hormon yang keluar saat tubuh merasakan stres. Ini bukan kiasan. Sebuah riset sungguhan 
+    mengukur kadar kortisol dalam air liur orang-orang yang menerima pesan teks, dan hasilnya 
+    membuktikan: tubuh kita memang bereaksi secara biologis terhadap notifikasi, 
+    meski kita memilihnya untuk diabaikan.
+  </p>
+
+  <p>
+    Di sisi lain, aplikasi kita dirancang seperti <strong>mesin slot</strong>. Kita tidak 
+    pernah tahu notifikasi berikutnya akan berisi apa—pesan penting, pesan lucu, atau hal 
+    tidak relevan. Ketidakpastian inilah yang membuat kita terus terdorong mengecek HP, 
+    bahkan saat tidak ada bunyi apa pun.
+  </p>
+
+  <blockquote>
+    <p>
+      "Setiap notifikasi memaksa otak berganti fokus. Semakin sering berganti, 
+      semakin sulit kembali ke konsentrasi penuh."
+    </p>
+    <cite>— Steve Nicholls, Executive Connexions (People Management, 2024)</cite>
+  </blockquote>
+
+  <!-- ILUSTRASI: HP + otak + kortisol -->
+  <svg class="ilustrasi" viewBox="0 0 660 180" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi HP mengirim sinyal stres ke otak manusia">
+    <rect width="660" height="180" rx="8" fill="#0e1520"/>
+    <text x="330" y="18" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#4af0a0" letter-spacing="2" opacity="0.6">// CARA KERJA NOTIFIKASI DI OTAK //</text>
+
+    <!-- KIRI: Smartphone -->
+    <g transform="translate(60, 35)">
+      <rect x="0" y="0" width="70" height="120" rx="12" fill="#111a28" stroke="#4af0a0" stroke-width="2"/>
+      <rect x="6" y="12" width="58" height="88" rx="4" fill="#0a1020"/>
+      <!-- Screen konten -->
+      <rect x="12" y="18" width="46" height="6" rx="3" fill="#60aaff" opacity=".7"/>
+      <rect x="12" y="28" width="38" height="4" rx="2" fill="#4af0a0" opacity=".5"/>
+      <rect x="12" y="36" width="42" height="4" rx="2" fill="#4af0a0" opacity=".4"/>
+      <!-- Notif merah -->
+      <rect x="10" y="52" width="50" height="28" rx="4" fill="#1a0808" stroke="#ff4444" stroke-width="1.2"/>
+      <text x="35" y="63" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#ff4444">🔔 NOTIF!</text>
+      <text x="35" y="74" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#ff8888">Pesan baru masuk</text>
+      <!-- Home button -->
+      <circle cx="35" cy="108" r="6" fill="none" stroke="#4af0a0" stroke-width="1.5"/>
+      <!-- Speaker -->
+      <rect x="25" y="5" width="20" height="3" rx="1.5" fill="#4af0a0" opacity=".5"/>
+      <!-- Sinyal wifi -->
+      <text x="35" y="10" text-anchor="middle" font-size="8" fill="#4af0a0" opacity=".6">📶</text>
+      <text x="35" y="148" text-anchor="middle" font-family="VT323,monospace" font-size="12" fill="#4af0a0">SMARTPHONE</text>
+    </g>
+
+    <!-- PANAH + sinyal gelombang ke otak -->
+    <g>
+      <!-- Gelombang sinyal -->
+      <path d="M148 95 Q168 80 188 95 Q208 110 228 95 Q248 80 268 95 Q288 110 308 95" fill="none" stroke="#ff4444" stroke-width="1.5" opacity="0.7" stroke-dasharray="4,3">
+        <animate attributeName="stroke-dashoffset" values="0;-28" dur="1s" repeatCount="indefinite"/>
+      </path>
+      <!-- Panah -->
+      <polygon points="312,95 302,89 302,101" fill="#ff4444" opacity="0.8"/>
+      <!-- Label -->
+      <text x="228" y="76" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#ff4444" opacity="0.8">KORTISOL ↑</text>
+      <text x="228" y="115" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#445577">sinyal stres</text>
+    </g>
+
+    <!-- TENGAH: Otak manusia (ilustrasi sederhana) -->
+    <g transform="translate(310, 30)">
+      <!-- Bentuk otak kiri -->
+      <ellipse cx="32" cy="60" rx="30" ry="38" fill="#1a1040" stroke="#a855f7" stroke-width="1.5"/>
+      <!-- Belahan kanan -->
+      <ellipse cx="68" cy="60" rx="30" ry="38" fill="#1a1040" stroke="#a855f7" stroke-width="1.5"/>
+      <!-- Garis tengah -->
+      <line x1="50" y1="24" x2="50" y2="96" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+      <!-- Lipatan-lipatan otak -->
+      <path d="M20 45 Q35 38 42 48" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <path d="M18 60 Q30 52 38 62" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <path d="M22 74 Q36 68 40 78" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <path d="M58 42 Q70 36 80 46" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <path d="M62 58 Q73 52 82 62" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <path d="M60 74 Q72 68 80 78" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.6"/>
+      <!-- Kilat / stres di otak -->
+      <text x="50" y="68" text-anchor="middle" font-size="18" opacity="0.8">⚡</text>
+      <!-- Label -->
+      <text x="50" y="116" text-anchor="middle" font-family="VT323,monospace" font-size="12" fill="#a855f7">OTAK MANUSIA</text>
+      <!-- Keringat / stres -->
+      <text x="84" y="28" font-size="14" fill="#60aaff" opacity="0.8">😰</text>
+    </g>
+
+    <!-- KANAN: Akibat -->
+    <g transform="translate(460, 35)">
+      <!-- Panah dari otak ke akibat -->
+      <polygon points="0,60 12,54 12,66" fill="#ffcc44" opacity="0.8"/>
+      <line x1="12" y1="60" x2="36" y2="60" stroke="#ffcc44" stroke-width="1.5" opacity="0.7"/>
+      <!-- Box akibat 1 -->
+      <rect x="36" y="20" width="130" height="28" rx="4" fill="#1a1400" stroke="#ffcc44" stroke-width="1.2"/>
+      <text x="101" y="31" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#ffcc44">Fokus terputus</text>
+      <text x="101" y="43" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8899bb">butuh menit untuk kembali</text>
+      <!-- Box akibat 2 -->
+      <rect x="36" y="56" width="130" height="28" rx="4" fill="#180a0a" stroke="#ff4444" stroke-width="1.2"/>
+      <text x="101" y="67" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#ff4444">Kortisol naik</text>
+      <text x="101" y="79" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8899bb">hormon stres meningkat</text>
+      <!-- Box akibat 3 -->
+      <rect x="36" y="92" width="130" height="28" rx="4" fill="#0a0a18" stroke="#60aaff" stroke-width="1.2"/>
+      <text x="101" y="103" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#60aaff">Dopamin terpancing</text>
+      <text x="101" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8899bb">efek "mesin slot" digital</text>
+    </g>
+  </svg>
+  <p class="ilustrasi-caption">// Setiap notifikasi memicu respons biologis — bukan sekadar gangguan sepele</p>
+
+  <div class="callout">
+    <span class="callout-ico">🔬</span>
+    <div class="callout-label">// RISET: Nature Portfolio, 2022</div>
+    <p>
+      Sebuah studi ilmiah yang diterbitkan di jurnal bergengsi <em>npj Mental Health Research</em> 
+      membuktikan: orang yang membatasi waktu layar rekreasional hingga di bawah 3 jam per 
+      minggu mengalami peningkatan kesejahteraan yang signifikan—termasuk penurunan kadar 
+      hormon stres yang bisa diukur dari sampel air liur.
+    </p>
+  </div>
+
+
+  <!-- ══════════════════
+       ERA AI
+  ══════════════════ -->
+  <div class="px-divider" id="div5" aria-hidden="true"></div>
+
+  <div class="sec-label">Perkembangan Terbaru</div>
+  <h2>Lalu Datanglah AI — dan Paradoksnya Makin Dalam</h2>
+
+  <p>
+    Kecerdasan buatan (AI) generatif seperti ChatGPT dan sejenisnya menjanjikan hal yang 
+    sama: kerjaan lebih cepat selesai, lebih banyak waktu luang. Tapi riset terbaru 
+    dari UC Berkeley yang dikutip majalah Fortune (2026) menemukan sesuatu yang menarik: 
+    para pekerja yang menggunakan AI memang merasa pekerjaannya lebih lancar—tapi 
+    sekaligus <strong>merasa lebih sibuk dan lebih sulit benar-benar berhenti.</strong>
+  </p>
+
+  <p>
+    Studi dari Boston Consulting Group menambahkan: orang yang tugasnya banyak 
+    mengawasi beberapa alat AI sekaligus mengalami kelelahan otak yang lebih parah—
+    sampai penelitinya menyebut kondisi ini <em>"AI brain fry"</em>. Mereka yang lebih 
+    aktif mengawasi output AI mengalami 12% lebih banyak kelelahan mental dibanding 
+    rekan kerja yang memberi AI lebih banyak kepercayaan untuk bekerja mandiri.
+  </p>
+
+  <p>
+    Intinya: AI membuat kita bisa mengerjakan lebih banyak hal → sehingga kita 
+    <em>mengerjakan lebih banyak hal</em> → sehingga kita tetap sama sibuknya, atau 
+    bahkan lebih sibuk. Paradoks berulang lagi.
+  </p>
+
+  <!-- ILUSTRASI: Lingkaran paradoks teknologi -->
+  <svg class="ilustrasi" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi lingkaran paradoks teknologi yang terus berulang">
+    <rect width="660" height="200" rx="8" fill="#0e1520"/>
+    <text x="330" y="18" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#4af0a0" letter-spacing="2" opacity="0.6">// LINGKARAN PARADOKS //</text>
+
+    <!-- Lingkaran panah utama -->
+    <path d="M 330 100 m -120 0 a 120 90 0 1 1 240 0" fill="none" stroke="#4af0a0" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.35"/>
+    <path d="M 330 100 m 120 0 a 120 90 0 1 1 -240 0" fill="none" stroke="#4af0a0" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.35"/>
+
+    <!-- Node 1 — TEKNOLOGI BARU (atas kiri) -->
+    <g transform="translate(90, 45)">
+      <rect x="0" y="0" width="130" height="52" rx="6" fill="#0f2030" stroke="#60aaff" stroke-width="1.5"/>
+      <!-- Ikon komputer mini -->
+      <rect x="10" y="8" width="30" height="22" rx="3" fill="#111a28" stroke="#60aaff" stroke-width="1"/>
+      <rect x="13" y="11" width="24" height="14" rx="1" fill="#0a1020"/>
+      <rect x="14" y="13" width="12" height="2" rx="1" fill="#60aaff" opacity=".6"/>
+      <rect x="14" y="17" width="18" height="2" rx="1" fill="#4af0a0" opacity=".5"/>
+      <rect x="21" y="30" width="8" height="4" rx="1" fill="none" stroke="#60aaff" stroke-width="1"/>
+      <rect x="16" y="34" width="18" height="2" rx="1" fill="none" stroke="#60aaff" stroke-width="1"/>
+      <text x="95" y="22" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#60aaff">Teknologi</text>
+      <text x="95" y="36" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#60aaff">Baru</text>
+      <text x="95" y="48" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#445577">lebih cepat, lebih mudah</text>
+    </g>
+
+    <!-- Panah 1 → 2 -->
+    <path d="M 255 72 Q 330 50 405 72" fill="none" stroke="#4af0a0" stroke-width="1.5" marker-end="url(#arr)" opacity="0.7"/>
+    <polygon points="405,72 395,66 393,78" fill="#4af0a0" opacity="0.7"/>
+    <text x="330" y="52" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#4af0a0" opacity="0.7">ekspektasi naik</text>
+
+    <!-- Node 2 — BEBAN BERTAMBAH (atas kanan) -->
+    <g transform="translate(440, 45)">
+      <rect x="0" y="0" width="130" height="52" rx="6" fill="#1a0808" stroke="#ff4444" stroke-width="1.5"/>
+      <!-- Ikon HP dengan notif -->
+      <rect x="10" y="6" width="22" height="38" rx="5" fill="#111a28" stroke="#ff4444" stroke-width="1"/>
+      <rect x="13" y="12" width="16" height="22" rx="2" fill="#0a1020"/>
+      <circle cx="21" cy="9" r="2" fill="none" stroke="#ff4444" stroke-width="1"/>
+      <rect x="14" y="14" width="8" height="2" rx="1" fill="#ff4444" opacity=".7"/>
+      <rect x="14" y="18" width="12" height="2" rx="1" fill="#ff4444" opacity=".5"/>
+      <rect x="14" y="22" width="10" height="2" rx="1" fill="#ff4444" opacity=".4"/>
+      <circle cx="30" cy="8" r="6" fill="#e53e3e"/>
+      <text x="30" y="12" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="white">9+</text>
+      <text x="88" y="22" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#ff4444">Beban</text>
+      <text x="88" y="36" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#ff4444">Bertambah</text>
+      <text x="88" y="48" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#445577">tuntutan makin tinggi</text>
+    </g>
+
+    <!-- Panah 2 → 3 -->
+    <path d="M 505 97 Q 520 130 490 152" fill="none" stroke="#ffcc44" stroke-width="1.5" opacity="0.7"/>
+    <polygon points="490,152 496,141 483,143" fill="#ffcc44" opacity="0.7"/>
+    <text x="540" y="132" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#ffcc44" opacity="0.7">kelelahan</text>
+
+    <!-- Node 3 — MANUSIA LELAH (bawah tengah) -->
+    <g transform="translate(240, 130)">
+      <rect x="0" y="0" width="180" height="52" rx="6" fill="#100a1a" stroke="#a855f7" stroke-width="1.5"/>
+      <!-- Ikon orang kelelahan -->
+      <circle cx="20" cy="16" r="10" fill="#1a1040" stroke="#a855f7" stroke-width="1.2"/>
+      <circle cx="16" cy="13" r="1.5" fill="#a855f7"/>
+      <circle cx="24" cy="13" r="1.5" fill="#a855f7"/>
+      <!-- Mata lelah / setengah tertutup -->
+      <line x1="14" y1="13" x2="18" y2="13" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="22" y1="13" x2="26" y2="13" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Mulut murung -->
+      <path d="M 16 21 Q 20 18 24 21" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- ZZZ tidur -->
+      <text x="32" y="12" font-family="VT323,monospace" font-size="11" fill="#a855f7" opacity="0.7">Zzz</text>
+      <text x="100" y="22" text-anchor="middle" font-family="VT323,monospace" font-size="13" fill="#a855f7">Manusia Kelelahan</text>
+      <text x="100" y="36" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#445577">stres, burnout, sulit istirahat</text>
+      <text x="100" y="48" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#445577">→ butuh teknologi baru lagi</text>
+    </g>
+
+    <!-- Panah 3 → 1 (kembali) -->
+    <path d="M 244 152 Q 175 135 186 97" fill="none" stroke="#60aaff" stroke-width="1.5" opacity="0.7"/>
+    <polygon points="186,97 180,108 193,107" fill="#60aaff" opacity="0.7"/>
+    <text x="162" y="130" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#60aaff" opacity="0.7">cari solusi baru</text>
+
+    <!-- Label tengah -->
+    <text x="330" y="110" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#4af0a0" opacity="0.25">∞</text>
+    <text x="330" y="125" text-anchor="middle" font-family="VT323,monospace" font-size="10" fill="#4af0a0" opacity="0.3">paradoks</text>
+  </svg>
+  <p class="ilustrasi-caption">// Paradoks teknologi berulang: solusi baru → tuntutan baru → kelelahan baru → butuh solusi baru</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <span class="cc-ico">⚙️</span>
+      <div class="cc-title">Paradoks Jevons</div>
+      <p class="cc-desc">Makin efisien = makin sering dipakai = beban tidak berkurang.</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-ico">💻</span>
+      <div class="cc-title">Paradoks Solow</div>
+      <p class="cc-desc">Investasi teknologi besar-besaran tidak selalu meningkatkan produktivitas secara keseluruhan.</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-ico">🔄</span>
+      <div class="cc-title">Rebound Effect</div>
+      <p class="cc-desc">Kapasitas baru yang tersedia langsung terisi oleh tuntutan dan ekspektasi baru.</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-ico">📡</span>
+      <div class="cc-title">Always-On</div>
+      <p class="cc-desc">Koneksi tanpa henti membuat batas antara kerja dan istirahat semakin kabur.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════
+       PENUTUP
+  ══════════════════ -->
+  <div class="closing">
+    <div class="sec-label">Penutup</div>
+    <h2>Jadi, Salah Teknologinya?</h2>
+
+    <p>
+      Tidak sesederhana itu. Teknologi bukan musuh. Masalahnya ada pada cara kita—sebagai 
+      individu, organisasi, dan masyarakat—dalam mengatur dan menyikapi teknologi tersebut.
+    </p>
+
+    <p>
+      Efisiensi teknis (seberapa cepat sebuah alat bisa bekerja) dan efisiensi manusiawi 
+      (apakah hidup kita benar-benar lebih baik) adalah dua hal yang berbeda. Yang pertama 
+      tidak otomatis menghasilkan yang kedua.
+    </p>
+
+    <p>
+      Pertanyaan yang lebih penting bukan <em>"apakah teknologi ini canggih?"</em> tapi 
+      <em>"teknologi ini efisien untuk siapa, dan apa harganya bagi kesejahteraan kita?"</em> 
+      Selama pertanyaan itu tidak dijawab dengan serius, kita akan terus hidup dalam ironi 
+      yang sama: semakin hebat alat yang kita ciptakan untuk bersantai, semakin lelah kita 
+      dibuatnya.
+    </p>
+
+    <blockquote>
+      <p>
+        "Manusia tidak diciptakan untuk melayani teknologi. Teknologilah yang seharusnya 
+        melayani manusia—termasuk melayani haknya untuk benar-benar beristirahat."
+      </p>
+      <cite>— Redaksi KBDI</cite>
+    </blockquote>
+  </div>
+
+
+  <!-- ══════════════════
+       REFERENSI
+  ══════════════════ -->
+  <div class="references">
+    <div class="ref-title">// REFERENSI &amp; SUMBER</div>
+    <ol>
+      <li>Duperrin, B. (2025). <em>Are you familiar with the Jevons paradox at work?</em> <a href="https://www.duperrin.com/english/2025/08/20/jevons-paradox/" target="_blank">duperrin.com</a></li>
+      <li>Wikipedia. <em>Jevons paradox.</em> <a href="https://en.wikipedia.org/wiki/Jevons_paradox" target="_blank">en.wikipedia.org</a></li>
+      <li>Wikipedia. <em>Productivity paradox.</em> <a href="https://en.wikipedia.org/wiki/Productivity_paradox" target="_blank">en.wikipedia.org</a></li>
+      <li>Fortune. (2026, Maret). <em>The AI productivity paradox: More work, not less.</em> <a href="https://fortune.com/2026/03/10/ai-productivity-workers-workday-efficiency/" target="_blank">fortune.com</a></li>
+      <li>People Management / Unily. (2024). <em>Over three quarters of employees distracted by notifications.</em> <a href="https://www.peoplemanagement.co.uk/article/1878015" target="_blank">peoplemanagement.co.uk</a></li>
+      <li>Heinrich, M. et al. (2022). <em>Effects of limiting digital screen use on well-being, mood, and biomarkers of stress.</em> npj Mental Health Research, Nature Portfolio. <a href="https://www.nature.com/articles/s44184-022-00015-6" target="_blank">nature.com</a></li>
+      <li>Baum, C. et al. (2022). <em>Effects of task interruptions caused by notifications on strain.</em> PMC. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10244611/" target="_blank">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>Upshaw, J.D. et al. (2022). <em>The hidden cost of a smartphone: notifications on cognitive control.</em> PLOS ONE via PMC. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9671478/" target="_blank">pmc.ncbi.nlm.nih.gov</a></li>
+      <li>Keynes, J.M. (1930). <em>Economic Possibilities for Our Grandchildren.</em> Essays in Persuasion.</li>
+    </ol>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+  /* ═══ PIXEL DIVIDER BUILDER ═══ */
+  ['div1','div2','div3','div4','div5'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const total = Math.floor((el.parentElement.offsetWidth || 700) / 11);
+    for (let i = 0; i < total; i++) {
+      const s = document.createElement('span');
+      const roll = Math.random();
+      s.style.setProperty('--d', (i * 0.012) + 's');
+      s.style.setProperty('--op', roll > 0.6 ? '1' : roll > 0.35 ? '0.4' : '0.15');
+      el.appendChild(s);
+    }
+  });
+
+  /* ═══ KBDI HEADER / FOOTER ═══ */
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>

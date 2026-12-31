@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Krisis Rudal Kuba, Ketika Dunia di Ambang Perang Nuklir | KBDI</title>
+  <link rel="icon" href="https://edukbdi.github.io/logo_KBDI/kbdi_trans.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+  <style>
+  /* ===================== VARIABLES ===================== */
+  :root {
+    --bg:        #0d0d0d;
+    --bg2:       #111111;
+    --surface:   #141414;
+    --surface2:  #1a1a1a;
+    --border:    rgba(139,26,26,.18);
+    --accent:    #8b1a1a;
+    --accent2:   #c0392b;
+    --text:      #e2e8f0;
+    --text-muted:#94a3b8;
+    --text-faint:#64748b;
+    --card-shadow:0 4px 24px rgba(0,0,0,.5);
+  }
+  html.light {
+    --bg:        #f4eeec;
+    --bg2:       #ebe4e1;
+    --surface:   #ffffff;
+    --surface2:  #f4ecea;
+    --border:    rgba(139,26,26,.12);
+    --accent:    #8b1a1a;
+    --accent2:   #b52020;
+    --text:      #1a0808;
+    --text-muted:#4a3030;
+    --text-faint:#7a5050;
+    --card-shadow:0 4px 24px rgba(80,10,10,.1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    transition:background .3s,color .3s;
+    overflow-x:hidden;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    background:#0a1628;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  /* Paksa hero selalu gelap */
+  .hero{
+    --text:#e2e8f0;
+    --text-muted:#94a3b8;
+    --text-faint:#64748b;
+    --accent2:#c0392b;
+  }
+  .hero .hero-eyebrow { color:#c0392b; }
+  .hero .hero-title   { color:#e2e8f0; }
+  .hero .hero-title span { color:#c0392b; }
+  .hero .hero-subtitle { color:#94a3b8; }
+  .hero .hero-meta-item { color:#64748b; }
+  .hero .hero-tag { color:#c0392b; border-color:rgba(192,57,43,.35); }
+
+  #heroMap{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+  #heroMap svg{ width:100%;height:100%; }
+
+  /* SVG kelas peta — tidak pakai var() di presentation attr */
+  .sea-bg         { fill:#0a1628; }
+  .country-land   { fill:#1a2a3a; stroke:#243448; stroke-width:.5; }
+  .cuba-land      { fill:rgba(74,124,89,.4); stroke:#4a7c59; stroke-width:1.5; }
+  .graticule-line { fill:none; stroke:rgba(74,124,89,.1); stroke-width:.4; }
+  .ship-shape     { fill:#6b8fa3; }
+  .plane-shape    { fill:#c8d8e8; }
+  .blockade-ring  { fill:none; stroke:rgba(55,175,255,.65); stroke-width:2; stroke-dasharray:none; }
+
+  .map-lbl-major  { fill:#6a9a70; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:700; letter-spacing:.12em; }
+  .map-lbl-minor  { fill:#4a6a78; font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.06em; }
+  .map-grid-lbl   { fill:rgba(74,124,89,.45); font-family:'DM Sans',sans-serif; font-size:8px; }
+  .map-scanline   { fill:none; stroke:rgba(74,124,89,.06); stroke-width:.5; }
+  .havana-dot     { fill:#4a7c59; }
+
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(105deg,rgba(8,12,20,.9) 0%,rgba(8,12,20,.55) 52%,rgba(8,12,20,.08) 100%);
+    z-index:1;
+  }
+  .hero-overlay-btm{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:48%;
+    background:linear-gradient(to top,rgba(8,12,20,.96) 0%,transparent 100%);
+    z-index:1;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:3;
+    padding:5rem 5% 4.5rem;
+    max-width:700px;
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'DM Sans',sans-serif;
+    font-size:.72rem;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent2);
+    margin-bottom:1.2rem;
+    opacity:0;animation:fadeUp .7s .1s forwards;
+  }
+  .hero-eyebrow::before{
+    content:'';display:inline-block;
+    width:28px;height:2px;
+    background:#c0392b;border-radius:2px;
+  }
+
+  .hero-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3.2rem,10vw,6.5rem);
+    line-height:.92;letter-spacing:.01em;
+    color:#e2e8f0;
+    margin-bottom:.6rem;
+    opacity:0;animation:fadeUp .8s .2s forwards;
+  }
+  .hero-title span{color:#c0392b;}
+
+  .hero-subtitle{
+    font-family:'Source Serif 4',serif;
+    font-size:clamp(1rem,2.5vw,1.2rem);
+    font-weight:300;font-style:italic;
+    color:#94a3b8;
+    max-width:530px;
+    margin-bottom:2.2rem;
+    opacity:0;animation:fadeUp .8s .35s forwards;
+  }
+
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;
+    opacity:0;animation:fadeUp .7s .5s forwards;
+  }
+  .hero-meta-item{
+    font-size:.78rem;color:#64748b;
+    display:flex;align-items:center;gap:6px;
+  }
+  .hero-tag{
+    display:inline-block;
+    padding:4px 12px;
+    border:1px solid rgba(192,57,43,.4);
+    border-radius:20px;
+    font-size:.72rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:#c0392b;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ===================== STAT BAND ===================== */
+  .stat-band{
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:2rem 5%;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1.5rem;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .stat-item{text-align:center;}
+  .stat-number{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--accent2);
+    display:block;line-height:1;
+    margin-bottom:.3rem;
+  }
+  .stat-label{
+    font-size:.7rem;color:var(--text-faint);
+    text-transform:uppercase;letter-spacing:.06em;line-height:1.4;
+  }
+
+  /* ===================== ARTIKEL ===================== */
+  .article-wrap{
+    max-width:780px;margin:0 auto;padding:0 20px;
+  }
+  .article-body{padding:3rem 0 5rem;}
+
+  .section-heading{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    letter-spacing:.02em;color:var(--text);
+    margin:3.5rem 0 1.2rem;
+    padding-left:14px;
+    border-left:3px solid var(--accent);
+    line-height:1.1;
+  }
+
+  .article-body p{
+    font-family:'Source Serif 4',serif;
+    font-size:clamp(.95rem,2.2vw,1.06rem);
+    line-height:1.88;color:var(--text);
+    margin-bottom:1.4rem;
+  }
+  .article-body strong{color:var(--accent2);font-weight:600;}
+  .article-body em{color:var(--text-muted);}
+
+  .pull-quote{
+    border-left:3px solid var(--accent);
+    padding:1.3rem 1.5rem;
+    margin:2.5rem 0;
+    background:var(--surface);
+    border-radius:0 8px 8px 0;
+    position:relative;
+  }
+  .pull-quote::before{
+    content:'"';
+    font-family:'Source Serif 4',serif;
+    font-size:4.5rem;
+    color:var(--accent);
+    opacity:.15;
+    position:absolute;
+    top:-8px;left:10px;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-quote p{
+    font-family:'Source Serif 4',serif;
+    font-size:clamp(1rem,2.2vw,1.1rem);
+    font-style:italic;font-weight:300;
+    color:var(--text-muted);
+    margin:0 0 .5rem !important;
+    line-height:1.75;
+  }
+  .pull-quote cite{
+    font-family:'DM Sans',sans-serif;
+    font-size:.78rem;color:var(--text-faint);
+    font-style:normal;
+  }
+
+  /* Ilustrasi blok */
+  .illus-wrap{
+    margin:2.5rem -20px;
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  .illus-label{
+    font-family:'DM Sans',sans-serif;
+    font-size:.71rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-faint);text-align:center;
+    padding:.7rem 1rem;
+    background:var(--surface2);
+    border-bottom:1px solid var(--border);
+  }
+  .illus-wrap svg{display:block;width:100%;height:auto;}
+
+  /* SOURCES */
+  .sources{
+    margin:3rem 0 2rem;
+    padding:1.5rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+  }
+  .sources h3{
+    font-family:'DM Sans',sans-serif;font-size:.82rem;
+    font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent2);margin-bottom:.9rem;
+  }
+  .sources ol{padding-left:1.2rem;}
+  .sources li{
+    font-family:'DM Sans',sans-serif;font-size:.8rem;
+    color:var(--text-muted);margin-bottom:.45rem;line-height:1.5;
+  }
+  .sources a{color:var(--accent2);text-decoration:none;}
+  .sources a:hover{text-decoration:underline;}
+
+  /* REVEAL */
+  .reveal{
+    opacity:0;transform:translateY(20px);
+    transition:opacity .65s ease,transform .65s ease;
+  }
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ===================== SVG CSS KELAS ===================== */
+
+  /* -- Timeline -- */
+  .tl-panel-bg   { fill:#0c0c0c; }
+  .tl-border     { fill:none; stroke:#2a0808; stroke-width:1; }
+  .tl-line       { stroke:#3a0a0a; stroke-width:2; fill:none; }
+  .tl-connector  { stroke:#2a0808; stroke-width:.5; stroke-dasharray:2,4; fill:none; }
+  .tl-dot        { fill:#8b1a1a; stroke:#c0392b; stroke-width:1.5; }
+  .tl-dot-crit   { fill:#c0392b; stroke:#ff5555; stroke-width:2; }
+  .tl-glow-1     { fill:#c0392b; opacity:.12; }
+  .tl-glow-2     { fill:#c0392b; opacity:.22; }
+  .tl-date       { fill:#64748b; font-family:'DM Sans',sans-serif; font-size:10px; font-weight:600; letter-spacing:.04em; }
+  .tl-date-crit  { fill:#cc3333; font-family:'DM Sans',sans-serif; font-size:10px; font-weight:700; letter-spacing:.04em; }
+  .tl-title      { fill:#d0d8e0; font-family:'DM Sans',sans-serif; font-size:11.5px; font-weight:600; }
+  .tl-title-crit { fill:#ff6666; font-family:'DM Sans',sans-serif; font-size:12.5px; font-weight:700; }
+  .tl-desc       { fill:#7a8898; font-family:'Source Serif 4',serif; font-size:12px; }
+  .tl-badge-bg   { fill:rgba(139,26,26,.25); stroke:rgba(192,57,43,.5); stroke-width:1; }
+  .tl-badge-txt  { fill:#ff6666; font-family:'DM Sans',sans-serif; font-size:8.5px; font-weight:700; letter-spacing:.1em; }
+  .tl-row-crit   { fill:rgba(139,26,26,.08); stroke:rgba(192,57,43,.2); stroke-width:.5; }
+
+  /* -- Submarine -- */
+  .water-bg    { fill:url(#waterGrad); }
+  .sub-hull    { fill:#253545; stroke:#35516a; stroke-width:1.5; }
+  .sub-sail    { fill:#1a2a3a; stroke:#2a4060; stroke-width:1; }
+  .sub-detail  { fill:none; stroke:#2f4a60; stroke-width:.8; }
+  .sub-dark    { fill:#0e1e2e; }
+  .periscope   { stroke:#3a5070; stroke-width:1.5; fill:none; }
+  .dc-body     { fill:#7a7060; stroke:#9a9070; stroke-width:1; }
+  .dc-cap      { fill:#636050; stroke:none; }
+  .shock-ring  { fill:none; stroke:rgba(160,200,240,.55); stroke-width:1.8; }
+  .lightshaft  { fill:url(#lightGrad); }
+  .lightshaft2 { fill:url(#lightGrad2); }
+  .surf-line   { stroke:rgba(80,140,200,.2); stroke-width:1; fill:none; }
+  .surf-ship   { fill:#253545; stroke:#35516a; stroke-width:1; }
+  .bubble-dot  { fill:rgba(130,185,235,.38); }
+  .wlabel      { fill:#4a6070; font-family:'DM Sans',sans-serif; font-size:9.5px; letter-spacing:.06em; }
+  .nuke-badge  { fill:rgba(139,26,26,.25); stroke:rgba(192,57,43,.45); stroke-width:1; }
+  .nuke-txt    { fill:#cc3333; font-family:'DM Sans',sans-serif; font-size:8.5px; font-weight:700; letter-spacing:.08em; }
+
+  /* -- DEFCON Panel -- */
+  .df-panel    { fill:#080a08; }
+  .df-headbg   { fill:#09120a; }
+  .df-headtxt  { fill:#4a7c59; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:700; letter-spacing:.2em; }
+  .df-border   { fill:none; stroke:#142014; stroke-width:1; }
+  .df-rowbg    { fill:#0b0b0b; stroke:#111; stroke-width:.5; }
+  .df-active   { fill:rgba(139,26,26,.2); stroke:rgba(180,30,30,.45); stroke-width:1; }
+  .df-led-off  { fill:#150808; }
+  .df-led-on   { fill:#cc1111; }
+  .df-ring-off { fill:none; stroke:#2a1010; stroke-width:1; }
+  .df-ring-on  { fill:none; stroke:#660000; stroke-width:1.5; }
+  .df-glow     { fill:rgba(204,17,17,.2); }
+  .df-lbl      { fill:#3d4a55; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:.07em; }
+  .df-lbl-on   { fill:#cdd8e0; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:.07em; }
+  .df-desc     { fill:#2a3540; font-family:'DM Sans',sans-serif; font-size:9.5px; }
+  .df-desc-on  { fill:#7a9aaa; font-family:'DM Sans',sans-serif; font-size:9.5px; }
+  .df-status   { fill:#ff4444; font-family:'DM Sans',sans-serif; font-size:9.5px; font-weight:700; letter-spacing:.12em; }
+  .df-date     { fill:#3a4a55; font-family:'DM Sans',sans-serif; font-size:9px; }
+  .g-bg        { fill:#06090a; stroke:#0f1e10; stroke-width:.5; }
+  .g-s5        { fill:#0d200d; stroke:none; }
+  .g-s4        { fill:#182810; stroke:none; }
+  .g-s3        { fill:#1e2808; stroke:none; }
+  .g-s2-act    { fill:#5a1212; stroke:none; }
+  .g-s1        { fill:#200808; stroke:none; }
+  .g-needle    { stroke:#ff4444; stroke-width:2.5; stroke-linecap:round; fill:none; }
+  .g-pivot     { fill:#ff4444; }
+  .g-tklbl     { fill:#1e3820; font-family:'DM Sans',sans-serif; font-size:8px; font-weight:600; }
+  .g-tklbl-on  { fill:#ff8888; font-family:'DM Sans',sans-serif; font-size:8px; font-weight:700; }
+  .divline     { stroke:#101e12; stroke-width:.5; fill:none; }
+  .bolt        { fill:#080e08; stroke:#0f200f; stroke-width:.8; }
+  .df-sub-head { fill:#2a4a2a; font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.1em; }
+
+  /* -- Animasi -- */
+  @keyframes ledBlink {
+    0%,100% { opacity:1; }
+    50%      { opacity:.45; }
+  }
+  .df-led-on { animation:ledBlink 1.5s ease-in-out infinite; }
+  .df-glow   { animation:ledBlink 1.5s ease-in-out infinite; }
+
+  @keyframes shockExpand {
+    0%   { transform:scale(0); opacity:.75; }
+    100% { transform:scale(1); opacity:0; }
+  }
+  .shock-g {
+    transform-box:fill-box;
+    transform-origin:50% 50%;
+  }
+  .sa { animation:shockExpand 2s ease-out infinite; }
+  .sb { animation:shockExpand 2s ease-out .55s infinite; }
+  .sc { animation:shockExpand 2s ease-out 1.15s infinite; }
+  .sd { animation:shockExpand 2s ease-out .8s infinite; }
+
+  @keyframes bubbleRise {
+    0%   { transform:translateY(0) scale(1); opacity:.4; }
+    100% { transform:translateY(-62px) scale(.5); opacity:0; }
+  }
+  .bub { transform-box:fill-box; transform-origin:center bottom; }
+  .b1 { animation:bubbleRise 3.2s ease-in infinite; }
+  .b2 { animation:bubbleRise 3.2s ease-in .85s infinite; }
+  .b3 { animation:bubbleRise 3.2s ease-in 1.7s infinite; }
+  .b4 { animation:bubbleRise 4.2s ease-in .35s infinite; }
+
+  @keyframes needleGlow {
+    0%,100% { filter:drop-shadow(0 0 3px rgba(255,68,68,.6)); }
+    50%      { filter:drop-shadow(0 0 8px rgba(255,68,68,.9)); }
+  }
+  .g-needle { animation:needleGlow 1.5s ease-in-out infinite; }
+
+  /* ===================== LIGHT MODE SVG OVERRIDES ===================== */
+
+  /* ── Light mode Hero ── */
+  html.light .hero {
+    background: linear-gradient(150deg, #f0ebe4 0%, #f8f4ee 50%, #ece6de 100%);
+  }
+  html.light .hero-overlay {
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgba(248,244,238,0) 55%),
+      radial-gradient(ellipse 80% 70% at 15% 78%, rgba(248,244,238,0.88) 0%, transparent 62%);
+  }
+  html.light .hero-overlay-btm {
+    background: linear-gradient(to top, var(--bg) 0%, rgba(248,244,238,0) 100%);
+  }
+  /* Teks hero di light mode */
+  html.light .hero-title   { color: #1a0808; }
+  html.light .hero-title span { color: #8b1a1a; }
+  html.light .hero-subtitle { color: #5a3a2a; }
+  html.light .hero-eyebrow  { color: #8b1a1a; }
+  html.light .hero-eyebrow::before { background: #8b1a1a; }
+  html.light .hero-meta-item { color: #7a5040; }
+  html.light .hero-tag { color: #8b1a1a; border-color: rgba(139,26,26,.3); }
+
+  /* ── Light mode: warna SVG peta (hero map) ── */
+  html.light .sea-bg       { fill: #c0d4e8; }
+  html.light .country-land { fill: #a8b8a2; stroke: #7a9478; stroke-width:.6; }
+  html.light .cuba-land    { fill: rgba(55,105,68,.7); stroke: #2a6040; stroke-width:1.8; }
+  html.light .graticule-line { stroke: rgba(50,90,60,.1); }
+  html.light .ship-shape   { fill: #1a3a60; }
+  html.light .plane-shape  { fill: #1a3258; }
+  html.light .blockade-ring { stroke: rgba(10,80,185,.75); }
+  html.light .map-lbl-major { fill: #1a5030; }
+  html.light .map-lbl-minor { fill: #1a3a50; }
+  html.light .map-grid-lbl  { fill: rgba(30,70,50,.5); }
+  html.light .havana-dot   { fill: #1a5030; }
+
+  /* — Timeline — */
+  html.light .tl-panel-bg   { fill:#f9f3f0; }
+  html.light .tl-border     { stroke:#c8a090; }
+  html.light .tl-line       { stroke:#b07060; }
+  html.light .tl-connector  { stroke:#c8a890; stroke-dasharray:2,5; }
+  html.light .tl-dot        { fill:#8b1a1a; stroke:#c0392b; }
+  html.light .tl-dot-crit   { fill:#c0392b; stroke:#cc0000; }
+  html.light .tl-glow-1     { fill:#c0392b; opacity:.08; }
+  html.light .tl-glow-2     { fill:#c0392b; opacity:.18; }
+  html.light .tl-date       { fill:#8a6060; }
+  html.light .tl-date-crit  { fill:#aa2020; }
+  html.light .tl-title      { fill:#2a1010; }
+  html.light .tl-title-crit { fill:#bb1010; }
+  html.light .tl-desc       { fill:#6a5050; }
+  html.light .tl-row-crit   { fill:rgba(180,60,40,.1); stroke:rgba(192,57,43,.28); }
+  html.light .tl-badge-bg   { fill:rgba(180,40,30,.18); stroke:rgba(192,57,43,.45); }
+  html.light .tl-badge-txt  { fill:#bb1010; }
+
+  /* — DEFCON Panel (vertical) — */
+  html.light .df-panel     { fill:#f3eeea; }
+  html.light .df-headbg    { fill:#e8e2da; }
+  html.light .df-headtxt   { fill:#2a5530; }
+  html.light .df-border    { stroke:#c0b4a8; }
+  html.light .df-rowbg     { fill:#f9f5f2; stroke:#e0d4cc; }
+  html.light .df-active    { fill:rgba(139,26,26,.1); stroke:rgba(180,30,30,.32); }
+  html.light .df-led-off   { fill:#d0c0b8; }
+  html.light .df-ring-off  { stroke:#b0988a; }
+  html.light .df-lbl       { fill:#5a6575; }
+  html.light .df-lbl-on    { fill:#200808; }
+  html.light .df-desc      { fill:#7a8595; }
+  html.light .df-desc-on   { fill:#4a3535; }
+  html.light .df-status    { fill:#bb1818; }
+  html.light .df-date      { fill:#7a8595; }
+  html.light .df-sub-head  { fill:#2a5530; }
+  html.light .g-bg         { fill:#eae4de; stroke:#c0b0a8; }
+  html.light .g-s5         { fill:#b8ebb8; }
+  html.light .g-s4         { fill:#d8eba8; }
+  html.light .g-s3         { fill:#ebe0a0; }
+  html.light .g-s2-act     { fill:#c84820; }
+  html.light .g-s1         { fill:#ebb8b8; }
+  html.light .g-tklbl      { fill:#2a5530; }
+  html.light .g-tklbl-on   { fill:#c02010; }
+  html.light .bolt         { fill:#ddd4cc; stroke:#b0a49c; }
+  html.light .divline      { stroke:#c0b8b0; }
+  html.light .df-row-desc  { fill:#2a4030; }
+  html.light .df-headtxt   { fill:#1a4a28; }
+  html.light .df-desc      { fill:#2a4428; }
+  html.light .df-desc-on   { fill:#8b1a1a; }
+  html.light .df-lbl       { fill:#4a5a50; }
+  html.light .df-lbl-on    { fill:#8b1a1a; }
+
+  /* ── Kelas tambahan DEFCON SVG ── */
+  .df-rowbg        { fill:#0b0d0c; }
+  .df-rowbg-border { stroke:#141a14; stroke-width:.5; }
+  .df-haz          { opacity:1; }
+  .df-haz-border   { }
+
+  /* ── Light mode DEFCON (override kelas baru) ── */
+  html.light .df-panel      { fill:#f4f0ec !important; }
+  html.light .df-headbg     { fill:#ece6de !important; }
+  html.light .df-haz        { opacity:0 !important; }        /* sembunyikan hazard stripe */
+  html.light .df-rowbg      { fill:#f8f4f0 !important; }
+  html.light .df-rowbg-border { stroke:#d8cec8 !important; }
+  html.light .df-active     { fill:rgba(139,26,26,.1) !important;
+                               stroke:rgba(180,30,30,.3) !important; }
+  html.light .df-headtxt    { fill:#2a5030 !important; }
+  html.light .df-lbl        { fill:#5a6575 !important; }
+  html.light .df-lbl-on     { fill:#8b1a1a !important; }
+  html.light .df-desc       { fill:#4a5a50 !important; }
+  html.light .df-desc-on    { fill:#8b1a1a !important; }
+  html.light .df-status     { fill:#aa1818 !important; }
+  html.light .df-date       { fill:#6a7a70 !important; }
+  html.light .df-led-off    { fill:#c8bab0 !important; }
+  html.light .df-ring-off   { stroke:#a09088 !important; }
+  html.light .df-glow       { fill:rgba(200,20,20,.15) !important; }
+
+  /* ── Light mode Metro 2033 — wrap beri latar gelap ── */
+  html.light .metro-wrap         { background:#0c0804 !important;
+                                   border-color:rgba(80,30,10,.3) !important; }
+  html.light .metro-wrap .illus-label {
+    background:#110a06 !important;
+    color:#7a5040 !important;
+    border-bottom-color:rgba(80,30,10,.3) !important;
+  }
+
+  /* Animasi torch Metro 2033 */
+  @keyframes torchFlicker {
+    0%,100% { opacity:1; transform:scaleX(1) scaleY(1); }
+    18%     { opacity:.78; transform:scaleX(.9) scaleY(1.1); }
+    42%     { opacity:.92; transform:scaleX(1.1) scaleY(.93); }
+    67%     { opacity:.82; transform:scaleX(.95) scaleY(1.08); }
+    84%     { opacity:.96; transform:scaleX(1.05) scaleY(.97); }
+  }
+  .m33-flame {
+    animation: torchFlicker 1.9s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* Mobile */
+  /* ===== MOBILE: perbesar font SVG (viewBox scale-down kompensasi) ===== */
+  @media (max-width:600px) {
+
+    /* Timeline SVG viewBox=700 → scale≈0.536 → target 12-13px screen */
+    .tl-title      { font-size:24px !important; }
+    .tl-title-crit { font-size:26px !important; }
+    .tl-desc       { font-size:21px !important; }
+    .tl-date       { font-size:19px !important; }
+    .tl-date-crit  { font-size:19px !important; }
+    .tl-badge-txt  { font-size:16px !important; }
+
+    /* Submarine SVG viewBox=900 → scale≈0.417 → 12-13px screen */
+    .wlabel  { font-size:32px !important; }
+    .nuke-txt { font-size:24px !important; }
+
+    /* DEFCON SVG viewBox=820 → scale≈0.457 */
+    .df-lbl    { font-size:24px !important; }
+    .df-lbl-on { font-size:26px !important; }
+    .df-desc   { font-size:22px !important; }
+    .df-desc-on{ font-size:24px !important; }
+    .df-status { font-size:22px !important; }
+    .df-date   { font-size:18px !important; }
+    .df-headtxt{ font-size:22px !important; }
+    .df-sub-head{ font-size:18px !important; }
+
+    /* Override inline font-size di DEFCON description rows */
+    .illus-wrap svg text { font-size: inherit !important; }
+  }
+
+  @media(max-width:600px){
+    .hero-content{padding:4rem 1.2rem 3.5rem;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);gap:1rem;}
+    .stat-number{font-size:1.8rem;}
+    .article-body p{font-size:.97rem;}
+    .illus-wrap{margin:2rem -20px;}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div id="heroMap"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-btm"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sejarah · Perang Dingin</div>
+    <h1 class="hero-title">Krisis Rudal<br/><span>Kuba</span></h1>
+    <p class="hero-subtitle">Oktober 1962: ketika 13 hari menentukan apakah peradaban manusia akan berlanjut, atau terbakar dalam api nuklir yang tidak akan pernah padam.</p>
+    <div class="hero-meta">
+      <span class="hero-tag">Sejarah</span>
+      <span class="hero-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Juli 2026
+      </span>
+      <span class="hero-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        KBDI Sejarah · 14 menit baca
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STAT BAND ===================== -->
+<div class="stat-band">
+  <div class="stat-grid">
+    <div class="stat-item">
+      <span class="stat-number">13</span>
+      <span class="stat-label">Hari di ambang perang nuklir</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">DEFCON 2</span>
+      <span class="stat-label">Level siaga nuklir tertinggi dalam sejarah AS</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Perwira yang harus setuju untuk torpedo nuklir B-59</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">1</span>
+      <span class="stat-label">Orang yang menolak dan mungkin menyelamatkan dunia</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ARTIKEL ===================== -->
+<main class="article-wrap">
+  <div class="article-body">
+
+    <p class="reveal">Bayangkan dirimu dalam tabung logam di kedalaman ratusan meter di bawah Laut Karibia. Suhu 37°C karena pendingin mati. Udara menipis. Teman-temanmu pingsan bergantian. Tidak ada sinyal dari Moskow selama berhari-hari, dan di atas kepalamu, ledakan bom kejut dari kapal perang musuh mengguncang lambung kapal seperti palu raksasa.</p>
+
+    <p class="reveal">Itulah kondisi awak kapal selam Soviet B-59 pada 27 Oktober 1962, hari yang sejarawan sebut "Sabtu Hitam": hari paling berbahaya dalam sejarah Perang Dingin. Krisis Rudal Kuba bukan sekadar konfrontasi diplomatik antara dua adidaya. Ini adalah 13 hari ketika keberlangsungan peradaban bergantung pada keputusan beberapa individu, termasuk seorang perwira angkatan laut yang namanya tidak dikenal dunia selama puluhan tahun.</p>
+
+    <h2 class="section-heading reveal">Latar Belakang: Kuba di Tengah Perang Dingin</h2>
+
+    <p class="reveal">Sejak akhir Perang Dunia II, AS dan Uni Soviet terlibat dalam perlombaan senjata nuklir yang semakin intens. Ketika revolusi Castro menang di Kuba pada 1959, sebuah negara sosialis muncul hanya 145 km dari Florida. Kegagalan memalukan invasi Teluk Babi yang didukung AS (1961) justru memperkuat Castro dan mendorong Moskow untuk bertindak lebih berani.</p>
+
+    <p class="reveal">Sejak 1961, AS telah memasang rudal Jupiter berhulu ledak nuklir di Italia dan Turki, mampu menjangkau Moskow dalam menit. Khrushchev melihat peluang untuk menyamakan posisi. Pada Juli 1962, ia dan Castro mencapai kesepakatan rahasia: Soviet akan menempatkan rudal balistik jarak menengah di Kuba, mampu menjangkau hampir seluruh AS timur. Operasi pengiriman disamarkan sebagai bantuan sipil biasa.</p>
+
+    <!-- SVG 1: TIMELINE 13 HARI -->
+    <div class="illus-wrap reveal">
+      <div class="illus-label">Kronologi 13 Hari Krisis Rudal Kuba · 14 Oktober 1962</div>
+      <svg viewBox="0 0 700 1160" xmlns="http://www.w3.org/2000/svg" aria-label="Timeline 13 hari Krisis Rudal Kuba">
+        <rect width="700" height="1160" class="tl-panel-bg"/>
+        <rect x=".5" y=".5" width="699" height="1159" class="tl-border"/>
+
+        <!-- Garis vertikal utama -->
+        <line x1="156" y1="40" x2="156" y2="1130" class="tl-line"/>
+
+        <!-- ── ITEM 1: 14 Oktober (cy=90) ── -->
+        <circle cx="156" cy="90" r="6" class="tl-dot"/>
+        <text x="144" y="86" class="tl-date" text-anchor="end">14 OKT 1962</text>
+        <line x1="88" y1="90" x2="150" y2="90" class="tl-connector"/>
+        <text x="170" y="86" class="tl-title">Foto U-2 Mengungkap Segalanya</text>
+        <text x="170" y="108" class="tl-desc">Pesawat pengintai U-2 AS memotret lokasi peluncuran</text>
+        <text x="170" y="126" class="tl-desc">rudal Soviet yang sedang dibangun di San Cristobal, Kuba.</text>
+
+        <!-- ── ITEM 2: 16 Oktober (cy=215) ── -->
+        <circle cx="156" cy="215" r="6" class="tl-dot"/>
+        <text x="144" y="211" class="tl-date" text-anchor="end">16 OKT 1962</text>
+        <line x1="88" y1="215" x2="150" y2="215" class="tl-connector"/>
+        <text x="170" y="211" class="tl-title">ExComm Dibentuk</text>
+        <text x="170" y="233" class="tl-desc">Kennedy dibriefing dan membentuk Komite Eksekutif Keamanan</text>
+        <text x="170" y="251" class="tl-desc">Nasional (ExComm): 13 penasihat terpilih untuk tentukan respons AS.</text>
+
+        <!-- ── ITEM 3: 22 Oktober (cy=340) ── -->
+        <circle cx="156" cy="340" r="6" class="tl-dot"/>
+        <text x="144" y="336" class="tl-date" text-anchor="end">22 OKT 1962</text>
+        <line x1="88" y1="340" x2="150" y2="340" class="tl-connector"/>
+        <text x="170" y="336" class="tl-title">Kennedy Umumkan Blokade Laut</text>
+        <text x="170" y="358" class="tl-desc">Presiden Kennedy tampil di televisi nasional, mengumumkan</text>
+        <text x="170" y="376" class="tl-desc">blokade laut Kuba dan menuntut penarikan rudal Soviet.</text>
+
+        <!-- ── ITEM 4: 24 Oktober (cy=465) ── -->
+        <circle cx="156" cy="465" r="6" class="tl-dot"/>
+        <text x="144" y="461" class="tl-date" text-anchor="end">24 OKT 1962</text>
+        <line x1="88" y1="465" x2="150" y2="465" class="tl-connector"/>
+        <text x="170" y="461" class="tl-title">DEFCON 2 Diaktifkan</text>
+        <text x="170" y="479" class="tl-desc">AS naik ke DEFCON 2: level siaga nuklir tertinggi sepanjang</text>
+        <text x="170" y="497" class="tl-desc">sejarah. Kapal-kapal Soviet mendekati garis blokade AS.</text>
+
+        <!-- ── ITEM 5: 25 Oktober (cy=590) ── -->
+        <circle cx="156" cy="590" r="6" class="tl-dot"/>
+        <text x="144" y="586" class="tl-date" text-anchor="end">25 OKT 1962</text>
+        <line x1="88" y1="590" x2="150" y2="590" class="tl-connector"/>
+        <text x="170" y="586" class="tl-title">Konfrontasi di Dewan Keamanan PBB</text>
+        <text x="170" y="604" class="tl-desc">Duta AS Adlai Stevenson mengonfrontasi duta Soviet</text>
+        <text x="170" y="622" class="tl-desc">Valerian Zorin dengan foto bukti rudal di Kuba.</text>
+
+        <!-- ── ITEM 6: 26 Oktober (cy=715) ── -->
+        <circle cx="156" cy="715" r="6" class="tl-dot"/>
+        <text x="144" y="711" class="tl-date" text-anchor="end">26 OKT 1962</text>
+        <line x1="88" y1="715" x2="150" y2="715" class="tl-connector"/>
+        <text x="170" y="711" class="tl-title">Surat Pertama Khrushchev</text>
+        <text x="170" y="729" class="tl-desc">Khrushchev mengirim surat pribadi kepada Kennedy, membuka</text>
+        <text x="170" y="747" class="tl-desc">peluang kompromi untuk pertama kalinya sejak krisis dimulai.</text>
+
+        <!-- ── ITEM 7: 27 Oktober — SABTU HITAM (cy=895) ── -->
+        <rect x="8" y="810" width="684" height="165" class="tl-row-crit" rx="3"/>
+        <circle cx="156" cy="895" r="28" class="tl-glow-1"/>
+        <circle cx="156" cy="895" r="17" class="tl-glow-2"/>
+        <circle cx="156" cy="895" r="8"  class="tl-dot-crit"/>
+        <text x="144" y="891" class="tl-date-crit" text-anchor="end">27 OKT 1962</text>
+        <line x1="88" y1="895" x2="148" y2="895" class="tl-connector"/>
+        <rect x="170" y="814" width="108" height="18" rx="3" class="tl-badge-bg"/>
+        <text x="224" y="827" class="tl-badge-txt" text-anchor="middle">SABTU HITAM</text>
+        <text x="170" y="855" class="tl-title-crit">Hari Paling Berbahaya dalam Sejarah</text>
+        <text x="170" y="875" class="tl-desc">Pilot AS Rudolf Anderson ditembak jatuh di atas Kuba.</text>
+        <text x="170" y="893" class="tl-desc">B-59: Savitsky siapkan torpedo nuklir. Arkhipov menolak.</text>
+        <text x="170" y="911" class="tl-desc">U-2 AS tidak sengaja masuk wilayah udara Soviet di Alaska.</text>
+        <text x="170" y="929" class="tl-desc">Castro desak Khrushchev untuk serangan nuklir pre-emptive.</text>
+        <text x="170" y="947" class="tl-desc">Khrushchev kirim surat kedua yang lebih keras kepada Kennedy.</text>
+
+        <!-- ── ITEM 8: 28 Oktober (cy=1085) ── -->
+        <circle cx="156" cy="1085" r="6" class="tl-dot"/>
+        <text x="144" y="1081" class="tl-date" text-anchor="end">28 OKT 1962</text>
+        <line x1="88" y1="1085" x2="150" y2="1085" class="tl-connector"/>
+        <text x="170" y="1081" class="tl-title">Khrushchev Menarik Rudal</text>
+        <text x="170" y="1099" class="tl-desc">Khrushchev umumkan penarikan seluruh rudal Soviet dari Kuba.</text>
+        <text x="170" y="1117" class="tl-desc">Kennedy menerima. Krisis 13 hari berakhir. Dunia menarik napas.</text>
+      </svg>
+    </div>
+
+    <h2 class="section-heading reveal">Di Balik Layar: Kennedy dan Tiga Belas Penasihat</h2>
+
+    <p class="reveal">Ketika foto-foto U-2 tiba pada 16 Oktober, Kennedy segera membentuk <strong>ExComm</strong>, 13 penasihat rahasia, untuk menyusun respons. Debat berlangsung sengit: serangan udara langsung (pilihan Kepala Staf Gabungan), invasi penuh, atau blokade laut yang Kennedy menyebutnya "karantina" agar tidak dianggap sebagai tindakan perang. Kennedy memilih blokade. Pada 22 Oktober ia mengumumkannya ke publik: setiap serangan dari Kuba akan diperlakukan sebagai serangan Soviet terhadap AS.</p>
+
+    <p class="reveal">Khrushchev meyakini Kennedy tidak akan bereaksi sekeras ini. Ia salah membaca momen. Kini keduanya terjebak dalam permainan tarik-menarik yang tidak satu pun tahu cara mengakhirinya tanpa memicu bencana.</p>
+
+    <h2 class="section-heading reveal">Vasili Arkhipov: Satu Penolakan yang Mengubah Sejarah</h2>
+
+    <p class="reveal">Ada satu episode dalam krisis itu yang nyaris tidak diketahui siapapun selama puluhan tahun, bukan di Ruang Oval atau Kremlin, melainkan di lambung kapal selam tersembunyi di kedalaman Karibia. <strong>Vasily Aleksandrovich Arkhipov</strong> (lahir 30 Januari 1926) menjabat sebagai Kepala Staf Brigade Kapal Selam ke-69 Soviet, secara fisik berada di atas kapal selam kelas Foxtrot B-59. Setiap dari empat Foxtrot yang dikirim diam-diam ke Karibia membawa satu torpedo nuklir bertenaga 10 kiloton, setara bom Hiroshima.</p>
+
+    <p class="reveal">Sejak 27 Oktober pagi, B-59 diburu secara intensif oleh 11 kapal perusak AS dan kapal induk USS Randolph. AS menjatuhkan <em>signaling depth charges</em>, bom kejut kecil yang dirancang untuk memaksa kapal selam muncul ke permukaan guna diidentifikasi. Namun bagi awak B-59 yang sudah berhari-hari tanpa kontak dengan Moskow, suhu di dalam kapal telah mencapai 37 derajat Celsius, oksigen menipis, dan awak mulai pingsan, ledakan-ledakan itu terasa seperti serangan sungguhan.</p>
+
+    <p class="reveal">Kapten B-59, Valentin Savitsky, meyakini perang telah dimulai. "Mungkin perang sudah dimulai di atas sana," ia dilaporkan berkata kepada anak buahnya. "Kita tidak akan mempermalukan armada kita. Kita akan mati, tapi kita akan menenggelamkan mereka semua." Ia memerintahkan torpedo nuklir untuk disiapkan dan dipersiapkan untuk peluncuran.</p>
+
+    <p class="reveal">Pada kapal selam Soviet lainnya, hanya kapten dan perwira politik yang perlu menyetujui peluncuran torpedo nuklir. Namun B-59 berbeda: karena Arkhipov hadir sebagai komandan seluruh brigade, aturan internal mengharuskan ketiga perwira senior (Savitsky, perwira politik Ivan Maslennikov, dan Arkhipov) untuk sepakat secara bulat. Savitsky setuju. Maslennikov setuju. Hanya Arkhipov yang menolak.</p>
+
+    <div class="pull-quote reveal">
+      <p>Arkhipov meyakinkan Savitsky bahwa ledakan-ledakan itu adalah sinyal identifikasi, bukan serangan. Ia mendesak agar B-59 muncul ke permukaan dan menunggu instruksi langsung dari Moskow sebelum mengambil keputusan yang tidak bisa dibatalkan.</p>
+      <cite>Rekonstruksi berdasarkan dokumen National Security Archive, George Washington University, 2022</cite>
+    </div>
+
+    <p class="reveal">Setelah perdebatan panjang di ruang komando yang pengap, Savitsky akhirnya menyetujui usul Arkhipov. B-59 muncul ke permukaan, dikelilingi oleh 11 kapal perusak AS. Para perwira Amerika tidak tahu bahwa mereka baru saja nyaris menjadi target torpedo nuklir. Mereka juga tidak mengetahui bahwa kapal selam itu membawa senjata nuklir sama sekali, sebuah fakta yang baru terungkap setelah arsip Soviet dibuka lebih dari empat puluh tahun kemudian.</p>
+
+    <p class="reveal">Pada 2002, Thomas Blanton, Direktur National Security Archive di George Washington University, menyatakan secara terbuka: <strong>"A man called Vasili Arkhipov saved the world."</strong> Arkhipov meninggal pada 19 Agustus 1998 karena kanker ginjal, yang diyakini akibat paparan radiasi saat ia bertugas di kapal selam K-19 pada 1961. Ia tidak pernah menjadi pahlawan publik semasa hidupnya.</p>
+
+    <!-- SVG 2: KAPAL SELAM B-59 -->
+    <div class="illus-wrap reveal">
+      <div class="illus-label">Ilustrasi: Kapal Selam B-59 di Bawah Kepungan · 27 Oktober 1962</div>
+      <svg viewBox="0 0 900 385" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi kapal selam Soviet B-59 dikelilingi depth charges">
+        <defs>
+          <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#09182a"/>
+            <stop offset="40%" stop-color="#061420"/>
+            <stop offset="100%" stop-color="#020810"/>
+          </linearGradient>
+          <linearGradient id="lightGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#90bcd8" stop-opacity=".45"/>
+            <stop offset="100%" stop-color="#90bcd8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lightGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#90bcd8" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#90bcd8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Latar air -->
+        <rect width="900" height="385" class="water-bg"/>
+
+        <!-- Garis permukaan -->
+        <line x1="0" y1="42" x2="900" y2="42" class="surf-line"/>
+        <line x1="0" y1="46" x2="900" y2="46" class="surf-line" opacity=".45"/>
+        <line x1="0" y1="38" x2="900" y2="38" class="surf-line" opacity=".2"/>
+
+        <!-- Kapal permukaan (silhouette) -->
+        <g transform="translate(175,34)">
+          <rect x="-38" y="-9" width="76" height="8" class="surf-ship" rx="2"/>
+          <rect x="-12" y="-18" width="22" height="9" class="surf-ship" rx="1"/>
+          <rect x="-5" y="-25" width="11" height="7" class="surf-ship" rx="1"/>
+          <line x1="0" y1="-25" x2="0" y2="-36" style="stroke:#35516a;stroke-width:1.2"/>
+        </g>
+        <g transform="translate(450,32)">
+          <rect x="-45" y="-9" width="90" height="8" class="surf-ship" rx="2"/>
+          <rect x="-16" y="-19" width="28" height="10" class="surf-ship" rx="1"/>
+          <rect x="-8" y="-27" width="14" height="8" class="surf-ship" rx="1"/>
+          <line x1="0" y1="-27" x2="0" y2="-39" style="stroke:#35516a;stroke-width:1.2"/>
+        </g>
+        <g transform="translate(730,34)">
+          <rect x="-38" y="-9" width="76" height="8" class="surf-ship" rx="2"/>
+          <rect x="-12" y="-18" width="22" height="9" class="surf-ship" rx="1"/>
+          <rect x="-5" y="-25" width="11" height="7" class="surf-ship" rx="1"/>
+          <line x1="0" y1="-25" x2="0" y2="-36" style="stroke:#35516a;stroke-width:1.2"/>
+        </g>
+
+        <!-- Sorotan cahaya dari kapal -->
+        <polygon points="158,42 192,42 240,385 110,385" class="lightshaft"/>
+        <polygon points="432,42 468,42 520,385 380,385" class="lightshaft2"/>
+        <polygon points="714,42 746,42 790,385 670,385" class="lightshaft"/>
+
+        <!-- Bom kejut yang jatuh -->
+        <g transform="translate(235,118)">
+          <ellipse cx="0" cy="0" rx="9" ry="15" class="dc-body"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="4" class="dc-cap"/>
+          <ellipse cx="0" cy="13" rx="9" ry="4" class="dc-cap"/>
+        </g>
+        <g transform="translate(670,105)">
+          <ellipse cx="0" cy="0" rx="9" ry="15" class="dc-body"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="4" class="dc-cap"/>
+          <ellipse cx="0" cy="13" rx="9" ry="4" class="dc-cap"/>
+        </g>
+        <g transform="translate(145,230)">
+          <ellipse cx="0" cy="0" rx="9" ry="15" class="dc-body"/>
+          <ellipse cx="0" cy="-13" rx="9" ry="4" class="dc-cap"/>
+          <ellipse cx="0" cy="13" rx="9" ry="4" class="dc-cap"/>
+        </g>
+
+        <!-- Ledakan bom kejut (dengan shockwave) -->
+        <g class="shock-g sa">
+          <circle cx="300" cy="215" r="48" class="shock-ring"/>
+        </g>
+        <g class="shock-g sb">
+          <circle cx="300" cy="215" r="48" class="shock-ring"/>
+        </g>
+        <g class="shock-g sc">
+          <circle cx="620" cy="220" r="48" class="shock-ring"/>
+        </g>
+        <g class="shock-g sd">
+          <circle cx="620" cy="220" r="48" class="shock-ring"/>
+        </g>
+
+        <!-- KAPAL SELAM B-59 (Kelas Foxtrot, tampak samping) -->
+        <g transform="translate(450,252)">
+          <!-- Lambung utama -->
+          <ellipse cx="0" cy="0" rx="178" ry="30" class="sub-hull"/>
+          <!-- Haluan (kiri) -->
+          <path d="M -178,0 Q -214,-8 -214,0 Q -214,8 -178,0 Z" class="sub-hull"/>
+          <!-- Buritan (kanan) -->
+          <path d="M 178,0 Q 198,-12 202,0 Q 198,12 178,0 Z" class="sub-hull"/>
+          <!-- Rudder -->
+          <rect x="178" y="-24" width="14" height="48" class="sub-dark" rx="2"/>
+          <ellipse cx="198" cy="0" rx="9" ry="20" class="sub-hull" opacity=".65"/>
+          <!-- Garis detail lambung -->
+          <line x1="-162" y1="-15" x2="162" y2="-15" class="sub-detail"/>
+          <line x1="-162" y1="15" x2="162" y2="15" class="sub-detail"/>
+          <!-- Ballast openings -->
+          <rect x="-145" y="-30" width="16" height="4" class="sub-dark" rx="1"/>
+          <rect x="-85"  y="-30" width="16" height="4" class="sub-dark" rx="1"/>
+          <rect x="55"   y="-30" width="16" height="4" class="sub-dark" rx="1"/>
+          <rect x="115"  y="-30" width="16" height="4" class="sub-dark" rx="1"/>
+          <!-- CONNING TOWER (sail) -->
+          <rect x="-32" y="-62" width="68" height="32" class="sub-sail" rx="4 4 0 0"/>
+          <rect x="-29" y="-59" width="62" height="28" class="sub-sail" rx="3 3 0 0" opacity=".55"/>
+          <!-- Periscope -->
+          <line x1="10" y1="-62" x2="10" y2="-108" class="periscope"/>
+          <rect x="4" y="-110" width="12" height="6" class="sub-sail" rx="2"/>
+          <rect x="5" y="-118" width="10" height="10" class="sub-sail" rx="1"/>
+          <!-- Antenna -->
+          <line x1="-14" y1="-62" x2="-14" y2="-90" class="periscope" opacity=".55"/>
+          <line x1="-14" y1="-90" x2="-4" y2="-97" class="periscope" opacity=".38"/>
+          <!-- Torpedo tubes (bow) -->
+          <rect x="-200" y="-10" width="22" height="6" class="sub-dark" rx="1"/>
+          <rect x="-200" y="4" width="22" height="6" class="sub-dark" rx="1"/>
+          <rect x="-200" y="-20" width="20" height="5" class="sub-dark" rx="1" opacity=".65"/>
+        </g>
+
+        <!-- Gelembung naik dari submarine -->
+        <g transform="translate(300,250)">
+          <circle cx="0" cy="0" r="4" class="bubble-dot bub b1"/>
+        </g>
+        <g transform="translate(375,244)">
+          <circle cx="0" cy="0" r="3" class="bubble-dot bub b2"/>
+        </g>
+        <g transform="translate(455,240)">
+          <circle cx="0" cy="0" r="5" class="bubble-dot bub b3"/>
+        </g>
+        <g transform="translate(530,246)">
+          <circle cx="0" cy="0" r="3" class="bubble-dot bub b4"/>
+        </g>
+        <g transform="translate(595,242)">
+          <circle cx="0" cy="0" r="4" class="bubble-dot bub b1" style="animation-delay:1.6s"/>
+        </g>
+
+        <!-- Label -->
+        <text x="450" y="314" text-anchor="middle"
+              style="fill:#6a8898;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em">B-59 · KELAS FOXTROT · ANGKATAN LAUT SOVIET</text>
+        <text x="450" y="332" text-anchor="middle"
+              style="fill:#4a6070;font-family:'DM Sans',sans-serif;font-size:11.5px">Kedalaman ±160m · Suhu 37°C · 4 hari tanpa kontak Moskow</text>
+        <rect x="310" y="340" width="280" height="28" rx="3" class="nuke-badge"/>
+        <text x="450" y="358" class="nuke-txt" text-anchor="middle" style="font-size:11.5px;font-weight:700;letter-spacing:.08em">TORPEDO NUKLIR 10 KT · DISIAPKAN UNTUK PELUNCURAN</text>
+
+        <!-- Penanda kedalaman (diperbesar) -->
+        <text x="48" y="50" style="fill:#5a7a90;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600">0 m</text>
+        <text x="48" y="140" style="fill:#4a6a80;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600">50 m</text>
+        <text x="42" y="255" style="fill:#3a5a70;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600">160 m</text>
+        <line x1="42" y1="55" x2="42" y2="370" style="stroke:rgba(70,120,160,.25);stroke-width:.8;stroke-dasharray:4,8;fill:none"/>
+        <line x1="38" y1="47" x2="48" y2="47" style="stroke:rgba(70,120,160,.35);stroke-width:1;fill:none"/>
+        <line x1="38" y1="138" x2="48" y2="138" style="stroke:rgba(70,120,160,.28);stroke-width:1;fill:none"/>
+        <line x1="38" y1="252" x2="48" y2="252" style="stroke:rgba(70,120,160,.22);stroke-width:1;fill:none"/>
+      </svg>
+    </div>
+
+    <h2 class="section-heading reveal">Resolusi: Dua Pemimpin yang Memilih Bumi</h2>
+
+    <p class="reveal">Pada 26 Oktober, Khrushchev mengirim surat pribadi kepada Kennedy menawarkan penarikan rudal jika AS berjanji tidak menginvasi Kuba. Keesokan harinya ada surat kedua yang lebih keras, menuntut penarikan Jupiter dari Turki. Tim Kennedy memilih mengabaikan surat kedua dan menjawab yang pertama, sebuah taktik yang diusulkan Robert Kennedy. Pada 28 Oktober, Radio Moskow menyiarkan penarikan rudal. Kennedy menerima. Kesepakatan rahasia yang baru terungkap 25 tahun kemudian: AS juga menarik Jupiter dari Turki pada April 1963.</p>
+
+    <p class="reveal">Warisan krisis jauh melampaui penarikan rudal. Pada 1963, <strong>hotline</strong> langsung Gedung Putih-Kremlin mulai beroperasi. Pada 1968, <strong>Perjanjian Non-Proliferasi Nuklir (NPT)</strong> ditandatangani, menjadi fondasi pengendalian senjata nuklir global yang masih berlaku hari ini.</p>
+
+    <h2 class="section-heading reveal">Apa Itu DEFCON?</h2>
+
+    <p class="reveal"><strong>DEFCON</strong> (Defense Readiness Condition) adalah skala siaga militer Angkatan Bersenjata Amerika Serikat yang menggambarkan tingkat kesiapan menghadapi ancaman nuklir atau militer. Sistem ini terdiri dari lima level: <strong>DEFCON 5</strong> (kondisi normal) hingga <strong>DEFCON 1</strong> (perang nuklir akan segera dimulai). Semakin kecil angkanya, semakin tinggi tingkat ancamannya.</p>
+
+    <p class="reveal">Pada 24 Oktober 1962, AS menaikkan status ke <strong>DEFCON 2</strong> untuk pertama dan satu-satunya kali dalam sejarahnya. DEFCON 2 berarti seluruh angkatan bersenjata siap tempur penuh dan dapat digelar dalam kurang dari enam jam. Strategic Air Command bahkan mengirimkan perintah DEFCON 2 secara tidak terenkripsi, secara sengaja agar Soviet bisa mendengarnya. Ini adalah sinyal tegas: AS tidak main-main.</p>
+
+    <!-- SVG 3: DEFCON PANEL -->
+    <div class="illus-wrap reveal">
+      <div class="illus-label">Status DEFCON AS · 24 Oktober 1962 · Strategic Air Command</div>
+      <svg viewBox="0 0 820 448" xmlns="http://www.w3.org/2000/svg" aria-label="Panel DEFCON vertikal gaya film">
+        <defs>
+          <filter id="ledGlowF"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="txtGlowF"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="haz" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+            <polygon points="0,0 11,0 0,11" fill="#200000" opacity=".7"/>
+            <polygon points="22,11 22,22 11,22" fill="#200000" opacity=".7"/>
+          </pattern>
+        </defs>
+
+        <!-- Panel -->
+        <rect width="820" height="448" class="df-panel" rx="3"/>
+        <rect x=".5" y=".5" width="819" height="447" rx="2.5" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+
+        <!-- Hazard stripe atas -->
+        <rect x="0" y="0" width="820" height="34" class="df-haz" fill="url(#haz)"/>
+        <rect x="0" y="33" width="820" height="1" class="df-haz-border" fill="#2a0000"/>
+        <text x="410" y="22" text-anchor="middle"
+              style="fill:#aa1a1a;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.3em">
+          ⚠  STRATEGIC AIR COMMAND — NUCLEAR READINESS STATUS BOARD  ⚠
+        </text>
+
+        <!-- Header info -->
+        <rect x="0" y="34" width="820" height="38" class="df-headbg"/>
+        <rect x="0" y="72" width="820" height="1" fill="#182018"/>
+        <text x="410" y="53" text-anchor="middle"
+              class="df-date" style="fill:#2a4a2a;font-family:'DM Sans',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.2em">
+          OFFUTT AIR FORCE BASE · NEBRASKA · 24 OCTOBER 1962 · 09:00 HOURS EDT
+        </text>
+        <text x="410" y="68" text-anchor="middle"
+              class="df-date" style="fill:#1a3a1a;font-family:'DM Sans',sans-serif;font-size:9.5px;letter-spacing:.14em">
+          AUTHORIZATION: PRESIDENT JOHN F. KENNEDY · EXECUTIVE ORDER
+        </text>
+
+        <!-- ── BARIS DEFCON 5 (y=76, h=54, cy=103) ── -->
+        <rect x="16" y="76" width="788" height="54" class="df-rowbg" rx="2"/>
+        <rect x="16" y="76" width="788" height="54" class="df-rowbg-border" fill="none" rx="2"/>
+        <circle cx="54" cy="103" r="13" fill="#080e08" stroke="#1a2a1a" stroke-width="1.5"/>
+        <circle cx="54" cy="103" r="7"  fill="#0d160d"/>
+        <text x="82" y="97" class="df-lbl" style="fill:#1e3a1e;font-size:11px;font-weight:700">DEFCON 5</text>
+        <text x="82" y="117" class="df-desc" style="fill:#223222;font-size:15px;font-weight:600">Peacetime — Tidak ada ancaman militer yang diketahui</text>
+
+        <!-- ── BARIS DEFCON 4 (y=134, h=54, cy=161) ── -->
+        <rect x="16" y="134" width="788" height="54" class="df-rowbg" rx="2"/>
+        <rect x="16" y="134" width="788" height="54" class="df-rowbg-border" fill="none" rx="2"/>
+        <circle cx="54" cy="161" r="13" fill="#080e08" stroke="#1a2a1a" stroke-width="1.5"/>
+        <circle cx="54" cy="161" r="7"  fill="#0d160d"/>
+        <text x="82" y="155" class="df-lbl" style="fill:#1e3a1e;font-size:11px;font-weight:700">DEFCON 4</text>
+        <text x="82" y="175" class="df-desc" style="fill:#223222;font-size:15px;font-weight:600">Kewaspadaan Meningkat — Intelijen dan keamanan diperketat</text>
+
+        <!-- ── BARIS DEFCON 3 (y=192, h=54, cy=219) ── -->
+        <rect x="16" y="192" width="788" height="54" class="df-rowbg" rx="2"/>
+        <rect x="16" y="192" width="788" height="54" class="df-rowbg-border" fill="none" rx="2"/>
+        <circle cx="54" cy="219" r="13" fill="#100e06" stroke="#2a2a12" stroke-width="1.5"/>
+        <circle cx="54" cy="219" r="7"  fill="#1a1808"/>
+        <text x="82" y="213" class="df-lbl" style="fill:#3a3a18;font-size:11px;font-weight:700">DEFCON 3</text>
+        <text x="82" y="233" class="df-desc" style="fill:#3a3a20;font-size:15px;font-weight:600">Roundhouse — Angkatan udara siap, kemampuan tempur ditingkatkan</text>
+
+        <!-- ── BARIS DEFCON 2 AKTIF (y=250, h=72, cy=286) ── -->
+        <rect x="16" y="250" width="788" height="72" class="df-active" rx="2"/>
+        <rect x="16" y="250" width="788" height="72" fill="none" stroke="rgba(180,30,30,.5)" stroke-width="1" rx="2"/>
+        <!-- Glow behind LED -->
+        <circle cx="54" cy="286" r="26" fill="rgba(180,20,20,.2)" filter="url(#ledGlowF)"/>
+        <circle cx="54" cy="286" r="16" fill="#1c0808" stroke="#660000" stroke-width="1.5" class="df-led-on" filter="url(#ledGlowF)"/>
+        <circle cx="54" cy="286" r="9"  fill="#cc1111" class="df-glow"/>
+        <!-- DEFCON label + AKTIF badge satu baris -->
+        <text x="82" y="276" class="df-lbl-on" style="fill:#ff9999;font-size:12px;font-weight:700" filter="url(#txtGlowF)">DEFCON 2</text>
+        <rect x="178" y="262" width="64" height="20" rx="3" fill="rgba(180,20,20,.5)" stroke="#cc2222" stroke-width="1"/>
+        <text x="210" y="276" text-anchor="middle" style="fill:#ff8888;font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.18em">AKTIF</text>
+        <!-- Deskripsi besar -->
+        <text x="82" y="302" class="df-desc-on" style="fill:#cc3333;font-size:18px;font-weight:700" filter="url(#txtGlowF)">Fast Pace — Pasukan siap tempur, siap digelar dalam 6 jam</text>
+        <text x="82" y="318" class="df-date" style="fill:#774444;font-size:10.5px">Pertama dan satu-satunya kali DEFCON 2 diaktifkan dalam sejarah Amerika Serikat</text>
+
+        <!-- ── BARIS DEFCON 1 (y=326, h=54, cy=353) ── -->
+        <rect x="16" y="326" width="788" height="54" class="df-rowbg" rx="2"/>
+        <rect x="16" y="326" width="788" height="54" class="df-rowbg-border" fill="none" rx="2"/>
+        <circle cx="54" cy="353" r="13" fill="#0e0808" stroke="#2a1010" stroke-width="1.5"/>
+        <circle cx="54" cy="353" r="7"  fill="#180808"/>
+        <text x="82" y="347" class="df-lbl" style="fill:#3a1818;font-size:11px;font-weight:700">DEFCON 1</text>
+        <text x="82" y="367" class="df-desc" style="fill:#3a1a1a;font-size:15px;font-weight:600">Cocked Pistol — Perang nuklir akan segera dimulai</text>
+
+        <!-- Separator -->
+        <rect x="16" y="386" width="788" height="1" class="divline" fill="#1a2a1a"/>
+
+        <!-- Hazard stripe bawah -->
+        <rect x="0" y="414" width="820" height="34" class="df-haz" fill="url(#haz)"/>
+        <rect x="0" y="414" width="820" height="1" fill="#2a0000"/>
+        <text x="410" y="436" text-anchor="middle"
+              style="fill:#661111;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em">
+          STATUS: DEFCON 2 AKTIF · OTORISASI: PRESIDEN J.F. KENNEDY · 24 OKTOBER 1962
+        </text>
+
+        <!-- Baut sudut -->
+        <circle cx="10" cy="10" r="5" fill="#060a06" stroke="#182018" stroke-width="1"/>
+        <circle cx="810" cy="10" r="5" fill="#060a06" stroke="#182018" stroke-width="1"/>
+        <circle cx="10" cy="438" r="5" fill="#060a06" stroke="#182018" stroke-width="1"/>
+        <circle cx="810" cy="438" r="5" fill="#060a06" stroke="#182018" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <h2 class="section-heading reveal">Bagaimana Jika Perang Itu Benar-Benar Terjadi</h2>
+
+    <p class="reveal">Jawabannya bukan spekulasi. Pada Desember 1983, studi <strong>TTAPS</strong> (Turco, Toon, Ackerman, Pollack, Sagan) di jurnal <em>Science</em> memperkenalkan konsep <em>nuclear winter</em>: perang nuklir berskala penuh akan melontarkan jelaga masif ke stratosfer, memblokir hingga <strong>90% sinar matahari</strong> di belahan utara. Suhu daratan turun hingga <strong>30°C</strong>, panen gagal, rantai pangan runtuh. Kelaparan akan membunuh lebih banyak jiwa daripada ledakan bom itu sendiri. Dalam skenario ini, "kemenangan" tidak memiliki arti.</p>
+
+    <p class="reveal"><strong>Metro 2033</strong> karya <strong>Dmitry Glukhovsky</strong> (2002) mengabadikan skenario ini dalam fiksi: perang nuklir membakar Moskow, puluhan ribu manusia berlindung di terowongan metro. Stasiun-stasiun jadi kota mini dengan ideologi masing-masing, kartrid peluru menggantikan uang, dan makhluk bermutasi berkeliaran di permukaan. Glukhovsky kini hidup dalam pengasingan di Eropa setelah mengkritik invasi Ukraina 2022 dan divonis 8,5 tahun in absentia oleh Rusia. Novelnya bukan hiburan. Ia adalah peringatan.</p>
+
+    <!-- SVG 4: METRO 2033 -->
+    <div class="illus-wrap metro-wrap reveal">
+      <div class="illus-label">Ilustrasi: Musim Dingin Nuklir · Metro 2033 · Dmitry Glukhovsky</div>
+      <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi suasana pasca-nuklir Metro 2033, terowongan bawah tanah Moskow">
+        <defs>
+          <radialGradient id="nukeRad" cx="485" cy="175" r="175" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"  stop-color="#d44400" stop-opacity=".9"/>
+            <stop offset="40%" stop-color="#7a1500" stop-opacity=".6"/>
+            <stop offset="100%" stop-color="#0a0000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="torchRad" cx="178" cy="282" r="115" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#bb5500" stop-opacity=".7"/>
+            <stop offset="55%"  stop-color="#882200" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#440000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="skyRad" cx="485" cy="200" r="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#cc3300"/>
+            <stop offset="60%"  stop-color="#8b1500"/>
+            <stop offset="100%" stop-color="#3a0800"/>
+          </radialGradient>
+          <filter id="m33blur4">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="m33blur8">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+        </defs>
+
+        <!-- Latar hitam -->
+        <rect width="900" height="400" fill="#020304"/>
+
+        <!-- Lantai bawah (beton retak) -->
+        <rect x="0" y="360" width="900" height="40" fill="#080a08"/>
+        <line x1="0" y1="360" x2="900" y2="360" style="stroke:#0f120e;stroke-width:1;fill:none"/>
+
+        <!-- Dinding kiri (beton) -->
+        <rect x="0" y="0" width="145" height="400" fill="#080b08"/>
+        <!-- Tekstur dinding kiri -->
+        <line x1="145" y1="0" x2="145" y2="400" style="stroke:#101410;stroke-width:1;fill:none"/>
+        <line x1="30"  y1="80"  x2="145" y2="95"   style="stroke:#0d100c;stroke-width:.8;fill:none"/>
+        <line x1="0"   y1="180" x2="145" y2="195"  style="stroke:#0d100c;stroke-width:.8;fill:none"/>
+        <line x1="20"  y1="290" x2="145" y2="275"  style="stroke:#0d100c;stroke-width:.8;fill:none"/>
+
+        <!-- Dinding kanan -->
+        <rect x="750" y="0" width="150" height="400" fill="#080b08"/>
+        <line x1="750" y1="0" x2="750" y2="400" style="stroke:#101410;stroke-width:1;fill:none"/>
+
+        <!-- Langit-langit -->
+        <rect x="0" y="0" width="900" height="62" fill="#0a0d0a"/>
+        <line x1="0" y1="62" x2="900" y2="62" style="stroke:#0f120e;stroke-width:1;fill:none"/>
+
+        <!-- Retakan di langit-langit -->
+        <path d="M 340,0 L 360,40 L 380,28 L 395,62" style="stroke:#151815;stroke-width:1.2;fill:none"/>
+        <path d="M 580,0 L 560,35 L 570,62" style="stroke:#151815;stroke-width:1;fill:none"/>
+        <path d="M 220,0 L 230,45 L 215,62" style="stroke:#131613;stroke-width:.8;fill:none"/>
+
+        <!-- LUBANG TEMBOK (opening menuju luar) — area: x=340-635, y=62-360 -->
+        <!-- Langit nuklir merah di dalam opening -->
+        <rect x="340" y="62" width="295" height="298" fill="#3a0800"/>
+        <rect x="340" y="62" width="295" height="298" fill="url(#skyRad)"/>
+        <ellipse cx="485" cy="195" rx="175" ry="130" fill="url(#nukeRad)" filter="url(#m33blur8)" opacity=".8"/>
+
+        <!-- Tepi lubang (beton retak) -->
+        <path d="M 340,62 L 330,80 L 342,110 L 335,145 L 340,180 L 332,220 L 340,260 L 335,300 L 340,360 L 360,370 L 375,360 L 360,340 L 348,300 L 352,260 L 344,220 L 350,180 L 344,145 L 350,110 L 338,80 Z" fill="#0a0d0a"/>
+        <path d="M 635,62 L 645,80 L 633,110 L 640,145 L 635,180 L 643,220 L 635,260 L 640,300 L 635,360 L 615,370 L 600,360 L 615,340 L 627,300 L 623,260 L 631,220 L 625,180 L 631,145 L 625,110 L 637,80 Z" fill="#0a0d0a"/>
+
+        <!-- Siluet reruntuhan kota (di horizon, dalam opening) -->
+        <!-- Gedung kiri -->
+        <rect x="350" y="290" width="30" height="70" fill="#0c0202"/>
+        <rect x="355" y="278" width="18" height="16" fill="#0c0202"/>
+        <!-- Gedung tengah kiri (tinggi, patah di atas) -->
+        <rect x="388" y="240" width="22" height="120" fill="#0f0303"/>
+        <path d="M 388,240 L 395,225 L 402,240 Z" fill="#0c0202"/>
+        <!-- Gedung center -->
+        <rect x="420" y="265" width="30" height="95" fill="#0c0202"/>
+        <rect x="428" y="255" width="14" height="14" fill="#0c0202"/>
+        <!-- Menara roboh kanan-tengah -->
+        <rect x="462" y="250" width="18" height="110" fill="#0f0303"/>
+        <path d="M 462,250 L 480,250 L 480,230 L 462,238 Z" fill="#0c0202" opacity=".8"/>
+        <!-- Gedung kanan -->
+        <rect x="492" y="275" width="28" height="85" fill="#0c0202"/>
+        <rect x="498" y="265" width="16" height="14" fill="#0c0202"/>
+        <rect x="528" y="295" width="24" height="65" fill="#0c0202"/>
+        <!-- Puing-puing di foreground horizon -->
+        <path d="M 345,355 L 355,340 L 370,348 L 380,355 Z" fill="#0e0202"/>
+        <path d="M 590,355 L 600,342 L 614,350 L 625,355 Z" fill="#0e0202"/>
+
+        <!-- Awan jamur (mushroom cloud) di langit -->
+        <!-- Batang: -->
+        <rect x="478" y="195" width="14" height="80" fill="#1a0404"/>
+        <!-- Stalk lebih lebar: -->
+        <rect x="468" y="230" width="34" height="45" fill="#180404"/>
+        <!-- Bola ledakan di dasar: -->
+        <ellipse cx="485" cy="275" rx="38" ry="20" fill="#220808"/>
+        <!-- Kepala awan (cap): -->
+        <ellipse cx="485" cy="185" rx="68" ry="34" fill="#1a0404"/>
+        <!-- Layer atas: -->
+        <ellipse cx="485" cy="162" rx="48" ry="22" fill="#1c0505"/>
+        <!-- Puncak: -->
+        <ellipse cx="485" cy="144" rx="35" ry="16" fill="#1a0404"/>
+        <!-- Debu/partikel di sekitar: -->
+        <ellipse cx="430" cy="195" rx="22" ry="12" fill="#160404" opacity=".6"/>
+        <ellipse cx="540" cy="192" rx="20" ry="10" fill="#160404" opacity=".6"/>
+
+        <!-- Partikel debu melayang -->
+        <ellipse cx="420" cy="140" rx="14" ry="7" fill="#120303" opacity=".5"/>
+        <ellipse cx="550" cy="148" rx="12" ry="6" fill="#120303" opacity=".45"/>
+        <ellipse cx="460" cy="120" rx="10" ry="5" fill="#130303" opacity=".4"/>
+        <ellipse cx="515" cy="125" rx="9" ry="5" fill="#130303" opacity=".4"/>
+
+        <!-- REL KERETA (floor) -->
+        <line x1="145" y1="395" x2="340" y2="395" style="stroke:#151010;stroke-width:2.5;fill:none"/>
+        <line x1="145" y1="382" x2="340" y2="382" style="stroke:#151010;stroke-width:2.5;fill:none"/>
+        <line x1="635" y1="395" x2="750" y2="395" style="stroke:#151010;stroke-width:2.5;fill:none"/>
+        <line x1="635" y1="382" x2="750" y2="382" style="stroke:#151010;stroke-width:2.5;fill:none"/>
+        <!-- Bantalan rel -->
+        <line x1="160" y1="378" x2="160" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="195" y1="378" x2="195" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="230" y1="378" x2="230" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="265" y1="378" x2="265" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="300" y1="378" x2="300" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="660" y1="378" x2="660" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="695" y1="378" x2="695" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+        <line x1="730" y1="378" x2="730" y2="400" style="stroke:#0f0c0c;stroke-width:3;fill:none"/>
+
+        <!-- JAMUR/TUMBUHAN di dinding kiri (Metro 2033 lore) -->
+        <ellipse cx="95" cy="340" rx="18" ry="10" fill="#0c1208" opacity=".9"/>
+        <ellipse cx="80" cy="325" rx="12" ry="7" fill="#0c1208" opacity=".8"/>
+        <ellipse cx="112" cy="322" rx="10" ry="6" fill="#0d1308" opacity=".8"/>
+        <ellipse cx="70" cy="352" rx="8" ry="5" fill="#0c1108"/>
+        <path d="M 95,340 L 95,360 M 80,325 L 83,340 M 112,322 L 108,338" style="stroke:#0d1208;stroke-width:2;fill:none"/>
+
+        <!-- Cahaya obor (torch glow) -->
+        <ellipse cx="178" cy="282" rx="115" ry="100" fill="url(#torchRad)"/>
+
+        <!-- SILUET PENYINTAS #1 (berdiri, memegang obor, gas mask) -->
+        <g fill="#010101">
+          <!-- Kaki -->
+          <rect x="158" y="345" width="14" height="55" rx="3"/>
+          <rect x="176" y="345" width="14" height="55" rx="3"/>
+          <!-- Tubuh -->
+          <rect x="154" y="270" width="54" height="78" rx="4"/>
+          <!-- Lengan kanan (angkat obor) -->
+          <path d="M 208,285 Q 230,265 238,245" style="stroke:#010101;stroke-width:12;stroke-linecap:round;fill:none"/>
+          <!-- Lengan kiri (turun) -->
+          <path d="M 154,285 Q 138,310 130,340" style="stroke:#010101;stroke-width:12;stroke-linecap:round;fill:none"/>
+          <!-- Kepala (gas mask) -->
+          <ellipse cx="181" cy="252" rx="22" ry="24" fill="#010101"/>
+          <!-- Moncong masker gas -->
+          <ellipse cx="181" cy="263" rx="14" ry="9" fill="#020202"/>
+          <!-- Selang masker -->
+          <path d="M 168,265 Q 155,275 148,290" style="stroke:#020202;stroke-width:5;fill:none;stroke-linecap:round"/>
+          <!-- Kacamata filter -->
+          <ellipse cx="170" cy="250" rx="8" ry="7" fill="#030303"/>
+          <ellipse cx="192" cy="250" rx="8" ry="7" fill="#030303"/>
+        </g>
+        <!-- Obor (batang) -->
+        <rect x="234" y="235" width="6" height="30" fill="#1a0a00"/>
+        <!-- Api obor (animated) -->
+        <g class="m33-flame">
+          <ellipse cx="237" cy="230" rx="7" ry="12" fill="#cc5500" opacity=".9"/>
+          <ellipse cx="237" cy="224" rx="5" ry="8"  fill="#e07700" opacity=".8"/>
+          <ellipse cx="237" cy="220" rx="3" ry="5"  fill="#eeaa00" opacity=".7"/>
+        </g>
+
+        <!-- SILUET PENYINTAS #2 (jongkok, kiri) -->
+        <g fill="#010101">
+          <ellipse cx="96" cy="300" rx="18" ry="20"/>
+          <ellipse cx="96" cy="312" rx="10" ry="7"/>
+          <path d="M 82,308 Q 72,315 65,325" style="stroke:#010101;stroke-width:9;stroke-linecap:round;fill:none"/>
+          <rect x="84" y="318" width="24" height="32" rx="3"/>
+          <!-- Jongkok: kaki siku -->
+          <path d="M 88,350 L 78,375 M 108,350 L 118,370" style="stroke:#010101;stroke-width:10;stroke-linecap:round;fill:none"/>
+          <ellipse cx="96" cy="296" rx="10" ry="6"/>
+          <ellipse cx="88" cy="296" rx="5" ry="4"/>
+          <ellipse cx="104" cy="296" rx="5" ry="4"/>
+        </g>
+
+        <!-- SILUET PENYINTAS #3 (jauh, bersandar di dinding kanan) -->
+        <g fill="#020202" opacity=".7">
+          <ellipse cx="720" cy="298" rx="16" ry="18"/>
+          <rect x="709" y="314" width="22" height="46" rx="3"/>
+          <rect x="700" y="358" width="11" height="42" rx="2"/>
+          <rect x="720" y="360" width="11" height="38" rx="2"/>
+          <path d="M 709,325 Q 695,330 688,345" style="stroke:#020202;stroke-width:10;stroke-linecap:round;fill:none"/>
+          <path d="M 731,325 Q 745,318 750,305" style="stroke:#020202;stroke-width:9;stroke-linecap:round;fill:none"/>
+          <ellipse cx="720" cy="295" rx="9" ry="7"/>
+          <ellipse cx="714" cy="295" rx="4" ry="3.5"/>
+          <ellipse cx="726" cy="295" rx="4" ry="3.5"/>
+        </g>
+
+        <!-- Tanda metro (Cyrillic М) di dinding kiri atas -->
+        <rect x="22" y="22" width="36" height="36" rx="4" fill="#200e0e"/>
+        <text x="40" y="47" text-anchor="middle"
+              style="fill:#aa4444;font-family:'DM Sans',sans-serif;font-size:26px;font-weight:700">М</text>
+
+        <!-- Caption -->
+        <text x="450" y="388" text-anchor="middle"
+              style="fill:#8a5252;font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.14em">METRO 2033 · DMITRY GLUKHOVSKY · MUSIM DINGIN NUKLIR YANG BELUM PERNAH TERJADI</text>
+      </svg>
+    </div>
+
+    <h2 class="section-heading reveal">Relevansi Hari Ini: Ancaman yang Tidak Pernah Pergi</h2>
+
+    <p class="reveal">Ancaman nuklir tidak pernah benar-benar pergi. Hari ini sembilan negara memiliki senjata nuklir dengan total hulu ledak ribuan, jauh melampaui kebutuhan untuk menghancurkan peradaban berkali-kali. Sejak invasi Rusia ke Ukraina (2022), retorika nuklir Moskow meningkat ke level yang tidak pernah terdengar sejak Perang Dingin. Buletin Ilmuwan Atom pada Januari 2023 memindahkan <strong>Doomsday Clock</strong> ke <strong>90 detik sebelum tengah malam</strong>, posisi paling berbahaya dalam sejarah jam itu sejak 1947.</p>
+
+    <p class="reveal">Perjanjian pengendalian nuklir seperti NPT dan TPNW hanya berarti jika ada niat dan kepemimpinan yang mendukungnya. Dan niat, seperti yang dibuktikan Krisis Rudal Kuba, bisa berubah dalam hitungan menit, di sebuah ruang komando yang pengap di kedalaman laut.</p>
+
+    <div class="pull-quote reveal">
+      <p>Dunia selamat pada Oktober 1962 bukan hanya karena Kennedy dan Khrushchev bijaksana. Dunia selamat juga karena seorang perwira yang namanya tidak dikenal, di dalam kapal selam yang tidak terdeteksi, memilih untuk bertanya sebelum bertindak. Seluruh sejarah peradaban kita mungkin bergantung pada momen diam itu.</p>
+      <cite>Traveler · KBDI Sejarah · Juli 2026</cite>
+    </div>
+
+    <!-- SUMBER -->
+    <div class="sources reveal">
+      <h3>Sumber &amp; Referensi</h3>
+      <ol>
+        <li>U.S. Department of State, Office of the Historian. <em>The Cuban Missile Crisis, October 1962.</em> <a href="https://history.state.gov/milestones/1961-1968/cuban-missile-crisis" target="_blank" rel="noopener">history.state.gov</a></li>
+        <li>John F. Kennedy Presidential Library and Museum. <em>Cuban Missile Crisis.</em> <a href="https://www.jfklibrary.org/learn/about-jfk/jfk-in-history/cuban-missile-crisis" target="_blank" rel="noopener">jfklibrary.org</a></li>
+        <li>National Security Archive, George Washington University. <em>Soviet Submarines, Nuclear Torpedoes, and the Cuban Missile Crisis at 60.</em> 3 Oktober 2022. <a href="https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis" target="_blank" rel="noopener">nsarchive.gwu.edu</a></li>
+        <li>U.S. National Archives. <em>Cuban Missile Crisis.</em> <a href="https://www.archives.gov/news/topics/cuban-missile-crisis" target="_blank" rel="noopener">archives.gov</a></li>
+        <li>Britannica. <em>Cuban Missile Crisis.</em> <a href="https://www.britannica.com/event/Cuban-missile-crisis" target="_blank" rel="noopener">britannica.com</a></li>
+        <li>Wikipedia. <em>Vasily Arkhipov.</em> <a href="https://en.wikipedia.org/wiki/Vasily_Arkhipov" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        <li>Wikipedia. <em>Soviet submarine B-59.</em> <a href="https://en.wikipedia.org/wiki/Soviet_submarine_B-59" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        <li>Turco R.P., Toon O.B., Ackerman T.P., Pollack J.B., Sagan C. <em>Nuclear Winter: Global Consequences of Multiple Nuclear Explosions.</em> Science, Vol. 222, No. 4630, 23 Desember 1983, hal. 1283-1292.</li>
+        <li>National Security Archive. <em>Investigating the Climate Impacts of Nuclear War.</em> 30 Oktober 2024. <a href="https://nsarchive.gwu.edu/briefing-book/climate-change-transparency-project-nuclear-vault/2024-10-30/investigating-climate" target="_blank" rel="noopener">nsarchive.gwu.edu</a></li>
+        <li>Smithsonian Magazine. <em>When Carl Sagan Warned the World About Nuclear Winter.</em> <a href="https://www.smithsonianmag.com/science-nature/when-carl-sagan-warned-world-about-nuclear-winter-180967198/" target="_blank" rel="noopener">smithsonianmag.com</a></li>
+        <li>Wikipedia. <em>Metro 2033 (novel).</em> <a href="https://en.wikipedia.org/wiki/Metro_2033_(novel)" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+        <li>Bulletin of the Atomic Scientists. <em>Doomsday Clock.</em> <a href="https://thebulletin.org/doomsday-clock/" target="_blank" rel="noopener">thebulletin.org</a></li>
+      </ol>
+    </div>
+
+  </div><!-- /article-body -->
+</main>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* ======================================================
+   D3 HERO MAP — Caribbean, Cuba highlighted
+====================================================== */
+(function() {
+  const heroEl = document.querySelector('.hero');
+  if (!heroEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+
+  let W = heroEl.clientWidth;
+  let H = heroEl.clientHeight;
+
+  const svg = d3.select('#heroMap').append('svg')
+    .attr('width', W).attr('height', H);
+
+  // Latar laut
+  svg.append('rect').attr('width', W).attr('height', H).attr('class', 'sea-bg');
+
+  // Scan lines
+  for (let y = 0; y < H; y += 14) {
+    svg.append('line')
+      .attr('x1', 0).attr('y1', y).attr('x2', W).attr('y2', y)
+      .attr('class', 'map-scanline');
+  }
+
+  // Proyeksi Mercator
+  const scale = W > 900 ? 4200 : W > 600 ? 2800 : 1800;
+  const projection = d3.geoMercator()
+    .center([-79.5, 21.5])
+    .scale(scale)
+    .translate([W * 0.52, H * 0.52]);
+
+  const path = d3.geoPath().projection(projection);
+
+  // Graticule
+  const graticule = d3.geoGraticule().step([10, 10]);
+  svg.append('path')
+    .datum(graticule())
+    .attr('class', 'graticule-line')
+    .attr('d', path);
+
+  // Muat world atlas
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')
+    .then(function(world) {
+      const countries = topojson.feature(world, world.objects.countries);
+
+      svg.selectAll('.cft')
+        .data(countries.features)
+        .enter().append('path')
+        .attr('class', function(d) {
+          return parseInt(d.id) === 192 ? 'cuba-land' : 'country-land';
+        })
+        .attr('d', path);
+
+      // Label KUBA
+      const cubaP = projection([-79.5, 22]);
+      svg.append('text')
+        .attr('x', cubaP[0]).attr('y', cubaP[1] - 4)
+        .attr('class', 'map-lbl-major')
+        .attr('text-anchor', 'middle')
+        .text('KUBA');
+
+      // Titik & label Havana
+      const havanaP = projection([-82.36, 23.13]);
+      svg.append('circle')
+        .attr('cx', havanaP[0]).attr('cy', havanaP[1])
+        .attr('r', 3).attr('class', 'havana-dot');
+      svg.append('text')
+        .attr('x', havanaP[0] + 7).attr('y', havanaP[1] + 4)
+        .attr('class', 'map-lbl-minor')
+        .text('HAVANA');
+
+      // Label Florida
+      const floridaP = projection([-81.5, 27.8]);
+      if (floridaP && floridaP[1] > 10 && floridaP[1] < H) {
+        svg.append('text')
+          .attr('x', floridaP[0]).attr('y', floridaP[1])
+          .attr('class', 'map-lbl-minor')
+          .attr('text-anchor', 'middle')
+          .text('FLORIDA, AS');
+      }
+
+      // === GARIS BLOKADE — elips dirotasi mengikuti kemiringan Kuba ===
+      const cubaS = projection([-79.5, 21.5]);
+
+      /* Ujung barat dan timur Kuba untuk menentukan sumbu mayor + kemiringan */
+      var ptWest = projection([-85.2, 22.0]);   /* barat Kuba — Cabo San Antonio */
+      var ptEast = projection([-74.1, 20.2]);   /* timur Kuba — Punta Maisi      */
+      var ptNmid = projection([-79.5, 24.0]);   /* utara tengah, 0.8° dari pantai */
+      var ptSmid = projection([-79.5, 18.5]);   /* selatan tengah, 1° dari pantai */
+
+      /* Pusat elips = titik tengah sumbu mayor */
+      var eCx = (ptWest && ptEast) ? (ptWest[0]+ptEast[0])/2 : cubaS[0];
+      var eCy = (ptWest && ptEast) ? (ptWest[1]+ptEast[1])/2 : cubaS[1];
+
+      /* Kemiringan elips mengikuti orientasi Kuba (~10-11° ke kanan-bawah) */
+      var tilt = 0;
+      if (ptWest && ptEast) {
+        tilt = Math.atan2(ptEast[1]-ptWest[1], ptEast[0]-ptWest[0]);
+      }
+
+      /* Sumbu mayor: setengah panjang Kuba + buffer 62px di tiap sisi */
+      var halfLong = 400;
+      if (ptWest && ptEast) {
+        var dx=ptEast[0]-ptWest[0], dy=ptEast[1]-ptWest[1];
+        halfLong = Math.sqrt(dx*dx+dy*dy)/2 + 62;
+      }
+
+      /* Sumbu minor: setengah lebar utara-selatan Kuba */
+      var halfShort = 165;
+      if (ptNmid && ptSmid) {
+        halfShort = Math.abs(ptSmid[1]-ptNmid[1])/2;
+      }
+
+      /* 72 titik jalur patrol (elips dirotasi) */
+      var bPts = [];
+      for (var k=0; k<72; k++) {
+        var t  = (k/72)*2*Math.PI;
+        var ex = Math.cos(t)*halfLong;
+        var ey = Math.sin(t)*halfShort;
+        /* Rotasi sesuai kemiringan Kuba */
+        var rx = ex*Math.cos(tilt) - ey*Math.sin(tilt);
+        var ry = ex*Math.sin(tilt) + ey*Math.cos(tilt);
+        bPts.push([eCx+rx, eCy+ry]);
+      }
+
+      /* Gambar jalur blokade (biru, mengikuti bentuk Kuba) */
+      var bPathD = bPts.map(function(p,i){
+        return (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1);
+      }).join(' ')+' Z';
+      svg.append('path').attr('d',bPathD).attr('class','blockade-ring').attr('fill','none');
+
+      /* Label di titik paling atas elips */
+      var topPt = bPts.reduce(function(m,p){ return p[1]<m[1]?p:m; }, bPts[0]);
+      svg.append('text').attr('x',topPt[0]).attr('y',topPt[1]-10)
+        .attr('class','map-grid-lbl').attr('text-anchor','middle')
+        .text('BLOKADE LAUT AS');
+
+      /* === KAPAL (6 buah, patrol sepanjang elips) === */
+      const ships = [];
+      for (let i=0; i<6; i++) {
+        const g = svg.append('g');
+        if (i===0||i===3) {
+          g.append('path').attr('d','M 60,9 L 54,-5 L -48,-5 L -58,-1 L -58,9 Z').attr('class','ship-shape');
+          g.append('rect').attr('x',-46).attr('y',-17).attr('width',104).attr('height',12).attr('rx',1).attr('class','ship-shape');
+          g.append('rect').attr('x',14).attr('y',-28).attr('width',22).attr('height',12).attr('rx',1).attr('class','ship-shape');
+          g.append('rect').attr('x',18).attr('y',-38).attr('width',12).attr('height',11).attr('class','ship-shape');
+          g.append('line').attr('x1',23).attr('y1',-38).attr('x2',23).attr('y2',-46).style('stroke','#8aaccf').style('stroke-width','1.2');
+        } else {
+          g.append('path').attr('d','M 44,7 L 40,-4 L -34,-4 L -42,0 L -42,7 Z').attr('class','ship-shape');
+          g.append('rect').attr('x',-28).attr('y',-15).attr('width',55).attr('height',11).attr('rx',1).attr('class','ship-shape');
+          g.append('rect').attr('x',-8).attr('y',-24).attr('width',19).attr('height',10).attr('rx',1).attr('class','ship-shape');
+          g.append('rect').attr('x',-3).attr('y',-31).attr('width',8).attr('height',8).attr('class','ship-shape');
+          g.append('line').attr('x1',1).attr('y1',-31).attr('x2',1).attr('y2',-39).style('stroke','#8aaccf').style('stroke-width','1.2');
+        }
+        ships.push(g);
+      }
+
+      /* === PESAWAT === */
+      function makePlane(parent) {
+        var p = parent.append('g');
+        p.append('path').attr('d','M 34,0 L 28,-4 L -24,-4 L -30,-1 L -30,1 L -24,4 L 28,4 Z').attr('class','plane-shape');
+        p.append('path').attr('d','M 6,-4 L -18,-30 L -23,-23 L -10,-4 Z').attr('class','plane-shape').attr('opacity','.88');
+        p.append('path').attr('d','M 6,4 L -18,30 L -23,23 L -10,4 Z').attr('class','plane-shape').attr('opacity','.88');
+        p.append('path').attr('d','M -22,-4 L -30,-15 L -27,-4 Z').attr('class','plane-shape').attr('opacity','.72');
+        p.append('path').attr('d','M -22,4 L -30,15 L -27,4 Z').attr('class','plane-shape').attr('opacity','.72');
+        p.append('ellipse').attr('cx',24).attr('cy',0).attr('rx',6).attr('ry',2.5).attr('class','plane-shape').attr('opacity','.55');
+        return p;
+      }
+      var plane  = makePlane(svg);
+      var plane2 = makePlane(svg);
+
+      /* Jalur pesawat: dari perairan barat ke perairan timur, mengikuti kemiringan Kuba */
+      var pL = halfLong * 0.82;   /* 82% dari sumbu mayor — masuk sedikit dari tepi blokade */
+      var pWx = eCx - pL*Math.cos(tilt);  /* start x: perairan barat */
+      var pWy = eCy - pL*Math.sin(tilt);  /* start y */
+      var pEx = eCx + pL*Math.cos(tilt);  /* end x: perairan timur */
+      var pEy = eCy + pL*Math.sin(tilt);  /* end y */
+
+      /* Offset tegak lurus untuk dua jalur berbeda */
+      var perpX = -Math.sin(tilt) * halfShort * 0.22;
+      var perpY =  Math.cos(tilt) * halfShort * 0.22;
+
+      /* Interpolasi jalur blokade */
+      function blockadePt(t, pts) {
+        var n=pts.length, tt=((t%1)+1)%1*n;
+        var i0=Math.floor(tt)%n, i1=(i0+1)%n, f=tt-Math.floor(tt);
+        var x=pts[i0][0]+(pts[i1][0]-pts[i0][0])*f;
+        var y=pts[i0][1]+(pts[i1][1]-pts[i0][1])*f;
+        var ang=Math.atan2(pts[i1][1]-pts[i0][1],pts[i1][0]-pts[i0][0])*180/Math.PI;
+        return {x:x,y:y,angle:ang};
+      }
+
+      /* === ANIMASI === */
+      var shipT  = 0;
+      var planeT = 0;
+
+      function anim() {
+        shipT  += 0.0004;
+        planeT += 0.008;
+
+        /* Kapal patrol sepanjang elips miring */
+        ships.forEach(function(ship,i){
+          var pos = blockadePt(shipT*0.08 + i/6, bPts);
+          var sc  = (i===0||i===3) ? 0.55 : 0.48;
+          ship.attr('transform','translate('+pos.x+','+pos.y+') rotate('+pos.angle+') scale('+sc+')');
+          ship.attr('opacity', 0.92);
+        });
+
+        /* Pesawat terbang dari perairan barat → daratan Kuba → perairan timur */
+        var prog1 = (planeT * 0.1) % 1;   /* jalur 1 */
+        var prog2 = (planeT * 0.1 + 0.5) % 1; /* jalur 2: fase berlawanan */
+
+        /* Interpolasi linear barat→timur */
+        var px1 = pWx + (pEx-pWx)*prog1 + perpX;
+        var py1 = pWy + (pEy-pWy)*prog1 + perpY;
+        var px2 = pWx + (pEx-pWx)*prog2 - perpX;
+        var py2 = pWy + (pEy-pWy)*prog2 - perpY;
+
+        /* Heading = arah jalur terbang (mengikuti kemiringan Kuba) */
+        var ph = tilt * 180 / Math.PI;
+
+        plane .attr('transform','translate('+px1+','+py1+') rotate('+ph+') scale(0.68)');
+        plane2.attr('transform','translate('+px2+','+py2+') rotate('+ph+') scale(0.60)');
+
+        requestAnimationFrame(anim);
+      }
+      anim();
+    })
+    .catch(function() {
+      // Map load gagal: latar gradient sudah ada, tidak ada error visual
+    });
+})();
+
+/* ======================================================
+   SCROLL REVEAL
+====================================================== */
+const revealIO = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.reveal').forEach(function(el) {
+  revealIO.observe(el);
+});
+</script>
+
+<!-- ===================== FETCH HEADER / FOOTER ===================== -->
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>

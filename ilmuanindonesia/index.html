@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mengapa Ilmuwan Indonesia Tidak Dihargai di Negara Sendiri? | KBDI</title>
+  <meta name="description" content="Ricky Elson, Khoirul Anwar, Warsito Taruno, Aryanto Misel: empat kisah viral ilmuwan yang 'tidak dihargai negara sendiri'. Faktanya jauh lebih rumit dari judul yang beredar di media sosial." />
+  <link rel="icon" href="https://edukbdi.github.io/logo_KBDI/kbdi_trans.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg2: #0d1220;
+      --bg3: #111827;
+      --surface: #161d2e;
+      --surface2: #1e2a40;
+      --border: rgba(120,160,255,0.12);
+      --accent: #3b82f6;
+      --accent2: #60a5fa;
+      --claim: #f0975a;
+      --claim-glow: rgba(240,151,90,0.12);
+      --fact: #34d399;
+      --gold: #f59e0b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      --hero-grad: linear-gradient(160deg, #0a1628 0%, #050810 60%, #0d0820 100%);
+    }
+    html.light {
+      --bg: #f0f4ff;
+      --bg2: #e8eef9;
+      --bg3: #dde5f5;
+      --surface: #ffffff;
+      --surface2: #eef2fc;
+      --border: rgba(59,130,246,0.15);
+      --accent: #1d4ed8;
+      --accent2: #2563eb;
+      --claim: #c2540f;
+      --claim-glow: rgba(194,84,15,0.08);
+      --fact: #059669;
+      --gold: #b45309;
+      --text: #0f172a;
+      --text-muted: #374151;
+      --text-faint: #6b7280;
+      --hero-grad: linear-gradient(160deg, #c7d9f8 0%, #dde8ff 60%, #ccd3f0 100%);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      background: var(--hero-grad);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero {
+      background: var(--hero-grad);
+    }
+    html.light .hero-circuit { opacity: 0.6; }
+    html.light .hero-circuit path { stroke: rgba(29,78,216,0.4) !important; }
+    html.light .hero-circuit circle { fill: rgba(29,78,216,0.6) !important; }
+    html.light .hero-signal { opacity: 1; filter: drop-shadow(0 4px 18px rgba(29,78,216,0.25)); }
+    .hero-circuit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .hero-signal {
+      position: absolute;
+      right: -6%;
+      top: 46%;
+      transform: translateY(-50%);
+      width: min(460px, 60vw);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 5% 4.2rem;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent2);
+      border-radius: 2px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title .claim-word { color: var(--claim); }
+    .hero-title .fact-word { color: var(--fact); }
+    .hero-subtitle {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-meta-item {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent2);
+      text-transform: uppercase;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.8rem 20px 4rem;
+    }
+    .section-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin: 3rem 0 1.1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--accent);
+      position: relative;
+    }
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .article-body p {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+    .article-body strong { font-weight: 600; color: var(--text); }
+    .article-body em { font-style: italic; color: var(--text-muted); }
+
+    /* ── DIVIDER ── */
+    .signal-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 3rem 0;
+    }
+    .signal-divider .sdiv-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+    .signal-divider .sdiv-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      opacity: 0.7;
+    }
+
+    /* ── ACCORDION KASUS (stack ke bawah, bukan menyamping) ── */
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 1.5rem 0 2rem;
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .case-card.open { border-color: var(--accent); }
+    .case-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .case-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .case-header-text { flex: 1; min-width: 0; }
+    .case-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+    .case-hint {
+      font-size: 0.7rem;
+      color: var(--accent2);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .case-card.open .case-hint { display: none; }
+    .case-chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      transition: transform 0.35s ease, background 0.2s;
+    }
+    .case-card.open .case-chevron {
+      transform: rotate(180deg);
+      background: var(--surface2);
+      color: var(--text);
+    }
+    .case-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s ease;
+    }
+    .case-card.open .case-body { grid-template-rows: 1fr; }
+    .case-body-inner { overflow: hidden; }
+    .case-content { padding: 0 18px 20px; }
+
+    /* ── PHOTO PLACEHOLDER ── */
+    .photo-block {
+      margin: 1.5rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .photo-placeholder {
+      aspect-ratio: 4 / 5;
+      max-height: 380px;
+      background: linear-gradient(135deg, var(--surface2), var(--surface));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-faint);
+      border-bottom: 1px solid var(--border);
+    }
+    .photo-placeholder svg { width: 44px; height: 44px; opacity: 0.5; }
+    .photo-placeholder span {
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .photo-caption {
+      padding: 14px 18px;
+    }
+    .photo-caption .pc-headline {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .photo-caption .pc-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--accent2);
+      text-decoration: none;
+      margin-top: 4px;
+    }
+    .photo-caption .pc-source:hover { text-decoration: underline; }
+
+    /* ── CLAIM BOX ── */
+    .claim-box {
+      background: var(--claim-glow);
+      border: 1px solid rgba(240,151,90,0.3);
+      border-left: 4px solid var(--claim);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.4rem;
+      margin: 1.5rem 0;
+    }
+    .claim-box .cb-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--claim);
+      margin-bottom: 6px;
+    }
+    .claim-box p {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.96rem;
+      font-style: italic;
+      color: var(--text) !important;
+      margin: 0 !important;
+    }
+
+    /* ── TIMELINE ── */
+    .case-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 1.8rem 0;
+    }
+    .tl-step {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-left: 2px solid var(--border);
+      padding-left: 1.4rem;
+      margin-left: 8px;
+      position: relative;
+    }
+    .tl-step::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 1.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent2);
+    }
+    .tl-step.is-resolution::before { border-color: var(--fact); }
+    .tl-step.is-peak::before { border-color: var(--claim); }
+    .tl-step:last-child { border-left-color: transparent; }
+    .tl-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      padding-top: 2px;
+    }
+    .tl-step.is-peak .tl-tag { color: var(--claim); }
+    .tl-step.is-resolution .tl-tag { color: var(--fact); }
+    .tl-body-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.94rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .tl-body-text strong { font-weight: 600; }
+
+    @media (max-width: 500px) {
+      .tl-step { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+
+    /* ── FRAMING TABLE ── */
+    .framing-table-wrap { overflow-x: auto; margin: 1.8rem 0; }
+    .framing-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-width: 560px;
+    }
+    .framing-table th, .framing-table td {
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .framing-table thead th {
+      background: var(--surface2);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .framing-table tbody tr:last-child td { border-bottom: none; }
+    .framing-table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+    .framing-table td:nth-child(2) { color: var(--claim); }
+    .framing-table td:nth-child(3) { color: var(--fact); }
+
+    /* Tabel jadi kartu vertikal di HP */
+    @media (max-width: 640px) {
+      .framing-table-wrap { overflow-x: visible; }
+      .framing-table { min-width: 0; border: none; }
+      .framing-table thead { display: none; }
+      .framing-table, .framing-table tbody, .framing-table tr, .framing-table td { display: block; width: 100%; }
+      .framing-table tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 4px 0;
+        overflow: hidden;
+      }
+      .framing-table td {
+        border-bottom: 1px solid var(--border);
+        padding: 10px 14px;
+        white-space: normal;
+      }
+      .framing-table td:last-child { border-bottom: none; }
+      .framing-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        margin-bottom: 4px;
+      }
+      .framing-table td:first-child { font-size: 0.95rem; }
+    }
+
+    /* ── PRINCIPLE LIST ── */
+    .principle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 1.8rem 0;
+    }
+    .principle-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .principle-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--accent2);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 30px;
+    }
+    .principle-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .principle-text strong { font-weight: 600; }
+
+    /* ── BACA JUGA ── */
+    /* ── BACA JUGA (kartu + tombol) ── */
+    .baca-juga-wrap { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 14px; }
+    .baca-juga-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .baca-juga-card {
+      background: linear-gradient(135deg, var(--surface2), var(--surface));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      padding: 20px 22px;
+    }
+    .bjc-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .bjc-desc {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .bjc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .bjc-btn:hover { background: var(--accent2); transform: translateX(2px); }
+
+    /* ── SOURCES ── */
+    .sources { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .sources h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+      margin-bottom: 1rem;
+    }
+    .sources ol { padding-left: 1.3rem; }
+    .sources ol li {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      line-height: 1.6;
+      margin-bottom: 0.4rem;
+    }
+    .sources ol li a { color: var(--accent2); text-decoration: none; word-break: break-all; }
+    .sources ol li a:hover { text-decoration: underline; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .hero { min-height: 80vh; }
+      .hero-content { padding: 2.4rem 5% 2.8rem; }
+      .hero-signal { width: 46vw; right: -8%; top: 50%; opacity: 0.5; }
+      .article-wrap { padding: 2.2rem 14px 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <svg class="hero-circuit" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <g stroke="rgba(96,165,250,0.18)" stroke-width="1.5" fill="none">
+      <path d="M0 80 H180 L210 110 H400"/>
+      <path d="M0 220 H120 L150 250 H320 L350 280 H600"/>
+      <path d="M800 60 H620 L590 90 H460"/>
+      <path d="M800 380 H650 L620 350 H430 L400 380 H240"/>
+      <path d="M100 500 V400 L130 370 V260"/>
+      <path d="M700 500 V420 L670 390 V300"/>
+    </g>
+    <g fill="rgba(96,165,250,0.35)">
+      <circle cx="210" cy="110" r="4"/>
+      <circle cx="400" cy="110" r="3"/>
+      <circle cx="350" cy="280" r="4"/>
+      <circle cx="590" cy="90" r="3"/>
+      <circle cx="430" cy="380" r="4"/>
+      <circle cx="130" cy="370" r="3"/>
+      <circle cx="670" cy="390" r="3"/>
+    </g>
+  </svg>
+
+  <div class="hero-signal">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="sigGlow">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#sigGlow)" opacity="0.85">
+        <circle cx="200" cy="200" r="30" fill="#60a5fa"/>
+        <circle cx="200" cy="200" r="70" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.5"/>
+        <circle cx="200" cy="200" r="115" fill="none" stroke="#60a5fa" stroke-width="1.5" opacity="0.32"/>
+        <circle cx="200" cy="200" r="160" fill="none" stroke="#f0975a" stroke-width="1.5" opacity="0.24" stroke-dasharray="6 8"/>
+      </g>
+      <g fill="#0d1220" opacity="0.95">
+        <path d="M186 190 L200 176 L214 190 L214 224 L186 224 Z"/>
+      </g>
+      <text x="200" y="205" font-family="DM Sans, sans-serif" font-size="13" fill="#0d1220" text-anchor="middle" font-weight="700">?</text>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Teknologi &amp; Media</div>
+    <h1 class="hero-title">Mengapa Ilmuwan Indonesia<br/><span class="claim-word">Tidak Dihargai</span> di Negara Sendiri?</h1>
+    <p class="hero-subtitle">Dari mobil listrik yang "ditolak" hingga bahan bakar air yang "diremehkan": inilah kisah-kisah ilmuwan Indonesia yang harus mengadu nasib ke luar negeri karena negerinya sendiri tak kunjung menghargai.</p>
+    <div class="hero-meta">
+      <span class="hero-tag">Teknologi</span>
+      <span class="hero-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        ~11 menit baca
+      </span>
+      <span class="hero-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        KBDI, Teknologi
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ARTIKEL ══════════ -->
+<main class="article-wrap">
+  <div class="article-body">
+
+    <p class="reveal">Kita semua pernah membacanya di linimasa: <em>"Penemu asal Indonesia ini diabaikan pemerintah, kini karyanya diakui dunia."</em> Kisah semacam ini muncul berkali-kali dengan tokoh berbeda: seorang insinyur brilian, idenya ditolak atau diremehkan di Tanah Air, lalu ia terbang ke luar negeri, dan di sanalah bakatnya akhirnya dihargai. Polanya selalu sama: negeri sendiri gagal melihat potensi anak bangsanya, dunia luar yang lebih dulu mengakui.</p>
+
+    <p class="reveal">Cerita ini memancing amarah sekaligus kebanggaan. Amarah pada sistem yang dianggap tidak becus merawat talenta, dan bangga pada sosok yang tetap berprestasi meski "dizalimi" negaranya sendiri. Tidak heran kisah semacam ini selalu viral, dibagikan ribuan kali, dan dijadikan bukti betapa Indonesia tidak menghargai ilmuwannya.</p>
+
+    <p class="reveal">Artikel ini menelusuri empat kisah yang paling sering beredar dengan pola tersebut: Ricky Elson dan mobil listrik nasional, Khoirul Anwar dan 4G LTE, Warsito P. Taruno dan alat terapi kanker, serta Aryanto Misel dan Nikuba. Tap tiap kasus untuk membaca versi yang selama ini beredar, lengkap dengan sumber yang menyebarkannya.</p>
+
+    <div class="signal-divider reveal">
+      <div class="sdiv-line"></div>
+      <div class="sdiv-icons">📡 ↔ 📰</div>
+      <div class="sdiv-line"></div>
+    </div>
+
+    <!-- ══ ACCORDION KASUS ══ -->
+    <h2 class="section-heading reveal">Empat Kasus, Satu Pola</h2>
+    <p class="reveal">Tap salah satu kasus untuk melihat bagaimana narasinya terbentuk di media, dari titik viral hingga resolusi yang jarang terekspos.</p>
+
+    <div class="case-list reveal">
+
+      <!-- KASUS 1 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">⚡</div>
+          <div class="case-header-text">
+            <div class="case-title">Ricky Elson: Mobil Listrik Nasional</div>
+            <div class="case-hint">Tap untuk baca</div>
+          </div>
+          <div class="case-chevron">▾</div>
+        </div>
+        <div class="case-body">
+          <div class="case-body-inner">
+            <div class="case-content">
+              <div class="photo-block">
+                <img src="https://edukbdi.github.io/ilmuanindonesia/RickyElson.jpg" alt="Ricky Elson" style="width:100%; display:block; height:auto;" loading="lazy" />
+                <div class="photo-caption">
+                  <div class="pc-headline">"Ditolak di Negeri Sendiri, Dipinang Negara Asing"</div>
+                  <a class="pc-source" href="https://www.instagram.com/p/DK5w9oXyKdU/" target="_blank">🔗 Lihat postingan viral →</a>
+                </div>
+              </div>
+
+              <div class="claim-box">
+                <div class="cb-label">Klaim yang Viral</div>
+                <p>Postingan viral menyebut Ricky Elson "ditolak di negeri sendiri karena gagal uji emisi, padahal tanpa emisi, hingga dipinang negara asing." Framing ini menempatkan Indonesia sebagai pihak yang menyia-nyiakan, dan Jepang sebagai pihak yang "meminang" kembali.</p>
+              </div>
+
+              <div class="case-timeline">
+                <div class="tl-step">
+                  <div class="tl-tag">Sebelum 2012</div>
+                  <div class="tl-body-text">Ricky Elson berkarier 14 tahun di Nidec Corporation, Jepang, produsen motor listrik terbesar di dunia. Ia memegang <strong>14 paten internasional</strong> atas namanya sendiri dan bertanggung jawab atas sekitar 80% produk riset Nidec saat itu.</div>
+                </div>
+                <div class="tl-step">
+                  <div class="tl-tag">2012</div>
+                  <div class="tl-body-text">Menteri BUMN Dahlan Iskan membujuknya pulang untuk membangun mobil listrik nasional. Ricky bekerja informal tanpa gaji tetap; Dahlan sampai menghibahkan sebagian gajinya sebagai menteri untuk membiayai proyek ini.</div>
+                </div>
+                <div class="tl-step">
+                  <div class="tl-tag">2013</div>
+                  <div class="tl-body-text">Prototipe Selo dan Gendhis selesai dan dipamerkan di KTT APEC Bali. Media menyoroti narasi <strong>"putra bangsa pulang membawa teknologi kelas dunia."</strong></div>
+                </div>
+                <div class="tl-step is-peak">
+                  <div class="tl-tag">Puncak Viral, April 2014 &amp; 2015</div>
+                  <div class="tl-body-text">April 2014, proyek mandek karena sertifikasi laik jalan tak kunjung keluar: izin ada di Kemenhub, sementara proyek dikoordinasi Kemenristek, dua lembaga yang tak sinkron. Ricky sempat memutuskan kembali ke Jepang, dan Menteri Dahlan Iskan menulis permintaan maaf terbuka: <strong>"Saya merasa bersalah. Salah besar."</strong> Setahun kemudian (23 Juni 2015), Sarjono Turin, Kepala Subdit Penyidikan Kejaksaan Agung yang menangani kasus dugaan korupsi dana proyek, menjawab pertanyaan wartawan soal masalah mobil itu dengan menyebut <strong>"tidak lolos uji emisi dan berbahaya untuk dibawa ke jalan raya."</strong> Menurut Ricky, jawaban itu diberikan tanpa validasi ke pihak yang punya kompetensi teknis, dan langsung dikutip media sebagai fakta, padahal istilah "uji emisi" sendiri sangat aneh untuk kendaraan listrik. Insinyur proyek lain, Dasep Ahmadi, terjerat dugaan korupsi dana proyek Rp32 miliar dari tiga BUMN.</div>
+                </div>
+                <div class="tl-step is-resolution">
+                  <div class="tl-tag">Resolusi (kurang terekspos)</div>
+                  <div class="tl-body-text">Meski sempat berniat kembali ke Jepang pada 2014, Ricky pada akhirnya <strong>memilih menetap di Indonesia</strong> dalam jangka panjang, bukan "dibuang" seperti framing yang beredar. Masalah teknis yang sebenarnya, menurut Ricky, adalah mobil belum diuji <strong>kelaikan jalan raya (bukan uji emisi)</strong>, karena memang sengaja dibuat sebagai prototipe. Kini ia tinggal di Ciheras, Tasikmalaya, beternak domba sambil mengembangkan turbin angin "Penari Langit" dan membina generasi muda, jauh dari sorotan media besar. Kasus hukum Dasep Ahmadi sendiri murni soal pengelolaan dana proyek, bukan soal kegagalan teknologi Ricky.</div>
+                </div>
+              </div>
+
+              <div class="baca-juga-eyebrow" style="margin-top:1.6rem;">🔍 Sumber Pembanding</div>
+              <a class="pc-source" href="https://www.liputan6.com/bisnis/read/2036556/pencipta-mobil-listrik-ri-balik-ke-jepang-dahlan-merasa-bersalah" target="_blank" style="margin-top:6px;">🔗 Liputan6: Dahlan Iskan mengaku "salah besar" (2014) →</a><br/>
+              <a class="pc-source" href="https://www.law-justice.co/artikel/70305/ironi-mobil-listrik-saya-menyesal-maafkan-saya/" target="_blank">🔗 Law-Justice: kondisi Ricky Elson di Ciheras saat ini →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KASUS 2 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">📶</div>
+          <div class="case-header-text">
+            <div class="case-title">Khoirul Anwar: 4G LTE</div>
+            <div class="case-hint">Tap untuk baca</div>
+          </div>
+          <div class="case-chevron">▾</div>
+        </div>
+        <div class="case-body">
+          <div class="case-body-inner">
+            <div class="case-content">
+              <div class="photo-block">
+                <img src="https://edukbdi.github.io/ilmuanindonesia/khoirulanwar.jpg" alt="Khoirul Anwar" style="width:100%; display:block; height:auto;" loading="lazy" />
+                <div class="photo-caption">
+                  <div class="pc-headline">"Idenya Dianggap Gila, Ditertawakan dan Dicemooh"</div>
+                  <a class="pc-source" href="https://www.instagram.com/p/DWVZB8xD5jl/" target="_blank">🔗 Lihat postingan viral →</a>
+                </div>
+              </div>
+
+              <div class="claim-box">
+                <div class="cb-label">Klaim yang Viral</div>
+                <p>Postingan viral menyebut ide-ide Khoirul Anwar "dianggap terlalu muluk dan sulit diwujudkan" dengan "dukungan riset yang sangat minim" di Indonesia. Di Jepang ia disebut mendapat "fasilitas, kepercayaan, dan penghargaan" yang tidak ia temukan di tanah kelahirannya, dan namanya "lebih dulu dikenal di kancah internasional sebelum diapresiasi negeri sendiri."</p>
+              </div>
+
+              <div class="case-timeline">
+                <div class="tl-step">
+                  <div class="tl-tag">2005</div>
+                  <div class="tl-body-text">Khoirul menempuh studi S2 dan S3 di Jepang sejak awal, bukan karena ditolak atau kekurangan dukungan di Indonesia lebih dulu. Di sana ia mengembangkan konsep dua-FFT yang menjadi salah satu prinsip dasar teknik SC-FDMA di uplink 4G LTE, bukan "menemukan" 4G LTE secara keseluruhan seperti sering diklaim.</div>
+                </div>
+                <div class="tl-step is-peak">
+                  <div class="tl-tag">Puncak Viral</div>
+                  <div class="tl-body-text">Narasi menggambarkan Indonesia tidak mendukung hasil karyanya sehingga ia harus membuktikan diri di Jepang dulu sebelum "diapresiasi negeri sendiri." Framing ini membuat seolah pengakuan dari Indonesia baru datang belakangan, sebagai reaksi atas pengakuan dunia luar.</div>
+                </div>
+                <div class="tl-step">
+                  <div class="tl-tag">Konteks yang hilang</div>
+                  <div class="tl-body-text">Riset S2 dan S3 di Jepang memang lazim mendapat fasilitas laboratorium dan pembiayaan yang lebih besar, karena itu memang bagian dari sistem pendidikan pascasarjana di sana, bukan bukti bahwa Indonesia menolaknya lebih dulu. Ini pola umum: banyak periset Indonesia melanjutkan studi ke luar negeri untuk akses fasilitas riset, tanpa itu berarti mereka "diusir" atau "tidak didukung" di negeri asal.</div>
+                </div>
+                <div class="tl-step is-resolution">
+                  <div class="tl-tag">Resolusi (kurang terekspos)</div>
+                  <div class="tl-body-text">Pemerintah Indonesia memberinya <strong>Habibie Award</strong> dan <strong>Satyalancana Karya Satya</strong>, penghargaan resmi dari negara sendiri. Klaim "baru diapresiasi negeri sendiri setelah dunia mengakui" tidak sepenuhnya akurat, karena penghargaan itu datang dari institusi negara secara resmi, bukan sekadar validasi sosial belakangan.</div>
+                </div>
+              </div>
+
+              <div class="baca-juga-eyebrow" style="margin-top:1.6rem;">🔍 Catatan</div>
+              <div class="pc-source" style="margin-top:6px; cursor:default;">ℹ️ Ada versi viral lain (lebih lama, dari artikel Dream.co.id 2016) yang mengklaim idenya "ditertawakan ilmuwan Jepang dan Australia." TurnBackHoax.ID menelusuri klaim itu tidak berdasar, klik untuk baca:</div>
+              <a class="pc-source" href="https://turnbackhoax.id/2016/03/16/klarifikasi-edukasi-penemu-4g-lte-dari-indonesia/" target="_blank">🔗 TurnBackHoax.ID: klarifikasi klaim "ditertawakan" →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KASUS 3 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">🔬</div>
+          <div class="case-header-text">
+            <div class="case-title">Warsito P. Taruno: ECVT/ECCT</div>
+            <div class="case-hint">Tap untuk baca</div>
+          </div>
+          <div class="case-chevron">▾</div>
+        </div>
+        <div class="case-body">
+          <div class="case-body-inner">
+            <div class="case-content">
+              <div class="photo-block">
+                <img src="https://edukbdi.github.io/ilmuanindonesia/warsito.jpg" alt="Warsito P. Taruno" style="width:100%; display:block; height:auto;" loading="lazy" />
+                <div class="photo-caption">
+                  <div class="pc-headline">"Penyembuh Kanker Diakui NASA, Kliniknya Malah Ditutup"</div>
+                  <a class="pc-source" href="https://www.instagram.com/p/DPQG_Dwj7T4/" target="_blank">🔗 Lihat postingan viral →</a>
+                </div>
+              </div>
+
+              <div class="claim-box">
+                <div class="cb-label">Klaim yang Viral</div>
+                <p>Postingan viral menyebut Warsito sebagai "penemu alat penyembuh kanker tanpa operasi yang sudah diakui NASA dan Jepang," namun kliniknya "ditutup pemerintah karena tak dianggap sesuai standar medis." Framing ini membingkai penutupan sebagai pemerintah yang tidak menghargai prestasi dunia.</p>
+              </div>
+
+              <div class="case-timeline">
+                <div class="tl-step">
+                  <div class="tl-tag">Sebelumnya</div>
+                  <div class="tl-body-text"><strong>ECVT</strong> (Electrical Capacitance Volume Tomography), alat pemindai, bukan alat terapi, berhasil dipatenkan di AS dan dipakai NASA untuk aplikasi non-medis seperti inspeksi objek pesawat. Warsito menerima <strong>BJ Habibie Award 2010</strong> atas pencapaian ini.</div>
+                </div>
+                <div class="tl-step">
+                  <div class="tl-tag">Sejak 2012</div>
+                  <div class="tl-body-text">Warsito mengembangkan alat berbeda, <strong>ECCT</strong> (Electro-Capacitive Cancer Therapy), diklaim sebagai terapi kanker berbasis medan listrik, dan mulai menerima pasien langsung di klinik pribadinya. Narasi viral sering mencampur ECVT dan ECCT jadi satu alat yang sama, meminjam kredibilitas ECVT yang sudah terverifikasi untuk melegitimasi ECCT yang klaim efikasinya belum teruji.</div>
+                </div>
+                <div class="tl-step is-peak">
+                  <div class="tl-tag">Puncak Viral, akhir 2015</div>
+                  <div class="tl-body-text">Kemenkes menutup penerimaan pasien baru di klinik karena terapi dijalankan tanpa melalui tahapan uji klinis yang semestinya. Awal 2016, tim gabungan Kemenkes, Kemenristekdikti, LIPI, dan Komite Penanggulangan Kanker Nasional menyatakan keamanan dan efikasi ECCT <strong>belum dapat disimpulkan secara ilmiah</strong>. Narasi viral membingkai ini sebagai "kepedihan pasien yang kehilangan harapan," tanpa membahas risiko pasien menunda pengobatan konvensional berbasis bukti demi terapi yang belum tervalidasi.</div>
+                </div>
+                <div class="tl-step is-resolution">
+                  <div class="tl-tag">Resolusi (kurang terekspos)</div>
+                  <div class="tl-body-text">Menristekdikti Mohammad Nasir pada Februari 2016 justru mengumumkan akan <strong>memfasilitasi uji coba lanjutan ECCT di 14 rumah sakit pendidikan</strong> di seluruh Indonesia, bukan pengabaian, melainkan permintaan pembuktian ilmiah standar yang wajar untuk klaim menyembuhkan kanker. Bagian ini nyaris tidak pernah muncul di postingan viral yang berhenti tepat di adegan penutupan klinik.</div>
+                </div>
+              </div>
+
+              <div class="baca-juga-eyebrow" style="margin-top:1.6rem;">🔍 Sumber Pembanding</div>
+              <a class="pc-source" href="https://kebijakankesehatanindonesia.net/alat-terapi-kanker-temuan-warsito-akan-diujicoba-di-14-rs-pendidikan/" target="_blank" style="margin-top:6px;">🔗 Menristekdikti umumkan uji coba di 14 RS pendidikan →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KASUS 4 -->
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-icon">💧</div>
+          <div class="case-header-text">
+            <div class="case-title">Aryanto Misel: Nikuba</div>
+            <div class="case-hint">Tap untuk baca</div>
+          </div>
+          <div class="case-chevron">▾</div>
+        </div>
+        <div class="case-body">
+          <div class="case-body-inner">
+            <div class="case-content">
+              <div class="photo-block">
+                <img src="https://edukbdi.github.io/ilmuanindonesia/aryantomisel.jpg" alt="Aryanto Misel" style="width:100%; display:block; height:auto;" loading="lazy" />
+                <div class="photo-caption">
+                  <div class="pc-headline">"Diremehkan Negeri Sendiri, Malah Diundang Ferrari dan Ducati"</div>
+                  <a class="pc-source" href="https://www.instagram.com/p/CuO98bZPGF_/" target="_blank">🔗 Lihat postingan viral →</a>
+                </div>
+              </div>
+
+              <div class="claim-box">
+                <div class="cb-label">Klaim yang Viral</div>
+                <p>Postingan viral mengklaim Aryanto Misel "berhasil dikontrak" oleh Ferrari, Ducati, dan bahkan Lamborghini setelah presentasinya di Italia, seolah membuktikan Nikuba benar bekerja meski "diremehkan" ilmuwan BRIN di dalam negeri.</p>
+              </div>
+
+              <div class="case-timeline">
+                <div class="tl-step">
+                  <div class="tl-tag">Mei 2022</div>
+                  <div class="tl-body-text">Nikuba, alat elektrolisis yang diklaim mengubah air jadi bahan bakar hidrogen, viral, dipasang di motor Babinsa Kodam III/Siliwangi, dan ditinjau langsung oleh Prabowo Subianto (saat itu Menhan).</div>
+                </div>
+                <div class="tl-step">
+                  <div class="tl-tag">2022 hingga 2023</div>
+                  <div class="tl-body-text">Media menjuluki Aryanto <strong>"Profesor dari Kampung."</strong> Peneliti BRIN, Arifin Nur, menyatakan skeptis secara ilmiah: jika Nikuba benar bekerja, semestinya Aryanto sudah menang kompetisi dunia dan dikontrak perusahaan luar negeri. Argumen ilmiah ini lalu dibingkai media sebagai "diremehkan," bukan sebagai kehati-hatian akademik yang wajar.</div>
+                </div>
+                <div class="tl-step is-peak">
+                  <div class="tl-tag">Puncak Viral, Juli 2023</div>
+                  <div class="tl-body-text">Aryanto diundang ke Milan selama 17 hari, dengan empat hari presentasi di depan insinyur Ferrari dan Lamborghini. Headline media saat itu bernada <strong>"diremehkan di negeri sendiri, dilirik raksasa otomotif dunia."</strong> Sebagian versi bahkan mengklaim ia "berhasil dikontrak" ketiga perusahaan tersebut, klaim yang tidak didukung dokumen atau konfirmasi resmi dari pihak manapun.</div>
+                </div>
+                <div class="tl-step is-resolution">
+                  <div class="tl-tag">Resolusi (nyaris tak terekspos)</div>
+                  <div class="tl-body-text">Faktanya, menurut pengakuan Aryanto sendiri ke media, ia <strong>pulang tanpa kesepakatan apa pun</strong>. Pihak Ferrari dan Lamborghini tidak pernah membahas kompensasi Rp15 miliar yang ia minta, dan ia malah diminta memperbaiki alat sejenis buatan Rumania. Ia mengaku kecewa dan menyesal datang jauh-jauh ke Italia. Klaim inti Nikuba sendiri bertentangan dengan hukum kekekalan energi (termodinamika): elektrolisis air selalu membutuhkan energi listrik lebih besar daripada energi hidrogen yang dihasilkan. Berbeda dari tiga kasus lain, narasi Nikuba tidak sekadar dibumbui, tapi <strong>hasil akhirnya dibalik total</strong> dari "kecewa dan pulang tangan kosong" menjadi "sukses dikontrak."</div>
+                </div>
+              </div>
+
+              <div class="baca-juga-eyebrow" style="margin-top:1.6rem;">🔍 Sumber Pembanding</div>
+              <a class="pc-source" href="https://teknologi.bisnis.com/read/20230711/84/1673784/aryanto-kecewa-nikuba-bakal-dijual-rp15-miliar-untuk-perpanjang-riset" target="_blank" style="margin-top:6px;">🔗 Bisnis.com: pengakuan asli Aryanto Misel pasca-Italia →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="signal-divider reveal">
+      <div class="sdiv-line"></div>
+      <div class="sdiv-icons">📡 ↔ 📰</div>
+      <div class="sdiv-line"></div>
+    </div>
+
+    <!-- ══ POLA FRAMING ══ -->
+    <h2 class="section-heading reveal">Pola Framing yang Berulang</h2>
+    <p class="reveal">Keempat kasus di atas, sesahih apa pun prestasi di baliknya, menunjukkan pola framing media yang nyaris identik.</p>
+
+    <div class="framing-table-wrap reveal">
+      <table class="framing-table">
+        <thead>
+          <tr><th>Kasus</th><th>Diksi di Puncak Viral</th><th>Fakta yang Kurang Terekspos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="Kasus">Mobil Listrik</td><td data-label="Diksi di Puncak Viral">"Gagal uji emisi"</td><td data-label="Fakta yang Kurang Terekspos">Masalah administratif &amp; dugaan korupsi dana proyek</td></tr>
+          <tr><td data-label="Kasus">Khoirul Anwar</td><td data-label="Diksi di Puncak Viral">"Ditertawakan ilmuwan asing"</td><td data-label="Fakta yang Kurang Terekspos">Klaim tak terverifikasi; justru dapat penghargaan negara</td></tr>
+          <tr><td data-label="Kasus">Warsito Taruno</td><td data-label="Diksi di Puncak Viral">"Dizalimi Kemenkes"</td><td data-label="Fakta yang Kurang Terekspos">Diminta uji klinis standar; justru didanai lanjut</td></tr>
+          <tr><td data-label="Kasus">Nikuba</td><td data-label="Diksi di Puncak Viral">"Dilirik Ferrari, diremehkan BRIN"</td><td data-label="Fakta yang Kurang Terekspos">Ditolak karena soal kompensasi; BRIN hadir langsung</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.03em; margin:2rem 0 1rem; color:var(--text);" class="reveal">Empat Prinsip untuk Mengenali Framing Serupa</h3>
+
+    <div class="principle-list reveal">
+      <div class="principle-item">
+        <div class="principle-num">1</div>
+        <div class="principle-text"><strong>Curigai diksi yang terlalu emosional.</strong> Kata seperti "dibuang", "dizalimi", atau "ditertawakan" seringkali dipilih karena efek dramatisnya, bukan karena paling akurat menggambarkan kejadian.</div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">2</div>
+        <div class="principle-text"><strong>Cari resolusi cerita, bukan cuma puncaknya.</strong> Berita paling viral biasanya berhenti di titik paling dramatis, padahal hasil akhirnya sering jauh lebih membosankan dan tidak dibagikan sebanyak versi awalnya.</div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">3</div>
+        <div class="principle-text"><strong>Bedakan masalah prosedur dari permusuhan.</strong> Sertifikasi, uji klinis, atau audit dana proyek adalah proses standar yang berlaku untuk siapa saja, bukan otomatis berarti pemerintah "anti-inovasi."</div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-num">4</div>
+        <div class="principle-text"><strong>Cek siapa yang bicara dan apa kepentingannya.</strong> Dalam beberapa kasus, narasi "diabaikan" datang dari klaim sepihak si penemu sendiri, tanpa verifikasi independen dari pihak yang disebut mengabaikannya.</div>
+      </div>
+    </div>
+
+    <div class="baca-juga-wrap reveal">
+      <div class="baca-juga-eyebrow">📖 Baca Lebih Lanjut</div>
+
+      <div class="baca-juga-card">
+        <div class="bjc-title">Bagaimana Media Menggiring Opinimu</div>
+        <div class="bjc-desc">Pelajari mekanisme framing, pemilihan diksi, dan pemotongan konteks yang membentuk persepsi publik, termasuk pada kasus-kasus di artikel ini.</div>
+        <a class="bjc-btn" href="https://edukbdi.github.io/mediasosial/" target="_blank">Baca Artikel Lengkap →</a>
+      </div>
+
+      <div class="baca-juga-card">
+        <div class="bjc-title">Nikuba dan Bahan Bakar Air: Perusahaan Minyak Global Menyingkirkan Ilmuwan?</div>
+        <div class="bjc-desc">Bedah lebih dalam klaim teknologi bahan bakar air Nikuba, dasar ilmiahnya, dan mitos konspirasi industri minyak yang sering menyertainya.</div>
+        <a class="bjc-btn" href="https://edukbdi.github.io/bahanbakaralternatif/" target="_blank">Baca Artikel Lengkap →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sources reveal">
+    <h3>Sumber &amp; Referensi</h3>
+    <ol>
+      <li>Liputan6.com (14 April 2014). <em>Pencipta Mobil Listrik RI Balik ke Jepang, Dahlan Merasa Bersalah.</em> <a href="https://www.liputan6.com/bisnis/read/2036556/pencipta-mobil-listrik-ri-balik-ke-jepang-dahlan-merasa-bersalah" target="_blank">liputan6.com</a></li>
+      <li>Law-Justice.co. <em>Ironi Mobil Listrik, Saya Menyesal, Maafkan Saya.</em> Kondisi Ricky Elson di Ciheras. <a href="https://www.law-justice.co/artikel/70305/ironi-mobil-listrik-saya-menyesal-maafkan-saya/" target="_blank">law-justice.co</a></li>
+      <li>TurnBackHoax.ID (2016). <em>Klarifikasi, Edukasi: Penemu 4G LTE dari Indonesia.</em> <a href="https://turnbackhoax.id/2016/03/16/klarifikasi-edukasi-penemu-4g-lte-dari-indonesia/" target="_blank">turnbackhoax.id</a></li>
+      <li>Kebijakan Kesehatan Indonesia (Feb 2016). <em>Alat Terapi Kanker Temuan Warsito Akan Diujicoba di 14 RS Pendidikan.</em> <a href="https://kebijakankesehatanindonesia.net/alat-terapi-kanker-temuan-warsito-akan-diujicoba-di-14-rs-pendidikan/" target="_blank">kebijakankesehatanindonesia.net</a></li>
+      <li>Antaranews (Feb 2016). <em>Kemenkes: ECCT dikembangkan Warsito belum uji klinis.</em> <a href="https://www.antaranews.com/berita/543571/kemenkes-ecct-dikembangkan-warsito-belum-uji-klinis" target="_blank">antaranews.com</a></li>
+      <li>Bisnis.com (11 Juli 2023). <em>Aryanto Kecewa, Nikuba Bakal Dijual Rp15 Miliar untuk Perpanjang Riset.</em> <a href="https://teknologi.bisnis.com/read/20230711/84/1673784/aryanto-kecewa-nikuba-bakal-dijual-rp15-miliar-untuk-perpanjang-riset" target="_blank">bisnis.com</a></li>
+      <li>Penjelasan prinsip termodinamika elektrolisis air terkait klaim bahan bakar air.</li>
+    </ol>
+  </div>
+
+</main>
+
+<!-- ══════════ SCRIPT ══════════ -->
+<script>
+  /* Accordion kasus */
+  document.querySelectorAll('.case-card').forEach(card => {
+    const header = card.querySelector('.case-header');
+    header.addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+  });
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- Header/Footer KBDI -->
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>

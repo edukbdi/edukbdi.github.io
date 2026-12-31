@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Judi Online: Perangkap yang Menghancurkan | KBDI</title>
+  <meta name="description" content="Dari dompet pekerja harian hingga nilai tukar rupiah — bagaimana industri ilegal ini merampok segalanya secara sistematis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a; --bg2: #111; --surface: #1a1a1a; --surface2: #222;
+      --border: #2a2a2a; --text: #e8e6e1; --text-muted: #8a8580; --text-dim: #555;
+      --accent: #e87722; --danger: #c0392b; --danger-dark: #8b0000;
+      --danger-glow: rgba(192,57,43,0.12); --gold: #c9a84c;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-ui: 'DM Sans', sans-serif;
+      --radius: 4px; --radius-lg: 8px; --max-w: 780px;
+    }
+    html.light {
+      --bg: #f2ede6; --bg2: #ece6de; --surface: #ddd6cc; --surface2: #d5cdc2;
+      --border: #c8bfb4; --text: #1a1714; --text-muted: #6b6358; --text-dim: #9a9088;
+      --danger-glow: rgba(192,57,43,0.07);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 18px; line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; background: #050505; }
+    .hero-photo { position: absolute; inset: 0; background-image: url('https://images.pexels.com/photos/1542252/pexels-photo-1542252.jpeg?auto=compress&cs=tinysrgb&w=1200'); background-size: cover; background-position: center 30%; opacity: 0.5; filter: saturate(0.35) contrast(1.15); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(5,5,5,0.2) 0%, rgba(5,5,5,0.45) 25%, rgba(10,0,0,0.82) 60%, rgba(10,0,0,0.97) 100%); }
+    .hero-tint { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 35%, rgba(139,0,0,0.2) 0%, transparent 60%); }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); pointer-events: none; z-index: 1; }
+
+    /* HERO SLOT DECORATION */
+    .hero-slot-wrap { position: absolute; right: clamp(-40px,-3vw,0px); top: 50%; transform: translateY(-50%); width: clamp(200px,38vw,480px); opacity: 0.32; pointer-events: none; z-index: 2; }
+    html.light .hero-slot-wrap { opacity: 0.14; }
+    .hsm { width: 100%; background: #1a0505; border: 2px solid #4a1010; border-radius: clamp(12px,2vw,20px); overflow: hidden; position: relative; }
+    .hsm-top { background: #2a0808; padding: clamp(8px,1.5vw,14px) clamp(10px,2vw,20px); border-bottom: 2px solid #1a0404; display: flex; justify-content: space-between; align-items: center; }
+    .hsm-lights { display: flex; gap: 6px; }
+    .hsm-light { width: clamp(7px,1.2vw,11px); height: clamp(7px,1.2vw,11px); border-radius: 50%; background: #5a1515; transition: background .15s, box-shadow .15s; }
+    .hsm-light.on { background: #ff4444; box-shadow: 0 0 6px #ff4444; }
+    .hsm-logo { font-family: var(--font-display); font-size: clamp(14px,2.2vw,22px); letter-spacing: .12em; color: #c0392b; }
+    .hsm-reels { display: flex; gap: clamp(5px,1vw,10px); padding: clamp(10px,1.5vw,16px); background: #0d0303; justify-content: center; }
+    .hsm-reel-outer { flex: 1; height: clamp(90px,14vw,160px); background: #080101; border: 1.5px solid #2a0808; border-radius: 5px; overflow: hidden; position: relative; }
+    .hsm-reel-outer::before, .hsm-reel-outer::after { content: ''; position: absolute; left: 0; right: 0; height: 28px; z-index: 5; pointer-events: none; }
+    .hsm-reel-outer::before { top: 0; background: linear-gradient(to bottom, #080101, transparent); }
+    .hsm-reel-outer::after { bottom: 0; background: linear-gradient(to top, #080101, transparent); }
+    .hsm-reel-inner { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+    .hsm-sym { width: 100%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hsm-payline { position: absolute; left: -3px; right: -3px; top: 50%; transform: translateY(-50%); height: 1.5px; background: rgba(192,57,43,.8); z-index: 10; }
+    .hsm-cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 1.2s; }
+    .hsm-bottom { background: #150505; padding: clamp(8px,1.2vw,12px) clamp(10px,1.5vw,16px); border-top: 1.5px solid #2a0808; display: flex; gap: 8px; }
+    .hsm-credit { flex: 1; background: #0d0303; border: 1px solid #2a0808; border-radius: 5px; padding: 5px 8px; text-align: center; }
+    .hsm-clabel { font-family: var(--font-ui); font-size: clamp(7px,1vw,9px); letter-spacing: .12em; color: #5a2020; text-transform: uppercase; display: block; }
+    .hsm-cval { font-family: var(--font-ui); font-size: clamp(10px,1.5vw,13px); font-weight: 700; color: #c0392b; }
+
+    /* HERO CONTENT */
+    .hero-content { position: relative; z-index: 3; padding: clamp(40px,8vw,80px) clamp(20px,6vw,80px) clamp(50px,8vw,80px); max-width: 860px; animation: fadeUp 1s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-category { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--danger); }
+    .hero-category-line { width: 36px; height: 2px; background: var(--danger); flex-shrink: 0; }
+    .hero-warning { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border: 1.5px solid rgba(192,57,43,.5); border-radius: 3px; font-family: var(--font-ui); font-size: 13px; font-weight: 500; color: rgba(220,80,60,.95); margin-bottom: 24px; background: rgba(192,57,43,.08); letter-spacing: .02em; }
+    .hero-title { font-family: var(--font-display); line-height: .92; margin-bottom: 24px; }
+    .hero-title .line1 { display: block; font-size: clamp(52px,9vw,110px); color: #e8e6e1 !important; letter-spacing: .01em; }
+    .hero-title .line2 { display: block; font-size: clamp(60px,10.5vw,130px); color: var(--danger) !important; letter-spacing: .01em; }
+    .hero-title .line3 { display: block; font-size: clamp(46px,8vw,100px); color: #e8e6e1 !important; letter-spacing: .01em; }
+    .hero-sub { font-family: var(--font-body); font-style: italic; font-size: clamp(15px,2vw,19px); color: rgba(232,230,225,.7); line-height: 1.7; max-width: 540px; margin-bottom: 32px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-family: var(--font-ui); font-size: 12px; color: rgba(232,230,225,.45); }
+    .hero-meta-pill { padding: 5px 14px; border: 1px solid; border-radius: 20px; font-size: 11px; font-weight: 500; letter-spacing: .04em; }
+    .hero-meta-pill.danger { border-color: rgba(192,57,43,.5); color: var(--danger); }
+    .hero-meta-pill.accent { border-color: rgba(232,119,34,.4); color: var(--accent); }
+
+    /* REEL STRIP */
+    .reel-strip { position: absolute; bottom: 0; left: 0; right: 0; height: clamp(40px,6vw,54px); background: rgba(0,0,0,.75); border-top: 1px solid rgba(192,57,43,.2); display: flex; align-items: center; overflow: hidden; z-index: 4; }
+    .reel-track { display: flex; animation: reelScroll 20s linear infinite; white-space: nowrap; flex-shrink: 0; }
+    @keyframes reelScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .reel-item { display: inline-flex; align-items: center; gap: 8px; padding: 0 clamp(14px,2.5vw,28px); font-family: var(--font-ui); font-size: clamp(10px,1.5vw,12px); font-weight: 500; letter-spacing: .08em; color: #555; border-right: 1px solid #222; height: clamp(40px,6vw,54px); }
+    .reel-item.bad { color: rgba(192,57,43,.65); }
+    .reel-item span { font-size: clamp(12px,2vw,16px); }
+    .scroll-indicator { position: absolute; bottom: clamp(56px,8vw,72px); right: clamp(20px,5vw,60px); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.2); }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--danger), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+    /* ARTICLE */
+    .article-wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(16px,5vw,40px); }
+    .section { padding: clamp(36px,6vw,60px) 0 0; }
+
+    /* STAT */
+    .stat-block { margin: 44px 0; padding: 26px 30px; background: var(--surface); border-left: 4px solid var(--danger); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; position: relative; overflow: hidden; }
+    .stat-block::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--danger-glow), transparent 55%); pointer-events: none; }
+    .stat-number { font-family: var(--font-display); font-size: clamp(36px,7vw,66px); color: var(--danger); line-height: 1; margin-bottom: 8px; position: relative; }
+    .stat-label { font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; position: relative; }
+    .stat-source { font-family: var(--font-ui); font-size: 11px; color: var(--text-dim); margin-top: 8px; position: relative; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 14px; margin: 36px 0; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; transition: border-color .3s, transform .3s; position: relative; overflow: hidden; }
+    .stat-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--danger), transparent); opacity: 0; transition: opacity .3s; }
+    .stat-card:hover { border-color: rgba(192,57,43,.4); transform: translateY(-3px); }
+    .stat-card:hover::after { opacity: 1; }
+    .stat-card-icon { font-size: 24px; margin-bottom: 10px; }
+    .stat-card-num { font-family: var(--font-display); font-size: clamp(24px,4vw,38px); color: var(--danger); line-height: 1; margin-bottom: 8px; }
+    .stat-card-label { font-family: var(--font-ui); font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* DIVIDER */
+    .section-divider { margin: 56px 0 48px; display: flex; align-items: center; gap: 14px; }
+    .sdiv-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--danger), var(--border), transparent); }
+    .sdiv-line.rev { background: linear-gradient(270deg, var(--danger), var(--border), transparent); }
+    .sdiv-slot { display: flex; align-items: center; gap: 5px; padding: 7px 14px; border: 1px solid rgba(192,57,43,.3); border-radius: 3px; background: var(--danger-glow); }
+    .sdiv-reel { width: 20px; height: 24px; overflow: hidden; border: 1px solid rgba(192,57,43,.35); border-radius: 2px; font-size: 12px; line-height: 24px; text-align: center; }
+    .sdiv-reel-inner { animation: sdivSpin 2.8s ease-in-out infinite; }
+    @keyframes sdivSpin { 0%,65% { transform: translateY(0); } 80%,100% { transform: translateY(-24px); } }
+
+    /* SECTION HEADING */
+    .section-num { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--danger); margin-bottom: 10px; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(22px,3.5vw,32px); font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 24px; }
+
+    /* PROSE */
+    .prose p { margin-bottom: 22px; font-size: clamp(16px,2vw,18px); line-height: 1.85; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 600; }
+    .prose em { font-style: italic; color: var(--text-muted); }
+
+    /* PULL QUOTE */
+    .pull-quote { margin: 40px -16px; padding: 26px 34px; border-top: 2px solid var(--danger); border-bottom: 1px solid var(--border); font-family: var(--font-serif); font-style: italic; font-size: clamp(17px,2.5vw,22px); color: var(--text); line-height: 1.6; position: relative; }
+    .pull-quote::before { content: '\201C'; position: absolute; top: -16px; left: 26px; font-size: 68px; color: var(--danger); line-height: 1; font-family: var(--font-serif); opacity: .4; }
+
+    /* NOTE BOX */
+    .note-box { margin: 32px 0; padding: 20px 24px; background: rgba(192,57,43,0.1); border: 2px solid rgba(192,57,43,0.55); border-radius: var(--radius-lg); font-family: var(--font-ui); font-size: 14px; color: var(--text-muted); line-height: 1.75; position: relative; overflow: hidden; }
+    .note-box::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(192,57,43,0.08), transparent 55%); pointer-events: none; }
+    .note-box-label { display: flex; align-items: center; gap: 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--danger); margin-bottom: 12px; position: relative; }
+    .note-box-label::after { content: ''; flex: 1; height: 1px; background: rgba(192,57,43,0.3); }
+    .note-box-text { position: relative; }
+    .note-box strong { color: var(--text); font-size: 15px; }
+    html.light .note-box { background: rgba(192,57,43,0.07); border-color: rgba(192,57,43,0.45); }
+
+    /* COMPARE */
+    .compare-wrap { overflow-x: auto; margin: 32px 0; }
+    .compare-table { width: 100%; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); border-collapse: collapse; }
+    .compare-table th, .compare-table td { padding: 11px 14px; font-family: var(--font-ui); font-size: 13px; line-height: 1.5; text-align: center; border-bottom: 1px solid var(--border); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table thead th { background: var(--surface2); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 13px 14px; }
+    .compare-table tbody tr:hover { background: var(--surface); }
+    .th-kasino, .td-kasino { color: var(--gold); }
+    .th-aspect, .td-aspect { color: var(--text-muted); font-weight: 500; font-size: 12px; }
+    .th-judol, .td-judol { color: var(--danger); }
+    html.light .th-kasino, html.light .td-kasino { color: #7a5a00; font-weight: 600; }
+    html.light .th-aspect, html.light .td-aspect { color: #4a4038; }
+    html.light .kasino .mindset-title { color: #7a5a00; }
+    html.light .kasino .mindset-dot { background: #7a5a00; }
+    html.light .mindset-card.kasino { background: linear-gradient(135deg, rgba(120,90,0,0.08), transparent); border-color: rgba(120,90,0,0.3); }
+
+    /* MINDSET */
+    .mindset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0; }
+    .mindset-card { padding: 22px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+    .mindset-card.kasino { background: linear-gradient(135deg, rgba(201,168,76,.07), transparent); border-color: rgba(201,168,76,.22); }
+    .mindset-card.judol { background: linear-gradient(135deg, rgba(192,57,43,.09), transparent); border-color: rgba(192,57,43,.22); }
+    .mindset-title { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 13px; }
+    .kasino .mindset-title { color: var(--gold); }
+    .judol .mindset-title { color: var(--danger); }
+    .mindset-item { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 10px; font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .mindset-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .kasino .mindset-dot { background: var(--gold); }
+    .judol .mindset-dot { background: var(--danger); }
+
+    /* SLOT WIDGET (section 04) */
+    .slot-widget-wrap { margin: 32px auto; max-width: 340px; }
+    .slot-caption { text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--text-dim); margin-top: 12px; font-style: italic; line-height: 1.6; }
+    .sw-machine { background: #120505; border: 2px solid #3a0f0f; border-radius: 14px; overflow: hidden; box-shadow: 0 0 28px rgba(192,57,43,.1); position: relative; }
+    .sw-top { background: #1e0707; padding: 11px 16px 9px; border-bottom: 2px solid #2a0a0a; display: flex; justify-content: space-between; align-items: center; }
+    .sw-lights { display: flex; gap: 7px; }
+    .sw-light { width: 9px; height: 9px; border-radius: 50%; background: #4a1010; transition: background .15s, box-shadow .15s; }
+    .sw-light.on { background: #ff4444; box-shadow: 0 0 5px #ff4444; }
+    .sw-logo { font-family: var(--font-display); font-size: 16px; letter-spacing: .12em; color: #c0392b; }
+    .sw-reels { display: flex; gap: 7px; padding: 13px; background: #0d0404; justify-content: center; position: relative; }
+    .sw-reel-outer { flex: 1; height: 118px; background: #080202; border: 1.5px solid #2a0808; border-radius: 5px; overflow: hidden; position: relative; }
+    .sw-reel-outer::before, .sw-reel-outer::after { content: ''; position: absolute; left: 0; right: 0; height: 26px; z-index: 5; pointer-events: none; }
+    .sw-reel-outer::before { top: 0; background: linear-gradient(to bottom, #080202, transparent); }
+    .sw-reel-outer::after { bottom: 0; background: linear-gradient(to top, #080202, transparent); }
+    .sw-reel-inner { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+    .sw-sym { width: 100%; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .sw-payline { position: absolute; left: -3px; right: -3px; top: 50%; transform: translateY(-50%); height: 1.5px; background: rgba(192,57,43,.7); z-index: 10; }
+    .sw-cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1s; z-index: 20; }
+    .sw-bottom { background: #160505; padding: 9px 13px 13px; border-top: 1.5px solid #2a0808; }
+    .sw-credits-row { display: flex; gap: 7px; margin-bottom: 7px; }
+    .sw-credit-box { flex: 1; background: #0d0404; border: 1px solid #2a0808; border-radius: 5px; padding: 5px 7px; text-align: center; }
+    .sw-clabel { font-family: var(--font-ui); font-size: 9px; letter-spacing: .12em; color: #6a2020; text-transform: uppercase; display: block; }
+    .sw-cval { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: #c0392b; }
+    .sw-msg { font-family: var(--font-ui); font-size: 11px; color: #7a3030; text-align: center; min-height: 16px; letter-spacing: .02em; transition: color .3s; }
+    .sw-msg.win { color: #e8a040; }
+    .sw-msg.lose { color: #c0392b; }
+
+    /* ILLUSTRATION */
+    .illus-wrap { margin: 32px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; padding: 22px; }
+    .illus-wrap svg { width: 100%; height: auto; display: block; }
+    .illus-caption { text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--text-dim); margin-top: 11px; font-style: italic; }
+
+    /* SPIRAL */
+    .spiral-card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 9px; position: relative; overflow: hidden; transition: border-color .3s, transform .3s; }
+    .spiral-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+    .spiral-card:nth-child(1)::before { background: #555; }
+    .spiral-card:nth-child(3)::before { background: #c0392b77; }
+    .spiral-card:nth-child(5)::before { background: #c0392baa; }
+    .spiral-card:nth-child(7)::before { background: #c0392bcc; }
+    .spiral-card:nth-child(9)::before { background: var(--danger); }
+    .spiral-card:nth-child(11)::before { background: var(--danger-dark); }
+    .spiral-card:hover { border-color: rgba(192,57,43,.45); transform: translateX(4px); }
+    .spiral-icon { font-size: 24px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--surface2); border-radius: 50%; flex-shrink: 0; }
+    .spiral-step { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 3px; }
+    .spiral-title { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .spiral-desc { font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .spiral-connector { text-align: center; color: var(--danger); font-size: 17px; margin: -3px 0; opacity: .4; }
+
+    /* PINJOL */
+    .pinjol-table { margin: 32px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .pinjol-header { padding: 13px 20px; background: var(--surface2); border-bottom: 1px solid var(--border); font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--danger); }
+    .pinjol-row { display: grid; grid-template-columns: 1fr 1.4fr; border-bottom: 1px solid var(--border); }
+    .pinjol-row:last-child { border-bottom: none; }
+    .pinjol-cell { padding: 12px 20px; font-family: var(--font-ui); font-size: 13px; line-height: 1.6; }
+    .pinjol-cell:first-child { border-right: 1px solid var(--border); color: var(--text-muted); font-weight: 500; }
+
+    /* MACRO */
+    .macro-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-bottom: none; }
+    .macro-step:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .macro-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .macro-num { font-family: var(--font-display); font-size: 32px; color: var(--danger); opacity: .35; line-height: 1; flex-shrink: 0; width: 34px; }
+    .macro-title { font-family: var(--font-ui); font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+    .macro-desc { font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .macro-arrow { text-align: center; padding: 3px; color: var(--danger); opacity: .35; font-size: 15px; background: var(--bg); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+    /* WARNING BOX */
+    .warning-box { margin: 44px 0; padding: 22px 26px; border: 1px solid rgba(192,57,43,.3); border-radius: var(--radius-lg); background: var(--danger-glow); }
+    .warning-title { font-family: var(--font-ui); font-weight: 700; font-size: 12px; color: var(--danger); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 9px; }
+    .warning-body { font-family: var(--font-ui); font-size: 13px; color: var(--text-muted); line-height: 1.75; }
+    .warning-body a { color: var(--accent); text-decoration: none; }
+    .warning-body a:hover { text-decoration: underline; }
+
+    /* CLOSING */
+    .closing { margin: 48px 0; padding: 40px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); text-align: center; position: relative; overflow: hidden; }
+    .closing::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(192,57,43,.06), transparent 65%); }
+    .closing-title { font-family: var(--font-display); font-size: clamp(24px,5vw,48px); color: var(--danger); line-height: 1; margin-bottom: 16px; position: relative; }
+    .closing-body { font-family: var(--font-body); font-style: italic; font-size: clamp(14px,2vw,17px); color: var(--text-muted); line-height: 1.8; max-width: 520px; margin: 0 auto; position: relative; }
+
+    /* SOURCES */
+    .sources { margin: 52px 0 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .sources-title { font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 14px; }
+    .source-item { font-family: var(--font-ui); font-size: 12px; color: var(--text-dim); padding: 6px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+    .source-item:last-child { border-bottom: none; }
+    .source-item a { color: var(--accent); text-decoration: none; }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .hero { min-height: 100svh; }
+      .hero-slot-wrap { width: clamp(140px,55vw,220px); opacity: 0.18; right: -10px; top: 22%; transform: translateY(0); }
+      .scroll-indicator { display: none; }
+      .mindset-grid { grid-template-columns: 1fr; }
+      .pull-quote { margin: 28px 0; padding: 20px 18px; }
+      .pull-quote::before { font-size: 52px; top: -12px; left: 12px; }
+      .pinjol-row { grid-template-columns: 1fr; }
+      .pinjol-cell:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+      .compare-table th, .compare-table td { padding: 8px 9px; font-size: 11px; }
+      .closing { padding: 30px 18px; }
+    }
+    @media (max-width: 480px) {
+      .hero-content { padding: 26px 14px 42px; }
+      .article-wrap { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-tint"></div>
+
+  <!-- Slot machine dekorasi hero -->
+  <div class="hero-slot-wrap">
+    <div class="hsm">
+      <div class="hsm-top">
+        <div class="hsm-lights"><div class="hsm-light" id="hl0"></div><div class="hsm-light" id="hl1"></div><div class="hsm-light" id="hl2"></div></div>
+        <div class="hsm-logo">JUDOL CORP</div>
+        <div class="hsm-lights"><div class="hsm-light" id="hl3"></div><div class="hsm-light" id="hl4"></div><div class="hsm-light" id="hl5"></div></div>
+      </div>
+      <div class="hsm-reels" style="position:relative;">
+        <div class="hsm-reel-outer"><div class="hsm-reel-inner" id="hreel0"></div><div class="hsm-payline"></div></div>
+        <div class="hsm-reel-outer"><div class="hsm-reel-inner" id="hreel1"></div><div class="hsm-payline"></div></div>
+        <div class="hsm-reel-outer"><div class="hsm-reel-inner" id="hreel2"></div><div class="hsm-payline"></div></div>
+        <svg class="hsm-cracks" id="heroCracks" viewBox="0 0 400 200">
+          <path d="M190 0 L205 55 L182 88 L210 145 L196 200" stroke="#c0392b" stroke-width="2" fill="none"/>
+          <path d="M270 20 L255 68 L278 100 L260 170" stroke="#8b0000" stroke-width="1.2" fill="none"/>
+          <path d="M205 55 L228 75 L218 105" stroke="#ff4444" stroke-width="1" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="hsm-bottom">
+        <div class="hsm-credit"><span class="hsm-clabel">Kredit</span><span class="hsm-cval" id="hCredVal">Rp 50.000</span></div>
+        <div class="hsm-credit"><span class="hsm-clabel">Kerugian</span><span class="hsm-cval" id="hLossVal">Rp 0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-category"><span class="hero-category-line"></span>SOSIAL &amp; EKONOMI</div>
+    <div class="hero-warning">⚠&nbsp; Artikel ini membahas topik adiksi, kemiskinan, dan kekerasan psikologis</div>
+    <h1 class="hero-title">
+      <span class="line1">JUDI ONLINE:</span>
+      <span class="line2">PERANGKAP</span>
+      <span class="line3">YANG MENGHANCURKAN</span>
+    </h1>
+    <p class="hero-sub">Dari dompet pekerja harian hingga nilai tukar rupiah — bagaimana industri ilegal ini merampok segalanya secara sistematis.</p>
+    <div class="hero-meta">
+      <span class="hero-meta-pill danger">SOSIAL</span>
+      <span class="hero-meta-pill accent">EKONOMI</span>
+      <span>Mei 2026</span><span>⏱ ~12 menit baca</span><span>Redaksi KBDI</span>
+    </div>
+  </div>
+
+  <div class="reel-strip">
+    <div class="reel-track">
+      <div class="reel-item"><span>💰</span> Harapan Palsu</div><div class="reel-item bad"><span>📉</span> Gaji Habis</div><div class="reel-item bad"><span>💸</span> Spiral Hutang</div><div class="reel-item bad"><span>💔</span> Keluarga Hancur</div><div class="reel-item bad"><span>⛓️</span> Pinjol Mencekik</div><div class="reel-item bad"><span>🏚️</span> Kemiskinan Baru</div><div class="reel-item"><span>🎰</span> Modal Rp 10.000</div><div class="reel-item bad"><span>📉</span> Rupiah Tertekan</div><div class="reel-item bad"><span>🚨</span> Darurat Nasional</div>
+      <div class="reel-item"><span>💰</span> Harapan Palsu</div><div class="reel-item bad"><span>📉</span> Gaji Habis</div><div class="reel-item bad"><span>💸</span> Spiral Hutang</div><div class="reel-item bad"><span>💔</span> Keluarga Hancur</div><div class="reel-item bad"><span>⛓️</span> Pinjol Mencekik</div><div class="reel-item bad"><span>🏚️</span> Kemiskinan Baru</div><div class="reel-item"><span>🎰</span> Modal Rp 10.000</div><div class="reel-item bad"><span>📉</span> Rupiah Tertekan</div><div class="reel-item bad"><span>🚨</span> Darurat Nasional</div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<!-- BODY -->
+<main style="padding-top:56px;padding-bottom:80px;">
+<div class="article-wrap">
+
+  <!-- S1 -->
+  <section class="section reveal">
+    <div class="section-num">01 — Skala Masalah</div>
+    <h2 class="section-title">Bukan Sekadar Kebiasaan Buruk — Ini Darurat Nasional</h2>
+    <div class="prose">
+      <p>Bayangkan sebuah industri yang setiap tahun menyedot ratusan triliun rupiah dari kantong masyarakat Indonesia, tidak membayar pajak sepeser pun, tidak menciptakan satu pun lapangan kerja yang sah, dan mengirimkan seluruh keuntungannya ke luar negeri. Itulah judi online.</p>
+      <p>Kepala PPATK Ivan Yustiavandana mengungkapkan perputaran uang judol sepanjang 2024 mencapai <strong>Rp 359 triliun</strong> — naik dari Rp 327 triliun di 2023 dan hanya Rp 104 triliun di 2022. Tren ini konsisten sejak 2017 ketika angkanya masih Rp 2 triliun. Dalam tujuh tahun, jumlahnya melonjak 179 kali lipat.</p>
+      <p>Yang memperburuk segalanya: deposit minimal kini hanya <strong>Rp 10.000</strong>. Semakin murah aksesnya, semakin luas jangkauannya ke kalangan yang paling tidak mampu menanggung kerugian.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card reveal"><div class="stat-card-icon">💹</div><div class="stat-card-num" data-target="359">0</div><div class="stat-card-label">Triliun Rp perputaran uang judol 2024 (PPATK)</div></div>
+      <div class="stat-card reveal"><div class="stat-card-icon">👤</div><div class="stat-card-num" data-target="8.8" data-decimal="1">0</div><div class="stat-card-label">Juta pemain aktif 2024, naik dari 3,7 juta di 2023</div></div>
+      <div class="stat-card reveal"><div class="stat-card-icon">👶</div><div class="stat-card-num" data-target="197">0</div><div class="stat-card-label">Ribu anak usia 11–19 tahun terlibat judol (PPATK)</div></div>
+    </div>
+    <div class="stat-block reveal">
+      <div class="stat-number">71,6%</div>
+      <div class="stat-label">Pemain judol berpenghasilan di bawah Rp 5 juta per bulan</div>
+      <div class="stat-source">Sumber: PPATK 2025 — dan 71,6% dari mereka memiliki pinjaman di luar sistem perbankan formal</div>
+    </div>
+    <div class="prose"><p>Angka 71,6% bukan statistik biasa. Hampir tiga perempat pemain judol adalah buruh pabrik, ojol, pedagang kecil, karyawan kontrak — orang-orang yang tidak punya jaring pengaman finansial.</p></div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S2 -->
+  <section class="section reveal">
+    <div class="section-num">02 — Target Korban</div>
+    <h2 class="section-title">Dirancang untuk Menjerat yang Paling Rentan</h2>
+    <div class="prose">
+      <p>Ini bukan kebetulan. Desain judol secara eksplisit menyasar masyarakat berpenghasilan rendah. Cukup perhatikan iklannya: <em>"Top-up Rp 10.000, menang 10× lipat"</em>, <em>"Raih kebebasan finansial hari ini"</em>. Siapa yang dituju? Orang yang merasa tidak punya jalan lain.</p>
+      <p>Psikolog Daniel Kahneman dan Amos Tversky dalam <em>Prospect Theory</em> menjelaskan bahwa seseorang dalam posisi finansial buruk secara psikologis cenderung lebih berani mengambil risiko ekstrem. Bukan karena bodoh — tapi karena status quo mereka sudah terasa seperti kekalahan. Dalam situasi itu, taruhan besar terasa seperti satu-satunya cara untuk keluar.</p>
+      <p>Itulah mengapa judol bukan sekadar judi. Ia adalah eksploitasi terencana atas keputusasaan struktural — kemiskinan yang dijadikan umpan.</p>
+    </div>
+    <div class="pull-quote reveal">Pemain judol bukan orang yang serakah. Mereka adalah orang yang hidup di sistem yang tidak memberi mereka cukup jalan keluar — dan judol mengisi kekosongan itu dengan janji palsu yang dirancang secara ilmiah untuk menjerat.</div>
+    <div class="prose"><p><strong>Engineered Early Win</strong> adalah mekanisme kunci: pemain baru hampir selalu menang di sesi pertama. Ini bukan keberuntungan — algoritma platform dirancang demikian untuk mengkonfirmasi keyakinan bahwa judol bisa mengubah nasib. Setelah hook terpasang, odds berubah drastis.</p></div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S3 -->
+  <section class="section reveal">
+    <div class="section-num">03 — Perbandingan</div>
+    <h2 class="section-title">Kasino vs. Judi Online: Dua Dunia yang Berbeda</h2>
+    <div class="prose"><p>Pertanyaan yang sering muncul: <em>"Tapi kasino di Singapura dan Macau legal. Apa bedanya?"</em> Pertanyaan bagus — dan jawabannya justru mempertegas mengapa judol jauh lebih berbahaya.</p></div>
+    <div class="compare-wrap reveal">
+      <table class="compare-table">
+        <thead><tr><th class="th-kasino">🎲 Kasino Legal</th><th class="th-aspect">Aspek</th><th class="th-judol">📱 Judi Online</th></tr></thead>
+        <tbody>
+          <tr><td class="td-kasino">Berlisensi ketat, diawasi negara</td><td class="td-aspect">Regulasi</td><td class="td-judol">Zero akuntabilitas, server luar negeri</td></tr>
+          <tr><td class="td-kasino">Pergi ke lokasi, jam terbatas</td><td class="td-aspect">Akses</td><td class="td-judol">24/7, dari tempat tidur</td></tr>
+          <tr><td class="td-kasino">Menengah ke atas, modal besar</td><td class="td-aspect">Target</td><td class="td-judol">Kelas bawah, deposit Rp 10.000</td></tr>
+          <tr><td class="td-kasino">Diaudit, dipublikasikan (92–96%)</td><td class="td-aspect">RTP</td><td class="td-judol">Tidak transparan, bisa dimanipulasi</td></tr>
+          <tr><td class="td-kasino">Ada responsible gambling</td><td class="td-aspect">Perlindungan</td><td class="td-judol">Tidak ada mekanisme apapun</td></tr>
+          <tr><td class="td-kasino">Pajak besar, lapangan kerja lokal</td><td class="td-aspect">Ekonomi</td><td class="td-judol">Capital flight, nol pajak, nol kerja</td></tr>
+          <tr><td class="td-kasino">Ruang sosial, networking bisnis</td><td class="td-aspect">Sosial</td><td class="td-judol">Isolasi total, sendirian di kamar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>Kasino premium di Singapura atau Macau bahkan berfungsi sebagai ruang bisnis informal — tempat membangun relasi dan menutup kesepakatan. Ada rem alami: jam tutup, kehadiran orang lain, batas fisik.</p>
+      <p>Judol? Kamu duduk sendirian di kamar gelap, tengah malam, tanpa seorang pun yang tahu. Itulah yang membuatnya jauh lebih berbahaya — bukan karena judol melibatkan taruhan, tapi karena ia menghilangkan semua struktur sosial yang bisa menjadi rem.</p>
+    </div>
+    <div class="note-box reveal">
+      <div class="note-box-label">⚠&nbsp; Catatan Editorial</div>
+      <div class="note-box-text">Perlu ditegaskan: perbandingan ini <strong>bukan pembelaan terhadap kasino</strong>. Perjudian dalam bentuk apapun — termasuk kasino legal — tetap membawa risiko adiksi dan kerugian finansial yang nyata. Yang ingin ditunjukkan di sini adalah absennya perlindungan di judol: regulasi nol, transparansi nol, akuntabilitas nol. Kasino yang buruk pun masih punya jam tutup. Judol tidak punya apa-apa.</div>
+    </div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S4 -->
+  <section class="section reveal">
+    <div class="section-num">04 — Psikologi</div>
+    <h2 class="section-title">Dua Mindset, Dua Nasib yang Berbeda</h2>
+    <div class="prose"><p>Perbedaan terbesar antara kasino dan judol bukan desain platformnya — tapi <strong>cara otak pemainnya bekerja</strong> ketika duduk di depannya.</p></div>
+    <div class="mindset-grid reveal">
+      <div class="mindset-card kasino">
+        <div class="mindset-title">🎲 Mindset Kasino</div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>"Ini uang hiburan"</strong> — budget ditetapkan, kalah = biaya entertainment.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Sadar house always wins</strong> — bermain dengan ekspektasi realistis.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Social gambling</strong> — ada teman, ada rem sosial alami.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Hiburan, bukan investasi</strong> — tidak ada beban "harus balik modal".</span></div>
+      </div>
+      <div class="mindset-card judol">
+        <div class="mindset-title">📱 Mindset Judol</div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>"Ini investasi / penghasilan"</strong> — judol dipersepsikan sebagai jalan keluar finansial.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Magical thinking</strong> — percaya ada "slot gacor", ilusi kontrol yang dipelihara platform.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Loss chasing</strong> — kalah bukan alasan berhenti, tapi alasan taruhan lebih besar.</span></div>
+        <div class="mindset-item"><div class="mindset-dot"></div><span><strong>Isolasi total</strong> — tidak ada rem sosial, malu mengakui → makin dalam.</span></div>
+      </div>
+    </div>
+
+    <!-- SLOT WIDGET SECTION 04 -->
+    <div class="slot-widget-wrap reveal" id="slotWidgetWrap">
+      <div class="sw-machine">
+        <div class="sw-top">
+          <div class="sw-lights"><div class="sw-light" id="swl0"></div><div class="sw-light" id="swl1"></div><div class="sw-light" id="swl2"></div></div>
+          <div class="sw-logo">JUDOL CORP</div>
+          <div class="sw-lights"><div class="sw-light" id="swl3"></div><div class="sw-light" id="swl4"></div><div class="sw-light" id="swl5"></div></div>
+        </div>
+        <div class="sw-reels">
+          <div class="sw-reel-outer"><div class="sw-reel-inner" id="swreel0"></div><div class="sw-payline"></div></div>
+          <div class="sw-reel-outer"><div class="sw-reel-inner" id="swreel1"></div><div class="sw-payline"></div></div>
+          <div class="sw-reel-outer"><div class="sw-reel-inner" id="swreel2"></div><div class="sw-payline"></div></div>
+          <svg class="sw-cracks" id="swCracks" viewBox="0 0 340 160">
+            <path d="M158 0 L172 46 L150 76 L174 120 L160 160" stroke="#c0392b" stroke-width="1.8" fill="none"/>
+            <path d="M240 15 L225 55 L248 85 L232 145" stroke="#8b0000" stroke-width="1.1" fill="none"/>
+            <path d="M172 46 L195 66 L183 92" stroke="#ff4444" stroke-width="0.8" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="sw-bottom">
+          <div class="sw-credits-row">
+            <div class="sw-credit-box"><span class="sw-clabel">Kredit</span><span class="sw-cval" id="swCredVal">Rp 50.000</span></div>
+            <div class="sw-credit-box"><span class="sw-clabel">Kerugian</span><span class="sw-cval" id="swLossVal">Rp 0</span></div>
+          </div>
+          <div class="sw-msg" id="swMsg">Bersiap memutar...</div>
+        </div>
+      </div>
+      <div class="slot-caption">Tidak ada pola. Tidak ada kontrol. Kemenangan pertama itu disengaja — untuk membuatmu terus bermain.</div>
+    </div>
+
+    <div class="prose">
+      <p>Proses yang di kasino mungkin butuh bertahun-tahun untuk mencapai tahap adiksi patologis, di judol bisa terjadi dalam hitungan bulan. DSM-5 mengakui <strong>Gambling Disorder</strong> sebagai kondisi klinis nyata — bukan soal lemah iman. Gejalanya: preokupasi dengan judi, toleransi yang meningkat, withdrawal saat berhenti, dan berbohong untuk menyembunyikan kebiasaan.</p>
+      <p>Judol secara aktif memprogram semua kondisi ini. Itu sebabnya solusinya tidak cukup dengan "ya sudah, berhenti saja."</p>
+    </div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S5 -->
+  <section class="section reveal">
+    <div class="section-num">05 — Spiral Kehancuran</div>
+    <h2 class="section-title">Dari Satu Klik, Sebuah Keluarga Bisa Hancur</h2>
+
+    <!-- Ilustrasi keluarga — lebih terbaca -->
+    <div class="illus-wrap reveal">
+      <svg viewBox="0 0 680 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="120" y="20" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#888" text-anchor="middle" letter-spacing="0.08em">SEBELUM</text>
+        <!-- Ayah -->
+        <circle cx="72" cy="78" r="22" fill="#3a6a8a" opacity="0.9"/>
+        <text x="72" y="83" font-size="22" text-anchor="middle" dominant-baseline="middle">👨</text>
+        <rect x="52" y="102" width="40" height="50" rx="8" fill="#3a6a8a" opacity="0.5"/>
+        <!-- Ibu -->
+        <circle cx="136" cy="82" r="20" fill="#6a4a8a" opacity="0.9"/>
+        <text x="136" y="87" font-size="20" text-anchor="middle" dominant-baseline="middle">👩</text>
+        <rect x="117" y="104" width="38" height="48" rx="8" fill="#6a4a8a" opacity="0.5"/>
+        <!-- Anak -->
+        <circle cx="104" cy="108" r="14" fill="#4a8a6a" opacity="0.9"/>
+        <text x="104" y="112" font-size="16" text-anchor="middle" dominant-baseline="middle">🧒</text>
+        <rect x="91" y="124" width="26" height="38" rx="6" fill="#4a8a6a" opacity="0.5"/>
+        <!-- Garis keluarga -->
+        <line x1="72" y1="152" x2="104" y2="152" stroke="#3a6a8a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <line x1="136" y1="152" x2="104" y2="152" stroke="#6a4a8a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <text x="104" y="180" font-size="18" text-anchor="middle">❤️</text>
+        <text x="104" y="208" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#4a8a6a" text-anchor="middle" opacity="0.95">Keluarga utuh</text>
+
+        <!-- Retakan tengah -->
+        <path d="M330 20 L344 72 L322 104 L346 158 L333 220" stroke="#c0392b" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+        <path d="M346 72 L368 94 L355 120" stroke="#8b0000" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+        <ellipse cx="338" cy="125" rx="16" ry="66" fill="#c0392b" opacity="0.07"/>
+        <text x="338" y="12" font-family="DM Sans,sans-serif" font-size="11" fill="#c0392b" text-anchor="middle" opacity="0.8">📱 JUDOL</text>
+
+        <text x="558" y="20" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#c0392b" text-anchor="middle" letter-spacing="0.08em" opacity="0.85">SESUDAH</text>
+        <!-- Figur dengan HP -->
+        <circle cx="500" cy="78" r="22" fill="#3a1010" opacity="0.95"/>
+        <text x="500" y="83" font-size="22" text-anchor="middle" dominant-baseline="middle">😔</text>
+        <rect x="480" y="102" width="40" height="50" rx="8" fill="#3a1010" opacity="0.7"/>
+        <!-- HP merah -->
+        <rect x="516" y="115" width="18" height="28" rx="4" fill="#c0392b" opacity="0.9"/>
+        <rect x="519" y="118" width="12" height="20" rx="2" fill="#ff8a80" opacity="0.7"/>
+        <text x="525" y="130" font-size="9" text-anchor="middle" dominant-baseline="middle">🎰</text>
+        <!-- Anak sendirian -->
+        <circle cx="608" cy="98" r="14" fill="#2a2a2a" opacity="0.8"/>
+        <text x="608" y="102" font-size="14" text-anchor="middle" dominant-baseline="middle">😢</text>
+        <rect x="595" y="114" width="26" height="38" rx="6" fill="#2a2a2a" opacity="0.6"/>
+        <!-- Tangan anak meraih, tidak sampai -->
+        <path d="M594 135 Q552 135 522 132" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.5"/>
+        <text x="555" y="126" font-size="14" text-anchor="middle" opacity="0.8">✕</text>
+        <!-- Ibu menjauh -->
+        <circle cx="618" cy="72" r="15" fill="#2a1a2a" opacity="0.7"/>
+        <text x="618" y="76" font-size="15" text-anchor="middle" dominant-baseline="middle">😰</text>
+        <text x="558" y="180" font-size="18" text-anchor="middle">💔</text>
+        <text x="558" y="205" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#c0392b" text-anchor="middle" opacity="0.85">Keluarga terpisah</text>
+      </svg>
+      <p class="illus-caption">Kepala keluarga memilih layar HP judol — sementara anak (😢) meraih tapi tidak dijawab, dan pasangan (😰) menjauh. Retakan merah di tengah menggambarkan judol sebagai pemisah.</p>
+    </div>
+
+    <div class="prose">
+      <p>Data Pengadilan Agama Jakarta Utara mencatat lebih dari <strong>1.349 kasus perceraian</strong> dalam enam bulan pertama 2024 — naik 10% dari tahun sebelumnya — dengan penyebab utama masalah ekonomi akibat judol dan pinjol. Di Jawa Barat, angka perceraian mendekati <strong>98.000 kasus</strong> menurut DP3AKB Jawa Barat.</p>
+    </div>
+
+    <div style="margin:28px 0;">
+      <div class="spiral-card reveal"><div class="spiral-icon">💰</div><div><div class="spiral-step">Langkah 1</div><div class="spiral-title">Kemenangan Pertama yang Disengaja</div><div class="spiral-desc">Algoritma memberikan kemenangan awal untuk memancing kepercayaan. Hook terpasang.</div></div></div>
+      <div class="spiral-connector">↓</div>
+      <div class="spiral-card reveal"><div class="spiral-icon">🎰</div><div><div class="spiral-step">Langkah 2</div><div class="spiral-title">Gaji Digunakan untuk "Modal"</div><div class="spiral-desc">PPATK mencatat banyak pemain menghabiskan 70% penghasilan harian untuk judol. Kebutuhan dasar terbengkalai.</div></div></div>
+      <div class="spiral-connector">↓</div>
+      <div class="spiral-card reveal"><div class="spiral-icon">📉</div><div><div class="spiral-step">Langkah 3</div><div class="spiral-title">Kalah — dan Tidak Bisa Berhenti</div><div class="spiral-desc">Loss chasing mengambil alih. Ini respons neurologis yang diprogramkan platform, bukan kelemahan moral.</div></div></div>
+      <div class="spiral-connector">↓</div>
+      <div class="spiral-card reveal"><div class="spiral-icon">💸</div><div><div class="spiral-step">Langkah 4</div><div class="spiral-title">Pinjol sebagai "Solusi"</div><div class="spiral-desc">Ambil pinjaman online — proses menit, bunga 1–4% per hari. Rp 1 juta dalam 30 hari bisa menjadi Rp 2–3 juta.</div></div></div>
+      <div class="spiral-connector">↓</div>
+      <div class="spiral-card reveal"><div class="spiral-icon">☎️</div><div><div class="spiral-step">Langkah 5</div><div class="spiral-title">Teror Penagihan</div><div class="spiral-desc">Pinjol ilegal mengakses seluruh kontak HP. Keluarga, teman, atasan — semua dihubungi. Kekerasan psikologis sistematis dimulai.</div></div></div>
+      <div class="spiral-connector">↓</div>
+      <div class="spiral-card reveal"><div class="spiral-icon">💔</div><div><div class="spiral-step">Ujung Spiral</div><div class="spiral-title">Keluarga Hancur, Kehidupan Berubah Permanen</div><div class="spiral-desc">Perceraian, kehilangan pekerjaan, kriminalitas, atau tragedi yang tidak bisa dibalik. Ini perangkap yang dirancang, bukan kegagalan individu.</div></div></div>
+    </div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S6 -->
+  <section class="section reveal">
+    <div class="section-num">06 — Pinjol</div>
+    <h2 class="section-title">Pinjol dan Judol: Dua Predator, Satu Mangsa</h2>
+    <div class="prose">
+      <p>Judol dan pinjol ilegal bukan dua masalah terpisah — mereka adalah ekosistem predator yang saling menopang. Target mereka sama: kelas bawah tanpa akses kredit formal, dalam kondisi finansial tertekan, butuh uang cepat.</p>
+      <p>Tanpa pinjol, banyak pemain judol sudah berhenti karena kehabisan uang. Pinjol memberi <em>perpanjangan nafas palsu</em> yang justru memperdalam jebakan.</p>
+    </div>
+    <div class="pinjol-table reveal">
+      <div class="pinjol-header">⚡ Simulasi Bunga Pinjol Ilegal</div>
+      <div class="pinjol-row"><div class="pinjol-cell">Pinjaman awal</div><div class="pinjol-cell"><strong>Rp 1.000.000</strong> — untuk "balik modal" judol</div></div>
+      <div class="pinjol-row"><div class="pinjol-cell">Bunga harian</div><div class="pinjol-cell">2% per hari (umum di pinjol ilegal)</div></div>
+      <div class="pinjol-row"><div class="pinjol-cell">Setelah 7 hari</div><div class="pinjol-cell" style="color:var(--accent);">Rp 1.149.000</div></div>
+      <div class="pinjol-row"><div class="pinjol-cell">Setelah 15 hari</div><div class="pinjol-cell" style="color:var(--accent);">Rp 1.346.000</div></div>
+      <div class="pinjol-row"><div class="pinjol-cell">Setelah 30 hari</div><div class="pinjol-cell" style="color:var(--danger);">Rp 1.811.000 — hampir dua kali lipat</div></div>
+      <div class="pinjol-row"><div class="pinjol-cell">Jika dipakai judol dan kalah</div><div class="pinjol-cell" style="color:var(--danger);"><strong>Hutang tanpa aset apapun. Bunga tetap berjalan.</strong></div></div>
+    </div>
+
+    <!-- Ilustrasi jepit -->
+    <div class="illus-wrap reveal">
+      <svg viewBox="0 0 680 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="340" y="20" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#888" text-anchor="middle">Korban terjepit di antara dua industri predator yang saling mengeksploitasi</text>
+        <!-- Korban -->
+        <circle cx="340" cy="115" r="36" fill="#2a1a1a" stroke="#4a2020" stroke-width="2"/>
+        <text x="340" y="122" font-size="34" text-anchor="middle" dominant-baseline="middle">😰</text>
+        <text x="340" y="164" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#999" text-anchor="middle">Korban</text>
+        <!-- JUDOL -->
+        <rect x="38" y="88" width="130" height="58" rx="10" fill="#8b0000" opacity="0.93"/>
+        <text x="103" y="119" font-family="DM Sans,sans-serif" font-size="16" font-weight="700" fill="#ffcccc" text-anchor="middle" dominant-baseline="middle">🎰 JUDOL</text>
+        <path d="M170 115 L302 115" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="302,108 318,115 302,122" fill="#c0392b"/>
+        <text x="230" y="100" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#c0392b" text-anchor="middle" opacity="0.95">Menyedot gaji</text>
+        <!-- PINJOL -->
+        <rect x="512" y="88" width="130" height="58" rx="10" fill="#4a006a" opacity="0.93"/>
+        <text x="577" y="119" font-family="DM Sans,sans-serif" font-size="16" font-weight="700" fill="#e8ccff" text-anchor="middle" dominant-baseline="middle">💳 PINJOL</text>
+        <path d="M510 115 L378 115" stroke="#8b00aa" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="378,108 362,115 378,122" fill="#8b00aa"/>
+        <text x="450" y="103" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#8b00aa" text-anchor="middle" opacity="0.95">Membebankan bunga</text>
+        <!-- Panah balik -->
+        <path d="M304 130 L170 130" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M376 130 L510 130" stroke="#8b00aa" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.5"/>
+        <text x="230" y="148" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#c0392b" text-anchor="middle" opacity="0.8">Butuh modal lagi</text>
+        <text x="450" y="148" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#8b00aa" text-anchor="middle" opacity="0.8">Bayar hutang</text>
+        <text x="340" y="195" font-family="DM Sans,sans-serif" font-size="13" font-weight="500" fill="#c0392b" text-anchor="middle" opacity="0.8">— lingkaran yang tidak ada ujungnya —</text>
+      </svg>
+      <p class="illus-caption">Judol menyedot uang, pinjol membebankan bunga berlipat — korban terjebak di tengah, terus dijepit dari dua arah.</p>
+    </div>
+
+    <div class="prose"><p>Jeratan judol dan pinjol tidak hanya menghancurkan finansial — ia mendorong orang ke titik paling gelap. Sejumlah kasus tragis yang terdokumentasi media nasional menunjukkan betapa dalamnya spiral ini bisa menghancurkan seseorang dan keluarganya.</p></div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S7 -->
+  <section class="section reveal">
+    <div class="section-num">07 — Ekonomi Makro</div>
+    <h2 class="section-title">Bagaimana Judol Menekan Rupiah dan Menghancurkan Ekonomi Nasional</h2>
+    <div class="prose"><p>Dampak judol tidak berhenti di dompet individu. Ada rantai ekonomi yang lebih besar — dan seluruh rantai itu berakhir dengan satu akibat: melemahnya ekonomi Indonesia secara sistemik.</p></div>
+    <div style="margin:28px 0;" class="reveal">
+      <div class="macro-step"><div class="macro-num">1</div><div><div class="macro-title">Capital Flight — Uang Dibawa Kabur ke Luar Negeri</div><div class="macro-desc">Bandar judol hampir seluruhnya berbasis di luar Indonesia — Kamboja, Myanmar, Filipina. Uang dikonversi ke valas atau cryptocurrency melalui pencucian uang. Ini aliran keluar bersih yang tidak berputar di ekonomi domestik.</div></div></div>
+      <div class="macro-arrow">↓</div>
+      <div class="macro-step"><div class="macro-num">2</div><div><div class="macro-title">Daya Beli Domestik Melemah</div><div class="macro-desc">Korban judol yang kehilangan gaji tidak lagi berbelanja normal. Kebutuhan dasar terbengkalai. Kalikan dengan jutaan pemain — konsumsi domestik melemah signifikan secara agregat.</div></div></div>
+      <div class="macro-arrow">↓</div>
+      <div class="macro-step"><div class="macro-num">3</div><div><div class="macro-title">Iklim Investasi Memburuk</div><div class="macro-desc">Consumer confidence rendah berarti prospek bisnis buruk. Produksi lokal terdampak. Tidak ada investor yang mau masuk ke pasar yang daya belinya habis disedot platform ilegal.</div></div></div>
+      <div class="macro-arrow">↓</div>
+      <div class="macro-step"><div class="macro-num">4</div><div><div class="macro-title">Penerimaan Pajak Negara Melemah</div><div class="macro-desc">Judol tidak membayar pajak apapun, sementara perdagangan barang dan jasa yang menghasilkan pajak ikut lesu karena daya beli tergerus. APBN tertekan dari dua arah.</div></div></div>
+      <div class="macro-arrow">↓</div>
+      <div class="macro-step"><div class="macro-num">5</div><div><div class="macro-title">Tekanan Tambahan ke Nilai Tukar Rupiah</div><div class="macro-desc">Capital outflow konsisten, current account tertekan, iklim investasi melemah — semuanya memberi tekanan ke nilai tukar rupiah. Judol bukan satu-satunya faktor, tapi ia adalah kontributor aktif yang seluruhnya bisa dicegah.</div></div></div>
+    </div>
+    <div class="stat-block reveal">
+      <div class="stat-number">Rp 43 T</div>
+      <div class="stat-label">Total deposit nyata ke platform judol kuartal III 2024</div>
+      <div class="stat-source">Sumber: PPATK, November 2024 — uang ini langsung keluar dari sirkulasi ekonomi Indonesia</div>
+    </div>
+  </section>
+
+  <div class="section-divider reveal"><div class="sdiv-line"></div><div class="sdiv-slot"><div class="sdiv-reel"><div class="sdiv-reel-inner">🎰<br>💸</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">💰<br>📉</div></div><div class="sdiv-reel"><div class="sdiv-reel-inner">🃏<br>💔</div></div></div><div class="sdiv-line rev"></div></div>
+
+  <!-- S8 -->
+  <section class="section reveal">
+    <div class="section-num">08 — Kegagalan Sistem</div>
+    <h2 class="section-title">Bukan Hanya Masalah Individu — Sistem yang Gagal Melindungi</h2>
+    <div class="prose">
+      <p>Judol dan pinjol ilegal memiliki satu kesamaan: keduanya sudah dilarang, tapi keduanya terus tumbuh. Komdigi memblokir lebih dari <strong>2,1 juta situs judol</strong> sejak 2017 hingga 2024 — tapi setiap situs yang diblokir kembali dengan domain baru dalam hitungan jam.</p>
+      <p>Skandal pegawai Komdigi yang terlibat langsung sebagai "backing" judol pada 2024 memperlihatkan dimensi yang lebih gelap: bukan hanya kebocoran regulasi, tapi kompromi institusional. Selama tidak ada penindakan hulu terhadap jaringan pembayaran dan server, pendekatan reaktif tidak akan pernah cukup.</p>
+    </div>
+    <div class="pull-quote reveal">Judol dan pinjol ilegal adalah dua sisi koin yang sama: industri predator yang hidup dari celah regulasi dan ketidakberdayaan masyarakat yang paling rentan.</div>
+  </section>
+
+  <!-- PENUTUP -->
+  <div class="closing reveal">
+    <div class="closing-title">BUKAN MASALAH MORAL</div>
+    <p class="closing-body">Judol bukan sekadar soal iman yang lemah atau pilihan buruk individu. Ia adalah sistem predator yang dirancang secara ilmiah untuk mengeksploitasi keputusasaan, memprogram adiksi, dan menyedot kekayaan dari lapisan masyarakat yang paling tidak mampu melawan. Selama kemiskinan struktural tidak diatasi dan regulasi tetap reaktif, judol akan terus menemukan mangsanya.</p>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="warning-box reveal">
+    <div class="warning-title">⚠ Jika Kamu atau Orang Terdekatmu Membutuhkan Bantuan</div>
+    <div class="warning-body">
+      Adiksi judi adalah kondisi kesehatan yang nyata dan dapat ditangani secara profesional.<br><br>
+      <strong>Into The Light Indonesia</strong>: <a href="https://www.intothelightid.org" target="_blank">intothelightid.org</a><br>
+      <strong>Hotline Kemensos</strong>: 1500-229<br>
+      <strong>OJK</strong> (laporan pinjol ilegal): 157 atau WhatsApp 081-157-157-157<br>
+      <strong>Bareskrim Polri</strong> (laporan judol): <a href="https://patrolisiber.id" target="_blank">patrolisiber.id</a><br><br>
+      <strong>Punya pengalaman serupa?</strong> Bergabunglah di server Discord KBDI — kita diskusikan bersama dalam ruang yang aman dan suportif. <a href="https://discord.com/invite/XwH8xMwpKU" target="_blank">discord.com/invite/XwH8xMwpKU</a>
+    </div>
+  </div>
+
+  <!-- SUMBER -->
+  <div class="sources reveal">
+    <div class="sources-title">Sumber &amp; Referensi</div>
+    <div class="source-item">PPATK (2024–2025). Laporan perputaran uang judi online dan profil pemain. <a href="https://www.ppatk.go.id" target="_blank">ppatk.go.id</a></div>
+    <div class="source-item">Kompas.com (2024). PPATK: Perputaran Uang Judi Online Kuartal III 2024 Capai Rp 283 Triliun.</div>
+    <div class="source-item">Tempo.co (2024). PPATK Ungkap 197.054 Anak Terlibat Judi Online, Total Transaksi Rp 293,4 M.</div>
+    <div class="source-item">Tribun Jakarta (2024). Jeratan Judol dan Pinjol Penyebab Meningkatnya Perceraian di Jakarta Utara.</div>
+    <div class="source-item">DP3AKB Jawa Barat (2024). Korelasi Judol-Pinjol dengan Angka Perceraian dan AKI/AKB.</div>
+    <div class="source-item">Kahneman, D. & Tversky, A. (1979). Prospect Theory. <em>Econometrica</em>, 47(2), 263–291.</div>
+    <div class="source-item">American Psychiatric Association (2013). DSM-5: Gambling Disorder.</div>
+    <div class="source-item">OJK (2024). Statistik Fintech Lending. <a href="https://ojk.go.id" target="_blank">ojk.go.id</a></div>
+    <div class="source-item">Kemenpan-RB / PPATK (2024). Perputaran Uang Judol Capai Ratusan Triliun, Ratusan Ribu Anak Terlibat.</div>
+  </div>
+
+</div>
+</main>
+
+<script>
+  /* THEME */
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+  fetch('https://edukbdi.github.io/header.html').then(r=>r.text()).then(html=>{
+    document.body.insertAdjacentHTML('afterbegin', html);
+    const header = document.getElementById('kbdi-header');
+    if (savedTheme==='light') header.classList.add('kbdi-light');
+    document.getElementById('kbdiThemeToggle').addEventListener('click', function(){
+      const isLight = document.documentElement.classList.toggle('light');
+      header.classList.toggle('kbdi-light', isLight);
+      localStorage.setItem('kbdi-theme', isLight?'light':'dark');
+      const footer = document.getElementById('kbdi-footer');
+      if (footer) footer.classList.toggle('kbdi-light', isLight);
+    });
+  });
+  fetch('https://edukbdi.github.io/footer.html').then(r=>r.text()).then(html=>{
+    document.body.insertAdjacentHTML('beforeend', html);
+    const footer = document.getElementById('kbdi-footer');
+    if (footer && savedTheme==='light') footer.classList.add('kbdi-light');
+  });
+
+  /* REVEAL */
+  const revObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);} });
+  },{threshold:0.07,rootMargin:'0px 0px -36px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+  /* COUNTER */
+  function animateCounter(el){
+    const target=parseFloat(el.dataset.target), isDecimal=el.dataset.decimal==='1';
+    const dur=1800, start=performance.now();
+    const upd=now=>{
+      const t=Math.min((now-start)/dur,1), ease=1-Math.pow(1-t,3), val=target*ease;
+      el.textContent=isDecimal?val.toFixed(1):Math.floor(val).toLocaleString('id-ID');
+      if(t<1) requestAnimationFrame(upd);
+      else el.textContent=isDecimal?target.toFixed(1):target.toLocaleString('id-ID');
+    };
+    requestAnimationFrame(upd);
+  }
+  const cntObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cntObs.unobserve(e.target);}});
+  },{threshold:0.5});
+  document.querySelectorAll('[data-target]').forEach(el=>cntObs.observe(el));
+
+  /* SLOT ENGINE */
+  const SYMS=['💰','🎰','📉','💸','💔','⛓️','🏚️'];
+  const SYM_H=40, NUM_S=SYMS.length;
+
+  function fmt(n){return 'Rp '+Math.round(Math.abs(n)).toLocaleString('id-ID');}
+
+  function buildReels(ids, symH){
+    return ids.map(id=>{
+      const el=document.getElementById(id); if(!el) return null;
+      for(let r=0;r<3;r++) SYMS.forEach(s=>{
+        const d=document.createElement('div');
+        d.style.cssText='width:100%;height:'+symH+'px;display:flex;align-items:center;justify-content:center;font-size:'+(symH*0.6)+'px;flex-shrink:0;';
+        d.textContent=s; el.appendChild(d);
+      });
+      el._off=0; el._len=NUM_S*symH; return el;
+    }).filter(Boolean);
+  }
+
+  function spinReel(reel, tIdx, delay, dur, symH){
+    return new Promise(res=>{
+      setTimeout(()=>{
+        let st=null;
+        const total=4*reel._len+tIdx*symH, so=reel._off;
+        const tick=ts=>{
+          if(!st) st=ts;
+          const t=Math.min((ts-st)/dur,1), ease=1-Math.pow(1-t,5);
+          const lp=(so+ease*total)%reel._len;
+          reel.style.transform='translateY(-'+lp+'px)';
+          if(t<1) requestAnimationFrame(tick); else{reel._off=lp;res();}
+        };
+        requestAnimationFrame(tick);
+      },delay);
+    });
+  }
+
+  function flashLights(ids,times,cls){
+    let n=0;
+    const iv=setInterval(()=>{
+      n++;
+      ids.forEach(id=>{const el=document.getElementById(id);if(el) el.className=cls+(n%2===1?' on':'');});
+      if(n>=times*2) clearInterval(iv);
+    },130);
+  }
+
+  function showCracks(svgId, level){
+    const svg=document.getElementById(svgId);
+    if(svg) svg.style.opacity=Math.min(level*0.32,1);
+  }
+
+  /* SECTION 04 SLOT */
+  function initSectionSlot(){
+    const reels=buildReels(['swreel0','swreel1','swreel2'],SYM_H);
+    if(!reels.length) return;
+    let credits=50000,losses=0,spinIdx=0,spinning=false;
+    const lIds=['swl0','swl1','swl2','swl3','swl4','swl5'];
+    const msgs=['🎉 MENANG! Keberuntungan? Tidak — ini dirancang.','📉 Kalah. Hampir menang tadi...','📉 Sial. Tapi kemenangan pasti datang!','💸 Sudah banyak melayang.','💔 Keluarga tidak tahu uang ini ke mana.','⛓️ Sudah rugi banyak. Pinjol mungkin solusi?','🏚️ Tidak bisa berhenti. Ini bukan hiburan.'];
+
+    function doSpin(){
+      if(spinning) return;
+      if(credits<10000){credits=50000;losses=0;spinIdx=0;showCracks('swCracks',0);}
+      spinning=true; spinIdx++; credits-=10000; losses+=10000;
+      const cEl=document.getElementById('swCredVal'),lEl=document.getElementById('swLossVal'),mEl=document.getElementById('swMsg');
+      if(cEl) cEl.textContent=fmt(credits);
+      if(lEl) lEl.textContent=fmt(losses);
+      if(mEl){mEl.textContent='🎰 Berputar...';mEl.className='sw-msg';}
+      const win=spinIdx===1||Math.random()<0.15;
+      let t0,t1,t2;
+      if(win){const wi=Math.floor(Math.random()*2);t0=t1=t2=wi;}
+      else{do{t0=2+Math.floor(Math.random()*5);t1=2+Math.floor(Math.random()*5);t2=2+Math.floor(Math.random()*5);}while(t0===t1&&t1===t2);t0=t0%NUM_S;t1=(t1+1)%NUM_S;t2=(t2+2)%NUM_S;}
+      Promise.all([spinReel(reels[0],t0,0,1300,SYM_H),spinReel(reels[1],t1,200,1600,SYM_H),spinReel(reels[2],t2,400,1900,SYM_H)]).then(()=>{
+        if(win){const prize=spinIdx===1?30000:20000;credits+=prize;if(cEl)cEl.textContent=fmt(credits);if(mEl){mEl.textContent=msgs[0];mEl.className='sw-msg win';}flashLights(lIds,4,'sw-light');}
+        else{showCracks('swCracks',Math.min(Math.floor(losses/20000),3));const mi=Math.min(spinIdx,msgs.length-1);if(mEl){mEl.textContent=msgs[mi];mEl.className='sw-msg lose';}if(lEl)lEl.textContent=fmt(losses);}
+        spinning=false;
+        setTimeout(doSpin,win?2400:1800);
+      });
+    }
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){setTimeout(doSpin,800);obs.disconnect();}});},{threshold:0.3});
+    const wrap=document.getElementById('slotWidgetWrap');
+    if(wrap) obs.observe(wrap);
+  }
+
+  /* HERO SLOT */
+  function initHeroSlot(){
+    const HSYM_H=44;
+    const hReels=buildReels(['hreel0','hreel1','hreel2'],HSYM_H);
+    if(!hReels.length) return;
+    let hCr=50000,hLoss=0,hSpin=0,hSpinning=false;
+    const hLIds=['hl0','hl1','hl2','hl3','hl4','hl5'];
+
+    function heroSpin(){
+      if(hSpinning) return;
+      if(hCr<10000){hCr=50000;hLoss=0;hSpin=0;showCracks('heroCracks',0);}
+      hSpinning=true; hSpin++; hCr-=10000; hLoss+=10000;
+      const cEl=document.getElementById('hCredVal'),lEl=document.getElementById('hLossVal');
+      if(cEl) cEl.textContent=fmt(hCr);
+      if(lEl) lEl.textContent=fmt(hLoss);
+      const win=hSpin===1||Math.random()<0.15;
+      let t0,t1,t2;
+      if(win){const wi=Math.floor(Math.random()*2);t0=t1=t2=wi;}
+      else{do{t0=2+Math.floor(Math.random()*5);t1=2+Math.floor(Math.random()*5);t2=2+Math.floor(Math.random()*5);}while(t0===t1&&t1===t2);t0=t0%NUM_S;t1=(t1+1)%NUM_S;t2=(t2+2)%NUM_S;}
+      Promise.all([spinReel(hReels[0],t0,0,1200,HSYM_H),spinReel(hReels[1],t1,220,1500,HSYM_H),spinReel(hReels[2],t2,440,1800,HSYM_H)]).then(()=>{
+        if(win){if(hSpin===1){hCr+=30000;if(cEl)cEl.textContent=fmt(hCr);}flashLights(hLIds,3,'hsm-light');}
+        else showCracks('heroCracks',Math.min(Math.floor(hLoss/20000),3));
+        hSpinning=false;
+        setTimeout(heroSpin,win?2200:1600);
+      });
+    }
+    setTimeout(heroSpin,1200);
+  }
+
+  initSectionSlot();
+  initHeroSlot();
+</script>
+</body>
+</html>

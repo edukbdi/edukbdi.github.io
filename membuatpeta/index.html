@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sebelum Google Maps Ada: Bagaimana Manusia Dulu Membuat Peta? | KBDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0c0d11; --bg-card:#13151c; --bg-aside:#191c26; --border:#252836;
+      --text:#dde1ec; --text-muted:#838aa4; --text-faint:#454a60;
+      --gold:#c8965a; --gold-dim:#7a5530; --gold-glow:rgba(200,150,90,.13);
+      --gold-pale:rgba(200,150,90,.06); --teal:#4ec9b0; --teal-dim:rgba(78,201,176,.12);
+      --serif:'Lora',Georgia,serif; --sans:'Plus Jakarta Sans',sans-serif;
+      --display:'Cinzel',serif; --max-w:760px; --side-gap:clamp(1rem,5vw,2.5rem);
+    }
+    :root.light {
+      --bg:#f5f0e8; --bg-card:#fdfaf4; --bg-aside:#ede8dc; --border:#d8cebc;
+      --text:#241e12; --text-muted:#6b5f42; --text-faint:#a8987c;
+      --gold:#8c5c18; --gold-dim:#c48c40; --gold-glow:rgba(140,92,24,.1);
+      --gold-pale:rgba(140,92,24,.05); --teal:#1a7a68; --teal-dim:rgba(26,122,104,.1);
+    }
+    html { font-size:17px; scroll-behavior:smooth; }
+    body {
+      background:var(--bg); color:var(--text); font-family:var(--sans);
+      line-height:1.75; transition:background .3s,color .3s; padding-top:64px;
+    }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:linear-gradient(var(--gold-pale) 1px,transparent 1px),
+        linear-gradient(90deg,var(--gold-pale) 1px,transparent 1px);
+      background-size:48px 48px; opacity:.45;
+    }
+    .page-wrap { position:relative; z-index:1; max-width:var(--max-w); margin:0 auto; padding:0 var(--side-gap) 5rem; }
+
+    /* HERO */
+    .hero {
+      position:relative; background:var(--bg-card); border-bottom:1px solid var(--border);
+      padding:clamp(2.5rem,7vw,4.5rem) var(--side-gap) clamp(2rem,5vw,3.5rem);
+      text-align:center; overflow:hidden; z-index:1;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse 70% 60% at 15% 20%,var(--gold-glow),transparent 70%),
+        radial-gradient(ellipse 50% 50% at 85% 80%,rgba(78,201,176,.07),transparent 70%);
+      pointer-events:none;
+    }
+    .hero::after {
+      content:''; position:absolute;
+      width:min(420px,85vw); height:min(420px,85vw);
+      top:50%; left:50%; transform:translate(-50%,-50%);
+      border:1px solid rgba(200,150,90,.07); border-radius:50%;
+      box-shadow:0 0 0 calc(min(420px,85vw)*.2) rgba(200,150,90,.03),
+        0 0 0 calc(min(420px,85vw)*.38) rgba(200,150,90,.015);
+      pointer-events:none;
+    }
+    .hero-inner { position:relative; max-width:var(--max-w); margin:0 auto; }
+    .compass-icon { display:block; margin:0 auto 1.3rem; width:56px; height:56px; }
+    .hero-kicker {
+      display:inline-block; font-family:var(--display); font-size:.62rem;
+      letter-spacing:.28em; text-transform:uppercase; color:var(--gold);
+      border:1px solid var(--gold-dim); border-radius:2px; padding:.28rem .9rem; margin-bottom:1.25rem;
+    }
+    .hero h1 { font-family:var(--display); font-size:clamp(1.5rem,5vw,2.45rem); line-height:1.22; color:var(--text); margin-bottom:.9rem; letter-spacing:.015em; }
+    .hero h1 em { font-style:italic; font-family:var(--serif); color:var(--gold); }
+    .hero-sub { font-size:clamp(.88rem,2.5vw,1.02rem); color:var(--text-muted); max-width:580px; margin:0 auto 1.7rem; font-weight:300; line-height:1.68; }
+    .hero-meta { font-size:.77rem; color:var(--text-faint); display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; justify-content:center; }
+    .coord-bar {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:.65rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      margin-top:1.8rem; font-family:var(--display); font-size:.6rem; letter-spacing:.18em;
+      color:var(--text-faint); text-transform:uppercase;
+    }
+    .coord-bar .coord-mid { color:var(--gold); letter-spacing:.3em; font-size:.57rem; }
+
+    /* BODY */
+    .article-body { padding-top:2.2rem; }
+    .article-body p { font-family:var(--serif); font-size:clamp(.92rem,2vw,1.03rem); color:var(--text); margin-bottom:1.45em; text-align:justify; hyphens:auto; }
+    .article-body > p:first-child::first-letter { float:left; font-family:var(--display); font-size:3.8em; line-height:.82; color:var(--gold); margin:.05em .12em 0 0; }
+    .article-body h2 { font-family:var(--display); font-size:clamp(1rem,3vw,1.28rem); letter-spacing:.04em; color:var(--text); margin:3rem 0 .9rem; position:relative; padding-left:1.1rem; }
+    .article-body h2::before { content:''; position:absolute; left:0; top:.15em; bottom:.1em; width:3px; background:linear-gradient(to bottom,var(--gold),var(--gold-dim)); border-radius:2px; }
+    .article-body h3 { font-family:var(--sans); font-size:.8rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin:2.2rem 0 .65rem; display:flex; align-items:center; gap:.5rem; }
+    .article-body h3::after { content:''; flex:1; height:1px; background:linear-gradient(to right,var(--gold-dim),transparent); opacity:.35; }
+
+    blockquote { margin:2.2rem 0; padding:1.3rem 1.6rem 1.3rem 2rem; background:var(--bg-aside); border-left:4px solid var(--gold); border-radius:0 8px 8px 0; font-family:var(--serif); font-style:italic; font-size:1.03rem; color:var(--text-muted); line-height:1.7; position:relative; }
+    blockquote::before { content:'\201C'; position:absolute; top:-.3rem; left:.5rem; font-size:3.5rem; color:var(--gold); opacity:.2; font-family:var(--serif); line-height:1; }
+    blockquote cite { display:block; margin-top:.8rem; font-style:normal; font-size:.73rem; font-family:var(--display); letter-spacing:.1em; text-transform:uppercase; color:var(--text-faint); }
+
+    .callout { background:var(--bg-aside); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:6px; padding:1.4rem 1.6rem; margin:2.2rem 0; position:relative; overflow:hidden; }
+    .callout::after { content:''; position:absolute; bottom:-20px; right:-20px; width:80px; height:80px; border:1px solid var(--gold); border-radius:50%; opacity:.07; }
+    .callout-title { font-family:var(--display); font-size:.67rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; }
+    .callout p { font-family:var(--sans) !important; font-size:.87rem !important; color:var(--text-muted) !important; margin-bottom:.55em !important; text-align:left !important; }
+    .callout p:last-child { margin-bottom:0 !important; }
+    .callout p::first-letter { all:unset !important; float:none !important; }
+
+    /* TIMELINE */
+    .timeline { position:relative; margin:2.5rem 0; padding-left:2rem; }
+    .timeline::before { content:''; position:absolute; left:.35rem; top:.4rem; bottom:1rem; width:2px; background:linear-gradient(to bottom,var(--gold),var(--gold-dim) 70%,transparent); }
+    .tl-item { position:relative; margin-bottom:2rem; }
+    .tl-item::before { content:''; position:absolute; left:-1.65rem; top:.5rem; width:10px; height:10px; background:var(--gold); border-radius:50%; border:2px solid var(--bg); box-shadow:0 0 0 3px var(--gold-pale); }
+    .tl-year { font-family:var(--display); font-size:.63rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.2rem; }
+    .tl-title { font-family:var(--sans); font-size:.93rem; font-weight:700; color:var(--text); margin-bottom:.3rem; }
+    .tl-body { font-family:var(--serif); font-size:.87rem; color:var(--text-muted); line-height:1.65; }
+
+    /* VOYAGE CARD */
+    .voyage-card { background:var(--bg-aside); border:1px solid var(--border); border-radius:8px; padding:1.5rem 1.6rem; margin:2.2rem 0; position:relative; overflow:hidden; }
+    .voyage-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(to right,var(--teal),var(--gold)); }
+    .voyage-title { font-family:var(--display); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; color:var(--teal); margin-bottom:.9rem; }
+    .ship-table { width:100%; border-collapse:collapse; font-family:var(--sans); font-size:.82rem; }
+    .ship-table th { text-align:left; padding:.4rem .6rem; font-size:.63rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); border-bottom:1px solid var(--border); font-weight:700; }
+    .ship-table td { padding:.45rem .6rem; border-bottom:1px solid rgba(255,255,255,.04); color:var(--text-muted); vertical-align:top; }
+    :root.light .ship-table td { border-bottom-color:rgba(0,0,0,.04); }
+    .ship-table tr:last-child td { border-bottom:none; }
+    .ship-table td:first-child { color:var(--text); font-weight:600; }
+    .badge { display:inline-block; font-size:.63rem; padding:.1rem .45rem; border-radius:3px; font-family:var(--display); letter-spacing:.05em; }
+    .badge-gold { background:var(--gold-pale); color:var(--gold); border:1px solid var(--gold-dim); }
+    .badge-teal { background:var(--teal-dim); color:var(--teal); border:1px solid rgba(78,201,176,.25); }
+
+    /* DIVIDER */
+    .divider-compass { display:flex; align-items:center; gap:.8rem; margin:3rem 0; }
+    .divider-compass::before,.divider-compass::after { content:''; flex:1; height:1px; background:linear-gradient(to right,transparent,var(--border),transparent); }
+    .divider-compass-inner { font-family:var(--display); font-size:.58rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:.4rem; white-space:nowrap; }
+
+    /* FOOTNOTES */
+    .footnotes { margin-top:3.5rem; padding-top:1.8rem; border-top:1px solid var(--border); }
+    .footnotes h4 { font-family:var(--display); font-size:.63rem; letter-spacing:.22em; text-transform:uppercase; color:var(--text-faint); margin-bottom:1rem; }
+    .footnotes ol { padding-left:1.3rem; }
+    .footnotes li { font-family:var(--sans); font-size:.77rem; color:var(--text-faint); line-height:1.65; margin-bottom:.5rem; }
+    .footnotes a { color:var(--gold); text-decoration:none; }
+    .footnotes a:hover { text-decoration:underline; }
+
+    @media(max-width:600px) {
+      body{font-size:16px;} .hero{padding:2rem 1rem 1.5rem;} .page-wrap{padding:0 1rem 3rem;}
+      blockquote{padding:1rem 1rem 1rem 1.4rem;} .callout,.voyage-card{padding:1.1rem;}
+      .timeline{padding-left:1.6rem;} .tl-item::before{left:-1.3rem;}
+      .ship-table{font-size:.77rem;} .ship-table th,.ship-table td{padding:.35rem .4rem;}
+      .coord-bar{font-size:.53rem;}
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <svg class="compass-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="28" cy="28" r="26" stroke="var(--gold)" stroke-width="1" opacity=".5"/>
+      <circle cx="28" cy="28" r="19" stroke="var(--gold)" stroke-width=".5" opacity=".25" stroke-dasharray="2 3"/>
+      <polygon points="28,5 30.5,26 28,23.5 25.5,26" fill="var(--gold)" opacity=".9"/>
+      <polygon points="28,51 25.5,30 28,32.5 30.5,30" fill="var(--text-faint)" opacity=".45"/>
+      <circle cx="28" cy="28" r="2.8" fill="var(--gold)" opacity=".9"/>
+      <text x="28" y="4" text-anchor="middle" font-family="Georgia,serif" font-size="4" fill="var(--gold)" opacity=".8">N</text>
+      <text x="28" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="4" fill="var(--text-faint)" opacity=".45">S</text>
+      <text x="53" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-size="4" fill="var(--text-faint)" opacity=".45">E</text>
+      <text x="3" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-size="4" fill="var(--text-faint)" opacity=".45">W</text>
+      <line x1="10" y1="10" x2="18" y2="18" stroke="var(--gold)" stroke-width=".4" opacity=".2"/>
+      <line x1="46" y1="10" x2="38" y2="18" stroke="var(--gold)" stroke-width=".4" opacity=".2"/>
+      <line x1="10" y1="46" x2="18" y2="38" stroke="var(--gold)" stroke-width=".4" opacity=".2"/>
+      <line x1="46" y1="46" x2="38" y2="38" stroke="var(--gold)" stroke-width=".4" opacity=".2"/>
+    </svg>
+    <div class="hero-kicker">Geografi &middot; Sejarah Kartografi</div>
+    <h1>Sebelum Google Maps Ada:<br><em>Bagaimana Manusia Dulu Membuat Peta?</em></h1>
+    <p class="hero-sub">Dari tablet tanah liat Babilonia hingga armada Magellan yang mengelilingi bumi &mdash; perjalanan panjang manusia merekam dunia dengan tangan, bintang, dan keberanian.</p>
+    <div class="hero-meta">
+      <span>&#128197; 2025</span>
+      <span>&#9997;&#65039; Tim KBDI</span>
+      <span>&#9203; Baca &plusmn;10 menit</span>
+    </div>
+    <div class="coord-bar">
+      <span>90&deg;0&prime;N &nbsp; 0&deg;0&prime;E</span>
+      <span class="coord-mid">&#10022; &nbsp; KARTOGRAFI &nbsp; &#10022;</span>
+      <span>0&deg;0&prime;S &nbsp; 180&deg;0&prime;W</span>
+    </div>
+  </div>
+</section>
+
+<main class="page-wrap">
+<article class="article-body">
+
+<p>Setiap kali kita membuka Google Maps dan mengetikkan sebuah alamat, kita jarang berpikir tentang pertanyaan yang sesungguhnya jauh lebih dalam: <em>bagaimana manusia tahu, sejak awal sekali, di mana mereka berada di muka bumi ini?</em> Jawaban atas pertanyaan itulah yang melahirkan kartografi &mdash; ilmu dan seni pembuatan peta. Kisahnya bukan sekadar tentang menggambar garis di atas kertas. Ini adalah kisah tentang rasa ingin tahu, pengamatan bintang, perjalanan ribuan kilometer, dan kecerdasan yang melampaui zamannya.</p>
+
+<h2>Peta Pertama Lahir dari Tanah Liat</h2>
+
+<p>Jauh sebelum ada kertas, manusia sudah merasakan kebutuhan untuk &ldquo;merekam&rdquo; dunia di sekitar mereka. Beberapa peta tertua yang ditemukan dibuat oleh peradaban Babilonia sekitar 2.500&ndash;2.400 SM. Mereka menggambar gambaran wilayah di atas tablet tanah liat sebagai alat administrasi: menentukan batas wilayah, jalur perdagangan, dan kendali pemerintahan kerajaan.<sup>1</sup> Sebuah contoh nyata adalah peta Kota Nippur (kota suci Mesopotamia selatan Irak), yang dengan rinci mencantumkan batas-batas kota, jaraknya, jalanan, dan ragam jenis tumbuhannya.<sup>2</sup></p>
+
+<div class="callout">
+  <div class="callout-title">&#11043; &nbsp; Apa itu Kartografi?</div>
+  <p>Kata <em>kartografi</em> berasal dari bahasa Yunani: <em>chartes</em> (&chi;&alpha;&rho;&tau;&eta;&sigmaf;, artinya papirus atau peta) dan <em>graphein</em> (&gamma;&rho;&alpha;&phi;&epsilon;&iota;&nu;, artinya menulis). Kartografi menggabungkan sains, estetika, dan teknik untuk mengkomunikasikan informasi spasial secara efektif.<sup>3</sup></p>
+  <p>Orang yang membuat peta disebut <strong>kartografer</strong>. Di masa kuno, peta dibuat dengan mengukir atau menggambar di atas tanah liat, batu, kayu, dan kulit binatang.<sup>1</sup></p>
+</div>
+
+<p>Selain Babilonia, Mesir Kuno juga menggambar batas tanah setiap kali Sungai Nil meluap. Di Tiongkok, peta Dinasti Qin dan Han menunjukkan kecanggihan lebih tinggi melalui penggunaan grid dan proyeksi sederhana.<sup>4</sup> Peta-peta ini tidak setepat peta modern, tetapi membuktikan bahwa sejak ribuan tahun lalu, manusia di berbagai penjuru bumi secara mandiri merasakan kebutuhan yang sama: memahami ruang yang mereka tempati.</p>
+
+<h2>Yunani Kuno: Dari Gambar ke Sistem Ilmu</h2>
+
+<p>Lompatan besar terjadi ketika para filsuf Yunani mulai mendekati pemetaan bukan hanya sebagai praktik administratif, tetapi sebagai pertanyaan ilmiah. Di mana posisi kita di alam semesta? Seberapa besar bumi? Pertanyaan-pertanyaan itu mendorong mereka jauh melampaui sekadar menggambar garis.</p>
+
+<h3>Anaximander &mdash; Gambaran Dunia Pertama</h3>
+<p>Pada abad ke-6 SM, Anaximander adalah salah satu tokoh pertama yang menggambar peta dunia secara sistematis. Peta ini tentu sangat tidak akurat menurut standar modern, tetapi langkahnya revolusioner: ia mencoba memvisualisasikan bumi secara keseluruhan, bukan hanya wilayah lokal yang ia kenal.<sup>4</sup></p>
+
+<h3>Eratosthenes &mdash; Menghitung Bumi Hanya dengan Sebatang Tongkat</h3>
+
+<blockquote>
+  Dengan bermodalkan tongkat dan kecerdasannya di bidang matematika, Eratosthenes berhasil menemukan ukuran keliling Bumi lebih dari 2.000 tahun lalu.
+  <cite>&mdash; Kompas.com, &ldquo;Kisah Ilmuwan Yunani Menghitung Keliling Bumi&rdquo;</cite>
+</blockquote>
+
+<p>Eratosthenes (sekitar 276&ndash;195 SM) menjabat sebagai Kepala Perpustakaan Alexandria. Ia sering mendengar cerita dari pengunjung asal Syene: pada tengah hari saat titik balik matahari musim panas (<em>summer solstice</em>), bayangan lenyap di sana. Bahkan sumur yang dalam pun tersinari hingga dasarnya. Namun fenomena semacam itu tidak pernah terjadi di Alexandria &mdash; bayangan selalu ada.<sup>5</sup></p>
+
+<p>Pada tanggal 21 Juni, Eratosthenes menancapkan sebatang tongkat di tanah Alexandria dan mengamati. Bayangan muncul, dengan sudut sekitar 7 derajat. Dari pengamatan itu dapat disimpulkan: jika matahari berdiri di sudut berbeda di dua kota pada waktu yang sama, maka permukaan bumi pastilah melengkung.<sup>5</sup></p>
+
+<div class="callout">
+  <div class="callout-title">&ang; &nbsp; Matematika di Balik Sebatang Tongkat</div>
+  <p>Bayangan di Alexandria membentuk sudut &asymp; <strong>7,2&deg;</strong> &mdash; yakni 1/50 dari lingkaran penuh (360&deg;).</p>
+  <p>Jarak Alexandria&ndash;Syene = 5.000 stadia &asymp; <strong>800 km</strong>.</p>
+  <p>Maka: keliling Bumi = 800 km &times; 50 = <strong>40.000 km</strong>.</p>
+  <p>Hasil ilmu pengetahuan modern: 40.075 km. Selisih hanya <strong>0,4%</strong> &mdash; luar biasa akurat untuk abad ke-3 SM.<sup>5</sup></p>
+</div>
+
+<p>Selain mengukur keliling bumi, Eratosthenes juga merancang sistem garis lintang dan garis bujur serta menghitung kemiringan sumbu rotasi bumi.<sup>6</sup> Sistem koordinat itulah yang hingga hari ini menjadi tulang punggung semua peta di dunia &mdash; termasuk Google Maps.</p>
+
+<h3>Claudius Ptolemy &mdash; Atlas Raksasa yang Bertahan 1.300 Tahun</h3>
+<p>Claudius Ptolemy (sekitar 100&ndash;170 M) menulis karya monumental <em>Geographia</em> &mdash; sebuah buku yang berisi metode pemetaan, konsep lintang-bujur, serta katalog ribuan lokasi.<sup>4</sup> Karya ini menjadi panduan kartografi yang digunakan selama lebih dari seribu tahun. Meski mengandung sejumlah kesalahan (termasuk keyakinan bahwa Samudra Hindia adalah laut tertutup), <em>Geographia</em> adalah pencapaian intelektual yang luar biasa untuk masanya.</p>
+
+<div class="divider-compass">
+  <div class="divider-compass-inner">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="var(--gold)" stroke-width=".7"/><polygon points="7,1.5 7.8,6.2 7,5.5 6.2,6.2" fill="var(--gold)"/><polygon points="7,12.5 6.2,7.8 7,8.5 7.8,7.8" fill="var(--text-faint)" opacity=".5"/><circle cx="7" cy="7" r="1" fill="var(--gold)"/></svg>
+    Abad Pertengahan
+  </div>
+</div>
+
+<h2>Abad Pertengahan: Eropa Membeku, Islam Melompat Jauh</h2>
+
+<p>Ketika ilmu pengetahuan Eropa memasuki periode yang relatif stagnan, dunia Islam justru mengalami masa keemasan. Sepanjang periode pertengahan, peta-peta Eropa didominasi cara pandang teologis &mdash; dikenal sebagai peta T-O (<em>orbis terrarum</em>), dengan Jerusalem di tengah sebagai pusat dunia.<sup>4</sup> Sebaliknya, para kartografer Muslim memadukan pengamatan empiris, laporan para pelaut dan pedagang, serta warisan ilmu Yunani.</p>
+
+<h3>Al-Idrisi dan Tabula Rogeriana (1154 M)</h3>
+
+<p>Muhammad Al-Idrisi (1100&ndash;1160 M) adalah puncak dari tradisi kartografi Islam abad pertengahan. Lahir sekitar tahun 1100 di Ceuta, Afrika Utara, ia menempuh pendidikan di Kordoba, pusat ilmu pengetahuan Andalusia. Pada tahun 1138 Al-Idrisi diminta oleh Roger II, penguasa Sisilia, untuk menggambarkan peta bagi kepentingan kerajaannya.<sup>7</sup> Maka lahirlah <em>Tabula Rogeriana</em>.</p>
+
+<div class="callout">
+  <div class="callout-title">&#128506; &nbsp; Fakta Unik Tabula Rogeriana</div>
+  <p><strong>Orientasi terbalik:</strong> Selatan di bagian atas peta &mdash; konvensi umum kartografi Islam abad pertengahan.<sup>8</sup></p>
+  <p><strong>70 peta regional:</strong> Menggambarkan dunia dari Eropa, Afrika, hingga Asia secara rinci.<sup>8</sup></p>
+  <p><strong>Akurasi keliling bumi:</strong> Al-Idrisi memperkirakan keliling bumi &asymp; 36.800 km, meleset hanya &sim;10% dari ukuran sebenarnya &mdash; capaian luar biasa untuk abad ke-12.<sup>8</sup></p>
+  <p><strong>Mengoreksi Ptolemy:</strong> Ia membuktikan bahwa Samudra Hindia adalah laut terbuka, bukan tertutup seperti diklaim Ptolemy.<sup>9</sup></p>
+  <p><strong>Metode wawancara lapangan:</strong> Al-Idrisi tidak hanya menyalin sumber lama &mdash; ia mewawancarai para pedagang, pelaut, dan penjelajah yang datang ke istana Raja Roger.<sup>8</sup></p>
+</div>
+
+<p>Karya Al-Idrisi menjadi rujukan utama selama lebih dari tiga abad. Dua abad sebelum Marco Polo menjelajahi samudra, Al-Idrisi sudah memasukkan seluruh benua seperti Eropa, Asia, dan Afrika ke dalam peta yang diciptakannya.<sup>9</sup></p>
+
+<div class="divider-compass">
+  <div class="divider-compass-inner">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="var(--gold)" stroke-width=".7"/><polygon points="7,1.5 7.8,6.2 7,5.5 6.2,6.2" fill="var(--gold)"/><polygon points="7,12.5 6.2,7.8 7,8.5 7.8,7.8" fill="var(--text-faint)" opacity=".5"/><circle cx="7" cy="7" r="1" fill="var(--gold)"/></svg>
+    Zaman Penjelajahan
+  </div>
+</div>
+
+<h2>Magellan dan Peta yang Dibuktikan dengan Nyawa</h2>
+
+<p>Jika Eratosthenes membuktikan keliling bumi dengan matematika, maka Ferdinand Magellan membuktikannya dengan <em>tubuh dan nyawanya sendiri</em>. Ia berangkat dengan peta yang sebagian besar tidak akurat, berlayar ke wilayah yang belum pernah dijelajahi orang Eropa, dan ekspedisinya menghasilkan bukti fisik paling meyakinkan bahwa bumi memang bulat &mdash; bisa dikelilingi.</p>
+
+<h3>Dari Lisbon ke Sevilla: Pelaut Tanpa Patron</h3>
+
+<p>Ferdinand Magellan lahir sekitar tahun 1480 dari keluarga bangsawan di Sabrosa, Portugal. Sebagai anak muda, ia mempelajari kartografi serta navigasi dengan gigih di istana kerajaan Lisbon. Tiga tahun setelah kepindahannya ke Spanyol, Magellan mempelajari peta navigasi laut terbaru dan yakin bisa menemukan jalan pintas ke Kepulauan Rempah (Maluku) dengan berlayar ke barat.<sup>10</sup></p>
+
+<p>Rute ke barat dipilih karena Perjanjian Tordesillas (1494) membagi dunia antara Spanyol dan Portugal: Spanyol harus berlayar ke arah barat, Portugis ke arah timur. Di sinilah peta menjadi instrumen politik yang sangat kuat &mdash; siapa yang menguasai peta, menguasai jalur perdagangan dunia. Proposal ekspedisi Magellan disetujui oleh Raja Carlos I dari Spanyol pada 22 Maret 1518.<sup>10</sup></p>
+
+<blockquote>
+  Pelayaran Magellan adalah &ldquo;pelayaran laut terbesar yang pernah dilakukan. Juga paling penting.&rdquo;
+  <cite>&mdash; Laurence Bergreen, sejarawan, dikutip oleh National Geographic Indonesia</cite>
+</blockquote>
+
+<h3>Lima Kapal Berangkat, Satu yang Kembali</h3>
+
+<div class="voyage-card">
+  <div class="voyage-title">&#9875; &nbsp; Armada Ekspedisi Magellan&ndash;Elcano (1519&ndash;1522)</div>
+  <table class="ship-table">
+    <thead>
+      <tr><th>Kapal</th><th>Keterangan</th><th>Nasib</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Trinidad</td><td>Kapal pimpinan Magellan sendiri</td><td><span class="badge badge-gold">Kandas di Pasifik</span></td></tr>
+      <tr><td>Victoria</td><td>Satu-satunya yang menyelesaikan keliling dunia</td><td><span class="badge badge-teal">Kembali 1522</span></td></tr>
+      <tr><td>San Antonio</td><td>Desersi di Amerika Selatan</td><td><span class="badge badge-gold">Balik lebih awal</span></td></tr>
+      <tr><td>Conepci&oacute;n</td><td>Dibakar di Filipina karena kekurangan kru</td><td><span class="badge badge-gold">Ditinggalkan</span></td></tr>
+      <tr><td>Santiago</td><td>Karam dalam badai di Argentina</td><td><span class="badge badge-gold">Karam 1520</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Armada meninggalkan Sevilla pada 20 September 1519 dengan 270 orang dan 5 kapal. Setelah berbulan-bulan menyusuri pantai timur Amerika Selatan, Magellan akhirnya menemukan jalur berliku pada Oktober 1520 &mdash; kini dikenal sebagai <strong>Selat Magellan</strong>. Selat ini penuh bahaya: kabut tebal, arus kuat, dan ketidakpastian arah. Namun keberhasilan melewatinya membuka jalan menuju samudra yang sangat luas, yang kemudian Magellan beri nama <strong>Pasifik</strong> (&ldquo;damai&rdquo;) karena perairan tenang yang ia jumpai setelah badai dahsyat di selat.<sup>12</sup></p>
+
+<p>Di Filipina, Magellan terlibat dalam persaingan lokal antara dua kepala suku. Pada tanggal 27 April 1521, ia terbunuh oleh panah beracun dalam pertempuran melawan pasukan Lapu-Lapu di Pulau Mactan.<sup>11</sup> Ia tak sempat menyaksikan ekspedisinya selesai. Perjalanan dilanjutkan oleh Juan Sebasti&aacute;n Elcano, yang membawa kapal Victoria kembali ke Spanyol pada 6 September 1522. Dari 270 orang yang berangkat, hanya 18 kru asli yang berhasil pulang.<sup>10</sup></p>
+
+<h3>Warisan Kartografi yang Mengubah Peta Dunia</h3>
+
+<p>Perjalanan Magellan membantu memetakan bagian-bagian baru dunia yang sebelumnya tidak diketahui, dan memberikan petunjuk bagi navigasi di samudra yang luas dan misterius.<sup>12</sup> Ekspedisi ini juga membuktikan secara fisik bahwa Amerika bukan bagian dari Asia. Selat Magellan yang ia temukan menjadi rute pelayaran utama yang digunakan selama berabad-abad, hingga Terusan Panama dibangun pada 1914.<sup>12</sup></p>
+
+<p>Ada ironi yang menarik: peta yang digunakan Magellan sendiri sebagian besar tidak akurat. Namun justru dari perjalanannya itulah, peta-peta berikutnya menjadi jauh lebih akurat &mdash; karena manusia akhirnya benar-benar <em>menelusuri</em> garis-garis yang sebelumnya hanya imajinasi di atas kulit binatang.</p>
+
+<div class="divider-compass">
+  <div class="divider-compass-inner">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="var(--gold)" stroke-width=".7"/><polygon points="7,1.5 7.8,6.2 7,5.5 6.2,6.2" fill="var(--gold)"/><polygon points="7,12.5 6.2,7.8 7,8.5 7.8,7.8" fill="var(--text-faint)" opacity=".5"/><circle cx="7" cy="7" r="1" fill="var(--gold)"/></svg>
+    Linimasa
+  </div>
+</div>
+
+<h2>Perjalanan Panjang Kartografi: Linimasa</h2>
+
+<div class="timeline">
+  <div class="tl-item">
+    <div class="tl-year">&sim;2500&ndash;2300 SM</div>
+    <div class="tl-title">Babilonia &mdash; Tablet Tanah Liat</div>
+    <div class="tl-body">Peta pertama dibuat untuk keperluan administratif: batas wilayah, jalur perdagangan, dan sungai. Media: lempengan tanah liat yang diukir.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Abad ke-6 SM</div>
+    <div class="tl-title">Anaximander &mdash; Peta Dunia Pertama</div>
+    <div class="tl-body">Filsuf Yunani pertama yang mencoba menggambar keseluruhan dunia yang dikenal. Fondasi geografi sebagai ilmu pengetahuan dimulai di sini.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">&sim;240 SM</div>
+    <div class="tl-title">Eratosthenes &mdash; Menghitung Keliling Bumi</div>
+    <div class="tl-body">Dengan tongkat dan geometri, keliling bumi dihitung dengan akurasi 0,4%. Merancang sistem garis lintang dan bujur yang menjadi dasar semua peta modern.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">&sim;150 M</div>
+    <div class="tl-title">Ptolemy &mdash; Geographia</div>
+    <div class="tl-body">Atlas besar yang memuat sistem koordinat dan katalog ribuan lokasi. Pedoman kartografi dunia selama lebih dari 1.000 tahun.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">1154 M</div>
+    <div class="tl-title">Al-Idrisi &mdash; Tabula Rogeriana</div>
+    <div class="tl-body">Peta dunia paling akurat di abad ke-12. Menggabungkan ilmu Yunani, sumber Islam, dan verifikasi lapangan langsung. Rujukan kartografi selama 3 abad lebih.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">1519&ndash;1522</div>
+    <div class="tl-title">Magellan&ndash;Elcano &mdash; Keliling Dunia Pertama</div>
+    <div class="tl-body">Pembuktian fisik bahwa bumi bulat dan bisa dikelilingi. Selat Magellan ditemukan. Samudra Pasifik diberi nama. Peta dunia diubah selamanya oleh 18 orang yang selamat.</div>
+  </div>
+</div>
+
+<div class="divider-compass">
+  <div class="divider-compass-inner">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="var(--gold)" stroke-width=".7"/><polygon points="7,1.5 7.8,6.2 7,5.5 6.2,6.2" fill="var(--gold)"/><polygon points="7,12.5 6.2,7.8 7,8.5 7.8,7.8" fill="var(--text-faint)" opacity=".5"/><circle cx="7" cy="7" r="1" fill="var(--gold)"/></svg>
+    Penutup
+  </div>
+</div>
+
+<h2>Teknologi Terbatas, Rasa Ingin Tahu Tak Terbatas</h2>
+
+<p>Yang perlu kita renungkan adalah ini: para kartografer kuno bekerja tanpa satelit, tanpa GPS, tanpa foto udara, dan tanpa komputer. Eratosthenes menghitung keliling bumi hanya dengan tongkat dan logika geometri. Al-Idrisi membangun peta dunia hanya dengan mewawancarai orang-orang dan menelaah catatan perjalanan. Magellan berlayar dengan peta yang tidak akurat namun tetap menemukan jalan &mdash; dan dalam prosesnya, membuat peta dunia yang jauh lebih akurat untuk semua orang sesudahnya.</p>
+
+<p>Sejarah kartografi adalah bukti bahwa batasan terbesar kemajuan manusia bukanlah teknologi &mdash; melainkan kemauan untuk bertanya, mengamati, dan berani melangkah ke wilayah yang belum diketahui. Teknologi hanya mempercepat apa yang sudah dimulai oleh rasa ingin tahu.</p>
+
+<div class="footnotes">
+  <h4>Referensi &amp; Sumber</h4>
+  <ol>
+    <li>EKSAM.ID. (2026). <em>Bagaimana Orang Zaman Dulu Membuat Peta?</em> <a href="https://eksam.id/blog/bagaimana-orang-zaman-dulu-membuat-peta-teknologi-kuno-yang-mengubah-cara-kita-melihat-dunia/" target="_blank" rel="noopener">eksam.id</a></li>
+    <li>KisahMuslim.com. (2019). <em>Peta Tertua Dalam Sejarah</em>. <a href="https://kisahmuslim.com/6311-peta-tertua-dalam-sejarah.html" target="_blank" rel="noopener">kisahmuslim.com</a></li>
+    <li>Dinas Arsip Purwakarta. <em>Sejarah dan Sumber Arsip Peta Kuno</em>. <a href="https://disipusda.purwakartakab.go.id/sejarah-dan-sumber-arsip-peta-kuno/" target="_blank" rel="noopener">disipusda.purwakartakab.go.id</a></li>
+    <li>Dinar Geo. (2025). <em>Perjalanan Sejarah Pemetaan: Dari Peta Kuno hingga Teknologi Modern GIS</em>. <a href="https://dinargeo.co.id/blog/perjalanan-sejarah-pemetaan/" target="_blank" rel="noopener">dinargeo.co.id</a></li>
+    <li>Kompas.com. (2022). <em>Kisah Ilmuwan Yunani Menghitung Keliling Bumi</em>. <a href="https://www.kompas.com/cekfakta/read/2022/02/03/131120682/kisah-ilmuwan-yunani-menghitung-keliling-bumi" target="_blank" rel="noopener">kompas.com</a></li>
+    <li>IDN Times. <em>Eratosthenes: Orang Pertama yang Berhasil Mengukur Keliling Bumi</em>. <a href="https://www.idntimes.com/science/discovery/eratosthenes-orang-pertama-yang-berhasil-mengukur-keliling-bumi-01-byk55-z93dn6" target="_blank" rel="noopener">idntimes.com</a></li>
+    <li>Sultanate Institute. (2022). <em>Al-Idrisi Geografer Berpengaruh Abad Pertengahan</em>. <a href="https://sultanateinstitute.com/islamic-civilization/4863/al-idrisi-geografer-berpengaruh-abad-pertengahan/" target="_blank" rel="noopener">sultanateinstitute.com</a></li>
+    <li>Spatial Highlights. (2026). <em>Al-Idrisi Sang Kartografer dari Ceuta</em>. <a href="https://spatialhighlights.com/news/al-idrisi-sang-kartografer-dari-ceuta-di-balik-terciptanya-peta-dunia" target="_blank" rel="noopener">spatialhighlights.com</a></li>
+    <li>Mustava.net. (2025). <em>Muhammad al-Idrisi: Sang Kartografer Muslim</em>. <a href="https://mustava.net/muhammad-al-idrisi-kartografer-muslim-peta-dunia-akurat-abad-ke-12/" target="_blank" rel="noopener">mustava.net</a></li>
+    <li>Tribunnewswiki. (2020). <em>Ferdinand Magellan</em>. <a href="https://www.tribunnewswiki.com/2020/11/02/ferdinand-magellan" target="_blank" rel="noopener">tribunnewswiki.com</a></li>
+    <li>National Geographic Indonesia. (2022). <em>Kisah di Balik Ekspedisi Magellan Mencari Jalur Rempah yang Baru</em>. <a href="https://nationalgeographic.grid.id/read/133306749/kisah-di-balik-ekspedisi-magellan-mencari-jalur-rempah-yang-baru" target="_blank" rel="noopener">nationalgeographic.grid.id</a></li>
+    <li>RRI.co.id. (2026). <em>Kisah Perjalanan Magellan, Menyusuri Lautan Menjelajah Dunia</em>. <a href="https://rri.co.id/bogor/iptek/1372185/kisah-perjalanan-magellan-menyusuri-lautan-menjelajah-dunia" target="_blank" rel="noopener">rri.co.id</a></li>
+    <li>Koran Jakarta. (2023). <em>Ekspedisi Ferdinand Magellan untuk Membuktikan Bumi Bulat</em>. <a href="https://koran-jakarta.com/2023-04-03/ekspedisi-ferdinand-magellan-untuk-membuktikan-bumi-bulat" target="_blank" rel="noopener">koran-jakarta.com</a></li>
+  </ol>
+</div>
+
+</article>
+</main>
+
+<script>
+  const savedTheme = localStorage.getItem('kbdi-theme');
+  if (savedTheme === 'light') document.documentElement.classList.add('light');
+
+  fetch('https://edukbdi.github.io/header.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('afterbegin', html);
+      const header = document.getElementById('kbdi-header');
+      if (savedTheme === 'light') header.classList.add('kbdi-light');
+      document.getElementById('kbdiThemeToggle').addEventListener('click', function() {
+        const isLight = document.documentElement.classList.toggle('light');
+        header.classList.toggle('kbdi-light', isLight);
+        localStorage.setItem('kbdi-theme', isLight ? 'light' : 'dark');
+        const footer = document.getElementById('kbdi-footer');
+        if (footer) footer.classList.toggle('kbdi-light', isLight);
+      });
+    });
+
+  fetch('https://edukbdi.github.io/footer.html')
+    .then(r => r.text())
+    .then(html => {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const footer = document.getElementById('kbdi-footer');
+      if (footer && savedTheme === 'light') footer.classList.add('kbdi-light');
+    });
+</script>
+
+</body>
+</html>
