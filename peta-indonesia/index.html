@@ -290,7 +290,9 @@ const pad=()=>phone()?{l:16,r:16,t:80,b:(sel?stops()[1]:0)+24}:{l:sel?$('intro')
 function to(b,max){const p=pad(),w=W-p.l-p.r,h=H-p.t-p.b;
   const k=Math.max(1,Math.min(max,w/((b[2]-b[0])*B),h/((b[3]-b[1])*B)));
   return d3.zoomIdentity.translate(p.l+w/2-((b[0]+b[2])/2*B+ox)*k,p.t+h/2-((b[1]+b[3])/2*B+oy)*k).scale(k)}
-const zoom=d3.zoom().scaleExtent([1,60]).clickDistance(5)
+// Jakarta dibingkai daratannya saja, karena Kepulauan Seribu membuat kotanya terlalu kecil untuk disentuh
+const toP=p=>to(p.k==='31'?[X(106.67),Y(-6.07),X(106.99),Y(-6.38)]:p.b,90/B);
+const zoom=d3.zoom().scaleExtent([1,300]).clickDistance(5)
   .filter(e=>{if(e.type==='wheel')return !(T.k<=1.001&&e.deltaY>0);if(e.type==='dblclick')return false;if(e.touches)return T.k>1.02||e.touches.length>1;return !e.ctrlKey&&!e.button})
   .on('start',()=>{clearTimeout(idle);if(!busy)last=lag=0;busy=true})
   .on('end',()=>{clearTimeout(idle);idle=setTimeout(()=>{busy=false;need()},90)})
@@ -303,8 +305,8 @@ function size(){const r=box.getBoundingClientRect(),w=Math.round(r.width),h=Math
   const first=!W;W=w;H=h;D=d;cv.width=W*D;cv.height=H*D;
   const g=phone()?10:24;B=Math.min((W-2*g)/1000,(H-40)/(BOT-TOP));ox=(W-1000*B)/2;
   oy=(H-(BOT-TOP)*B)/2-TOP*B;if(!phone())oy-=Math.max(0,Math.min((H-(BOT-TOP)*B)/2-24,130));
-  zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.25,-H*.4],[W*1.25,H*1.4]]);
-  S.interrupt();if(sel)sheet(st);if(!first)S.call(zoom.transform,kSel?kabTo(kSel):sel?to(sel.b,26):d3.zoomIdentity);draw()}
+  zoom.scaleExtent([1,160/B]).extent([[0,0],[W,H]]).translateExtent([[-W*.25,-H*.4],[W*1.25,H*1.4]]);
+  S.interrupt();if(sel)sheet(st);if(!first)S.call(zoom.transform,kSel?kabTo(kSel):sel?toP(sel):d3.zoomIdentity);draw()}
 
 // Cari provinsi di titik sentuh, dengan toleransi untuk pulau kecil
 function at(x,y,tol){const s=sc(),inv=(a,b)=>[(a-ox*T.k-T.x)/s,(b-oy*T.k-T.y)/s];
@@ -315,19 +317,19 @@ function at(x,y,tol){const s=sc(),inv=(a,b)=>[(a-ox*T.k-T.x)/s,(b-oy*T.k-T.y)/s]
 
 const id=n=>Math.round(n).toLocaleString('id-ID'),juta=n=>n>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' juta':id(n);
 // tuju = kode kabupaten atau kota yang langsung dibuka setelah datanya dimuat (dipakai pencarian)
-const kabTo=k=>{const b=k.b,w=(b[2]-b[0])*.35,h=(b[3]-b[1])*.35;return to([b[0]-w,b[1]-h,b[2]+w,b[3]+h],45)};
+const kabTo=k=>{const b=k.b,w=(b[2]-b[0])*.35,h=(b[3]-b[1])*.35;return to([b[0]-w,b[1]-h,b[2]+w,b[3]+h],90/B)};
 function pick(p,move=true,scroll,tuju){
   sel=p;hov=kSel=kHov=null;$('tip').hidden=true;const I=$('info'),fresh=I.hidden;I.hidden=!p;if(!p)$('stage').classList.remove('up');
   if(p){
     I.innerHTML='<button type="button" id="hdl"></button><button type="button" id="x" aria-label="Tutup">×</button><div class="hd"><img alt="" width="64" height="72" hidden><div><h2></h2><p id="kb" hidden></p></div></div><div class="sc" tabindex="0" role="region" aria-label="Rincian daerah"><dl></dl><div class="isi"></div></div>';
     prov(p);const e=$('kb');e.hidden=false;
     const buka=()=>{const k=tuju&&p.kab.find(o=>o.k===tuju);kab(k||null);if(k)fly(kabTo(k))};if(p.kab)buka();else{e.textContent='Memuat kabupaten dan kota…';
-      muat(p).then(()=>{if(sel===p){const s=I.querySelector('.sc').scrollTop;buka();if(!tuju)I.querySelector('.sc').scrollTop=s}},()=>{if(sel===p){if(tuju)fly(to(p.b,26));const b=document.createElement('button');b.type='button';b.textContent='Coba lagi';b.onclick=()=>pick(p,false,false,tuju);e.replaceChildren('Batas kabupaten gagal dimuat. ',b)}})}
+      muat(p).then(()=>{if(sel===p){const s=I.querySelector('.sc').scrollTop;buka();if(!tuju)I.querySelector('.sc').scrollTop=s}},()=>{if(sel===p){if(tuju)fly(toP(p));const b=document.createElement('button');b.type='button';b.textContent='Coba lagi';b.onclick=()=>pick(p,false,false,tuju);e.replaceChildren('Batas kabupaten gagal dimuat. ',b)}})}
     $('x').onclick=()=>pick(null);
     $('hdl').onclick=()=>sheet(st===2?1:st+1);
     if(fresh&&phone()){I.style.transform='translateY(100%)';I.offsetHeight}
     sheet(fresh||st===2?1:st);
-    if(move&&!tuju)fly(to(p.b,26));
+    if(move&&!tuju)fly(toP(p));
     if(scroll||phone())$('stage').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'});
   }
   need();
