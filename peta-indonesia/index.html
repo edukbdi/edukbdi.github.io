@@ -150,7 +150,7 @@ function path(A,g,min){
 const PG=PROV.objects.prov.geometries,full=arcs(PROV,0),low=arcs(PROV,.45);
 const P=PG.map(g=>{const f=path(full,g,0),l=path(low,g,.3);return Object.assign(byK[g.id],{hi:f.p,lo:l.p,b:f.b})});
 // Kabupaten dan kota dimuat per provinsi saat provinsinya diklik, dari folder kab/, supaya halaman tetap ringan
-const muat=p=>p.janji||(p.janji=(window.KABI?Promise.resolve(KABI[p.k]):fetch('kab/'+p.k+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})).then(d=>{
+const muat=p=>p.janji||(p.janji=(window.KABI?Promise.resolve(KABI[p.k]):fetch('kab/'+p.k+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(d=>{
   const A=arcs(d.t,0);p.kab=d.t.objects.kab.geometries.map(g=>{const f=path(A,g,0),m=d.m[g.id];return{...m,k:g.id,s:m.n.replace(/^(Kabupaten|Kota) (Administrasi )?/,''),jn:m.n.match(/^(Kabupaten|Kota)( Administrasi)?/)[0].replace('A','a'),kt:m.n.startsWith('Kota '),q:d.i[g.id],u:d.g[g.id],p:f.p,b:f.b}}).sort((a,b)=>(b.b[2]-b.b[0])*(b.b[3]-b.b[1])-(a.b[2]-a.b[0])*(a.b[3]-a.b[1]));
   // nama yang dipakai kabupaten sekaligus kota diberi keterangan supaya tidak tampak ganda
   for(const k of p.kab){const g=p.kab.some(o=>o!==k&&o.s===k.s);k.lb=g?(k.kt?'Kota ':'Kab. ')+k.s:k.s;k.ibu=k.s===p.i&&(k.kt||!g)}})
